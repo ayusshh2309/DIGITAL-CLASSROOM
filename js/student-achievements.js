@@ -733,7 +733,7 @@
       if (!title) return;
       window.alert(card.dataset.status === "locked"
         ? `${title.textContent.trim()} is still locked. Keep learning to unlock it!`
-        : `🏆 ${title.textContent.trim()} achievement earned!`);
+        : `${title.textContent.trim()} achievement earned!`);
     });
   }
 

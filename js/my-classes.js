@@ -10,23 +10,23 @@
   const SUBJECT_DETAILS = {
     English: ["Aa", "var(--chip-purple)"],
     Mathematics: ["+", "var(--chip-pink)"],
-    EVS: ["🌱", "var(--chip-green)"],
-    Science: ["⚗", "var(--chip-green)"],
-    "Social Science": ["🏛", "var(--chip-cyan)"],
-    SST: ["🏛", "var(--chip-cyan)"],
+    EVS: ["[[icon:sprout]]", "var(--chip-green)"],
+    Science: ["[[icon:flask-conical]]", "var(--chip-green)"],
+    "Social Science": ["[[icon:building-2]]", "var(--chip-cyan)"],
+    SST: ["[[icon:building-2]]", "var(--chip-cyan)"],
     Hindi: ["अ", "var(--chip-orange)"],
-    Physics: ["⚛", "var(--chip-orange)"],
-    Chemistry: ["⚗", "var(--chip-blue)"],
-    Biology: ["🧬", "var(--chip-green)"],
+    Physics: ["[[icon:atom]]", "var(--chip-orange)"],
+    Chemistry: ["[[icon:flask-conical]]", "var(--chip-blue)"],
+    Biology: ["[[icon:dna]]", "var(--chip-green)"],
     Accountancy: ["▤", "var(--chip-purple)"],
     "Business Studies": ["▥", "var(--chip-blue)"],
     Economics: ["▰", "var(--chip-amber)"],
-    History: ["🏛", "var(--chip-cyan)"],
+    History: ["[[icon:building-2]]", "var(--chip-cyan)"],
     Geography: ["◎", "var(--chip-green)"],
-    "Political Science": ["⚖", "var(--chip-purple)"],
+    "Political Science": ["[[icon:scale]]", "var(--chip-purple)"],
     Psychology: ["◉", "var(--chip-pink)"],
     Sociology: ["◌", "var(--chip-cyan)"],
-    "Physical Education": ["⚽", "var(--chip-orange)"],
+    "Physical Education": ["[[icon:trophy]]", "var(--chip-orange)"],
     "Computer Science": ["⌘", "var(--chip-amber)"],
   };
 
@@ -247,15 +247,15 @@
         return `
           <div class="class-card registered-class-card">
             <div class="class-card-top">
-              <div class="class-icon-wrapper" style="background-color: ${accent}">📚</div>
+              <div class="class-icon-wrapper" style="background-color: ${accent}">[[icon:book-open]]</div>
               <div class="class-info-header">
                 <h3>Class ${classInfo.grade}${streamLabel}</h3>
                 <p>${subjects.length} registered subjects</p>
               </div>
             </div>
             <div class="class-meta-line">
-              <span class="meta-item">👥 ${classStats.students ?? "—"} Students</span>
-              <span class="meta-item">📄 ${classStats.lessons ?? "—"} Lessons</span>
+              <span class="meta-item">[[icon:users]] ${classStats.students ?? "—"} Students</span>
+              <span class="meta-item">[[icon:file-text]] ${classStats.lessons ?? "—"} Lessons</span>
               <span class="meta-item"><span class="status-dot-active"></span> Active</span>
             </div>
             <div class="subject-list">${subjectCards || '<p class="class-empty-subjects">No subjects assigned.</p>'}</div>
