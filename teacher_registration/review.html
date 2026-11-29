@@ -784,6 +784,33 @@
         white-space: nowrap;
       }
 
+      .registration-toast {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 2000;
+        width: min(380px, calc(100% - 32px));
+        padding: 14px 16px;
+        border: 1px solid #a7f3d0;
+        border-radius: 12px;
+        background: #ecfdf5;
+        color: #047857;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+        font-size: 0.9rem;
+        font-weight: 700;
+        line-height: 1.45;
+      }
+
+      .registration-toast[data-type="status"] {
+        border-color: #cbd5e1;
+        background: #f1f5f9;
+        color: #334155;
+      }
+
+      .registration-toast[hidden] {
+        display: none;
+      }
+
       /* =========================================================
          CONFIRMATION
       ========================================================= */
@@ -1679,7 +1706,9 @@
               <div>
                 <div class="teacher-id-label">Teacher ID</div>
 
-                <div class="teacher-id-value" id="teacherId">Generating...</div>
+                <div class="teacher-id-value" id="teacherId">
+                  Will be generated after successful registration
+                </div>
               </div>
             </div>
 
@@ -1741,6 +1770,13 @@
         </div>
       </main>
     </div>
+    <div
+      id="registrationToast"
+      class="registration-toast"
+      role="status"
+      aria-live="polite"
+      hidden
+    ></div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script src="../js/supabase.js"></script>
@@ -2102,10 +2138,12 @@
         return `TCH-${year}-${randomNumber}`;
       }
 
-      sessionStorage.removeItem("teacherId");
-      let generatedTeacherId = generateTeacherId();
-      const teacherIdElement = document.getElementById("teacherId");
-      if (teacherIdElement) teacherIdElement.textContent = generatedTeacherId;
+      function showRegistrationToast(message, type = "success") {
+        const toast = document.getElementById("registrationToast");
+        toast.textContent = message;
+        toast.dataset.type = type;
+        toast.hidden = false;
+      }
 
       function editPersonalInfo() {
         window.RegistrationLifecycle?.navigate("teacher_personal.html");
@@ -2269,9 +2307,26 @@
         const experienceMatch = String(profilePayload.yearsExperience || "")
           .trim()
           .match(/^\d+/);
+        const { data: existingTeacher, error: lookupError } = await client
+          .from("teachers")
+          .select("teacher_id")
+          .eq("user_id", authUserId)
+          .maybeSingle();
+        if (lookupError) {
+          throw createRegistrationOperationError(
+            "teachers lookup",
+            lookupError,
+          );
+        }
+
+        let generatedTeacherId = String(existingTeacher?.teacher_id || "").trim();
+        if (!generatedTeacherId) {
+          generatedTeacherId = generateTeacherId();
+        }
+
         const teacherInsert = {
           user_id: authUserId,
-          teacher_id: profilePayload.teacherId,
+          teacher_id: generatedTeacherId,
           full_name: profilePayload.fullName,
           email: profilePayload.email,
           country_code: profilePayload.countryCode,
@@ -2303,15 +2358,12 @@
           if (attempt > 0) {
             generatedTeacherId = generateTeacherId();
             teacherInsert.teacher_id = generatedTeacherId;
-            if (teacherIdElement) {
-              teacherIdElement.textContent = generatedTeacherId;
-            }
           }
 
           const { data, error } = await client
             .from("teachers")
             .upsert(teacherInsert, { onConflict: "user_id" })
-            .select("id")
+            .select("id, teacher_id")
             .single();
           if (!error) return data;
           if (error.code === "PGRST204") {
@@ -2731,8 +2783,9 @@
             }
             authUserId = authResult.user.id;
             if (!authResult.session) {
-              alert(
+              showRegistrationToast(
                 "Your account was created. Verify your email using the link we sent, then return here and click Create Teacher Account again to save your profile.",
+                "status",
               );
               return;
             }
@@ -2758,8 +2811,6 @@
           user = verifiedAuthData.user;
           authUserId = verifiedAuthData.user.id;
 
-          const finalTeacherId = generatedTeacherId;
-
           const profilePhotoUrl = await uploadProfilePhotoIfNeeded(
             client,
             authUserId,
@@ -2767,7 +2818,6 @@
           );
 
           const profilePayload = {
-            teacherId: finalTeacherId,
             fullName: step1.fullName,
             email: step1.email,
             countryCode: step1.countryCode || "",
@@ -2838,9 +2888,10 @@
             authUserId,
             profilePayload,
           );
-          if (!teacherRecord?.id) {
+          const finalTeacherId = String(teacherRecord?.teacher_id || "").trim();
+          if (!teacherRecord?.id || !finalTeacherId) {
             throw new Error(
-              "Supabase did not return the teacher database record. Registration data was kept so you can retry.",
+              "Supabase did not return the teacher profile and ID. Registration data was kept so you can retry.",
             );
           }
           const teacherDbId = teacherRecord.id;
@@ -2850,8 +2901,13 @@
           window.RegistrationLifecycle?.clear();
           sessionStorage.removeItem("teacherId");
           sessionStorage.removeItem("teacherRegistrationNeedsLogin");
-          alert("Teacher account created successfully.");
-          window.location.href = "../teacher_content/teacher_dashboard.html";
+          showRegistrationToast(
+            `Teacher account created successfully. Your Teacher ID is ${finalTeacherId}.`,
+          );
+          window.setTimeout(
+            () => window.location.assign("../teacher_content/teacher_dashboard.html"),
+            1800,
+          );
         } catch (error) {
           console.error("Teacher registration failed:", error);
           console.error(
