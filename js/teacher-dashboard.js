@@ -15,9 +15,20 @@
             <button class="dashboard-notification-button" id="dashboardNotificationButton" type="button" aria-label="Notifications" aria-controls="dashboardNotificationPanel" aria-expanded="false">
               <i class="fa-regular fa-bell" aria-hidden="true"></i>
               <span class="dashboard-notification-label">Notifications</span>
+              <span class="dashboard-notification-dot" id="dashboardNotificationDot" aria-hidden="true" hidden></span>
               <span class="dashboard-notification-badge" id="dashboardNotificationBadge" aria-hidden="true" hidden></span>
             </button>
-            <div class="dashboard-notification-panel" id="dashboardNotificationPanel" role="status" hidden>No new notifications</div>
+            <div class="dashboard-notification-panel" id="dashboardNotificationPanel" role="region" aria-label="Notifications" hidden>
+              <div class="notification-panel-heading">
+                <strong>Notifications</strong>
+                <button type="button" id="markAllNotificationsRead">Mark all as read</button>
+              </div>
+              <div class="notification-list" id="notificationList" role="list"></div>
+              <div class="notification-empty" id="notificationEmpty" hidden>
+                <i class="fa-regular fa-bell" aria-hidden="true"></i>
+                <span>No new notifications</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -50,7 +61,17 @@
       <div class="panel-heading"><div><h2><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Recent Materials</h2><div class="panel-kicker">Materials uploaded by you</div></div><a class="panel-link" href="materials.html">View all <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
       <div class="dashboard-material-list" id="dashboardMaterials"></div>
     </section>
-    <dialog class="event-dialog" id="eventDialog"><button type="button" id="closeEventDialog">Close</button><h2 id="eventDialogTitle"></h2><p id="eventDialogDate"></p><p id="eventDialogDescription"></p></dialog>`;
+    <dialog class="event-dialog" id="eventDialog"><button type="button" id="closeEventDialog">Close</button><h2 id="eventDialogTitle"></h2><p id="eventDialogDate"></p><p id="eventDialogDescription"></p></dialog>
+    <dialog class="notification-details-dialog" id="notificationDetailsDialog" aria-labelledby="notificationDetailsTitle">
+      <button class="notification-details-x" type="button" id="closeNotificationDetailsX" aria-label="Close class details"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <h2 id="notificationDetailsTitle">Class details</h2>
+      <div class="notification-details-content" id="notificationDetailsContent"></div>
+      <div class="notification-details-actions">
+        <button class="notification-join-button" id="notificationDetailsJoin" type="button">Join class</button>
+        <a href="live_classes.html">View in Live Classes</a>
+        <button class="notification-close-button" id="closeNotificationDetails" type="button">Close</button>
+      </div>
+    </dialog>`;
 
   const $ = (id) => document.getElementById(id);
   const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
@@ -58,43 +79,25 @@
   const notificationButton = $("dashboardNotificationButton");
   const notificationPanel = $("dashboardNotificationPanel");
   const notifications = $("dashboardNotifications");
-  const positionNotificationPanel = () => {
-    const buttonRect = notificationButton.getBoundingClientRect();
-    const wrapperRect = notifications.getBoundingClientRect();
-    const panelWidth = Math.min(370, window.innerWidth - 24);
-    const mobile = window.innerWidth < 560;
-    let panelLeft = mobile ? 12 : buttonRect.left;
-    if (!mobile && panelLeft + panelWidth > window.innerWidth - 12) {
-      panelLeft = Math.max(12, buttonRect.right - panelWidth);
-    }
-    notificationPanel.style.width = `${panelWidth}px`;
-    notificationPanel.style.left = `${panelLeft - wrapperRect.left}px`;
-    notificationPanel.style.right = "auto";
-  };
-  const closeNotifications = () => {
-    notificationPanel.hidden = true;
-    notificationButton.setAttribute("aria-expanded", "false");
-  };
-  notificationButton.addEventListener("click", (event) => {
-    event.stopPropagation();
-    const isOpen = notificationButton.getAttribute("aria-expanded") === "true";
-    notificationPanel.hidden = isOpen;
-    notificationButton.setAttribute("aria-expanded", String(!isOpen));
-    if (!isOpen) positionNotificationPanel();
-  });
-  window.addEventListener("resize", () => {
-    if (!notificationPanel.hidden) positionNotificationPanel();
-  });
-  document.addEventListener("click", (event) => {
-    if (!notifications.contains(event.target)) closeNotifications();
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !notificationPanel.hidden) {
-      closeNotifications();
-      notificationButton.focus();
-    }
-  });
+  const notificationDot = $("dashboardNotificationDot");
+  const notificationBadge = $("dashboardNotificationBadge");
+  const notificationList = $("notificationList");
+  const notificationEmpty = $("notificationEmpty");
+  const notificationDetailsDialog = $("notificationDetailsDialog");
+  const notificationDetailsContent = $("notificationDetailsContent");
+  const notificationDetailsJoin = $("notificationDetailsJoin");
   const state = { user: null, profile: null, client: null, classes: [], gradeGroups: [], assignmentRows: [], assignments: new Map(), materials: [], quizzes: [], students: [], studentsAvailable: true, attendance: [], attendanceAvailable: true, performance: new Map(), liveClasses: [], announcements: [], calendarDate: new Date(), events: [], refreshing: false };
+  const notificationTypes = new Set(["class-reminder", "class-starting-now", "class-rescheduled", "class-cancelled"]);
+  const sectionLabels = {
+    science_pcm: "Science – PCM",
+    science_pcb: "Science – PCB",
+    commerce: "Commerce",
+    arts_humanities: "Arts / Humanities",
+  };
+  const notificationStore = { ownerId: "", notifications: [], classSnapshots: {}, snapshotsInitialized: false };
+  let selectedNotificationId = "";
+  let notificationReturnFocus = null;
+  const notificationStorageKey = "teacherNotifications";
   let profileChannel = null;
   let stopAuthWatch = null;
   const chartState = { rows: [], assessments: [], status: "loading", message: "", requestId: 0, refreshTimer: null, periodLabel: "" };
@@ -129,6 +132,660 @@
   };
   const fmtDate = (date, options = { weekday: "long", day: "numeric", month: "long", year: "numeric" }) => new Intl.DateTimeFormat(undefined, options).format(date);
   const fmtTime = (date) => new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(date);
+  const formatNotificationTime = (date) => new Intl.DateTimeFormat("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  }).format(date).replace(/\s(AM|PM)$/i, (_, suffix) => ` ${suffix.toLowerCase()}`);
+  const formatNotificationSchedule = (date) => `${new Intl.DateTimeFormat("en-GB", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+  }).format(date)}, ${formatNotificationTime(date)}`;
+  const formatNotificationRange = (startValue, endValue) => {
+    const start = new Date(startValue);
+    const end = endValue ? new Date(endValue) : null;
+    if (!Number.isFinite(start.getTime())) return "";
+    if (!end || !Number.isFinite(end.getTime())) return formatNotificationSchedule(start);
+    const endLabel = start.toDateString() === end.toDateString()
+      ? formatNotificationTime(end)
+      : formatNotificationSchedule(end);
+    return `${formatNotificationSchedule(start)} – ${endLabel}`;
+  };
+  const parseLocalClassDateTime = (dateValue, timeValue) => {
+    const dateMatch = String(dateValue || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const timeMatch = String(timeValue || "").match(/^(\d{2}):(\d{2})(?::(\d{2}))?$/);
+    if (!dateMatch || !timeMatch) return null;
+    const [, year, month, day] = dateMatch.map(Number);
+    const [, hour, minute, seconds] = timeMatch.map((value) => Number(value || 0));
+    const date = new Date(year, month - 1, day, hour, minute, seconds);
+    if (
+      date.getFullYear() !== year ||
+      date.getMonth() !== month - 1 ||
+      date.getDate() !== day ||
+      date.getHours() !== hour ||
+      date.getMinutes() !== minute ||
+      date.getSeconds() !== seconds
+    ) return null;
+    return date;
+  };
+  const localTimeValue = (date) => `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}:${String(date.getSeconds()).padStart(2, "0")}`;
+  const classStartsAt = (row) => {
+    const localDate = parseLocalClassDateTime(row.class_date, row.start_time);
+    if (localDate) return localDate;
+    const parsed = row.start_at || row.scheduled_at ? new Date(row.start_at || row.scheduled_at) : null;
+    return parsed && Number.isFinite(parsed.getTime()) ? parsed : null;
+  };
+  const classEndsAt = (row, start) => {
+    if (row.class_date && row.end_time) {
+      const end = parseLocalClassDateTime(row.class_date, row.end_time);
+      if (end) {
+        if (end <= start) end.setDate(end.getDate() + 1);
+        return end;
+      }
+    }
+    if (row.end_at) {
+      const endAt = new Date(row.end_at);
+      if (Number.isFinite(endAt.getTime())) return endAt;
+    }
+    return new Date(start.getTime() + (Number(row.duration_minutes) || 60) * 60_000);
+  };
+  const classStatusValue = (row) => String(row?.status || "scheduled").trim().toLowerCase();
+  const isCancelledClass = (row) => ["cancelled", "canceled"].includes(classStatusValue(row));
+  const isFinishedClass = (row) => ["completed", "attended", "done", "finished", "missed"].includes(classStatusValue(row));
+  const classNameForNotification = (row) => String(row.title || subjectOf(row) || "Live class").trim();
+  const notificationIdFor = (classId, type, startAt) => `${classId}:${type}:${startAt}`;
+  const notificationStoreValue = () => ({
+    ownerId: notificationStore.ownerId,
+    notifications: notificationStore.notifications,
+    classSnapshots: notificationStore.classSnapshots,
+  });
+
+  function loadNotificationStore(ownerId) {
+    const normalizedOwnerId = String(ownerId || "");
+    const ownerChanged = notificationStore.ownerId && notificationStore.ownerId !== normalizedOwnerId;
+    let stored = null;
+    try {
+      const raw = window.localStorage.getItem(notificationStorageKey);
+      stored = raw ? JSON.parse(raw) : null;
+    } catch (error) {
+      console.error("Could not read saved teacher notifications.", error);
+    }
+
+    if (stored?.ownerId === normalizedOwnerId) {
+      notificationStore.ownerId = normalizedOwnerId;
+      notificationStore.notifications = Array.isArray(stored.notifications)
+        ? stored.notifications.filter((item) => item && notificationTypes.has(item.type) && typeof item.id === "string")
+          .map((item) => ({ ...item, read: Boolean(item.read) }))
+        : [];
+      notificationStore.classSnapshots = stored.classSnapshots && typeof stored.classSnapshots === "object"
+        ? stored.classSnapshots
+        : {};
+      notificationStore.snapshotsInitialized = Boolean(stored.classSnapshots);
+    } else {
+      notificationStore.ownerId = normalizedOwnerId;
+      notificationStore.notifications = [];
+      notificationStore.classSnapshots = {};
+      notificationStore.snapshotsInitialized = false;
+    }
+    if (ownerChanged) renderNotificationPanel();
+  }
+
+  function saveNotificationStore() {
+    if (!notificationStore.ownerId) return;
+    try {
+      window.localStorage.setItem(notificationStorageKey, JSON.stringify(notificationStoreValue()));
+    } catch (error) {
+      console.error("Could not save teacher notification state.", error);
+    }
+  }
+
+  function addClassNotification(type, row, details = {}) {
+    if (!notificationTypes.has(type) || !row?.id) return false;
+    const start = details.startAt || classStartsAt(row);
+    if (!start || !Number.isFinite(start.getTime())) return false;
+    const startAt = start.toISOString();
+    const identityTime = details.identityTime || startAt;
+    const id = notificationIdFor(String(row.id), type, identityTime);
+    const existing = notificationStore.notifications.find((item) => item.id === id);
+    if (existing) {
+      if (type !== "class-rescheduled") return false;
+      Object.assign(existing, {
+        startAt,
+        oldStartAt: details.oldStartAt || "",
+        newStartAt: details.newStartAt || "",
+        oldEndAt: details.oldEndAt || "",
+        newEndAt: details.newEndAt || "",
+        createdAt: details.createdAt || new Date().toISOString(),
+        read: false,
+      });
+      return true;
+    }
+
+    notificationStore.notifications.push({
+      id,
+      classId: String(row.id),
+      type,
+      startAt,
+      oldStartAt: details.oldStartAt || "",
+      newStartAt: details.newStartAt || "",
+      oldEndAt: details.oldEndAt || "",
+      newEndAt: details.newEndAt || "",
+      createdAt: details.createdAt || new Date().toISOString(),
+      read: false,
+    });
+    return true;
+  }
+
+  function removeTimingNotifications(classId, startAt) {
+    const startValue = startAt ? new Date(startAt).toISOString() : "";
+    const previousLength = notificationStore.notifications.length;
+    notificationStore.notifications = notificationStore.notifications.filter((item) =>
+      !(item.classId === String(classId)
+        && ["class-reminder", "class-starting-now"].includes(item.type)
+        && (!startValue || item.startAt === startValue)),
+    );
+    return notificationStore.notifications.length !== previousLength;
+  }
+
+  function notificationMessage(item, row) {
+    if (item.type === "class-reminder") {
+      return `Your class ${classNameForNotification(row || {})} starts at ${formatNotificationTime(new Date(item.startAt))}.`;
+    }
+    if (item.type === "class-starting-now") {
+      return `Your class ${classNameForNotification(row || {})} is starting now.`;
+    }
+    if (item.type === "class-cancelled") {
+      return `Was scheduled: ${formatNotificationSchedule(new Date(item.oldStartAt || item.startAt))}`;
+    }
+    return "";
+  }
+
+  function notificationIcon(type) {
+    if (type === "class-reminder") return "fa-regular fa-clock";
+    if (type === "class-starting-now") return "fa-solid fa-video";
+    if (type === "class-cancelled") return "fa-solid fa-calendar-xmark";
+    return "fa-regular fa-calendar-days";
+  }
+
+  function notificationRelativeTime(value) {
+    const createdAt = new Date(value);
+    if (!Number.isFinite(createdAt.getTime())) return "";
+    const minutes = Math.max(0, Math.floor((Date.now() - createdAt.getTime()) / 60_000));
+    if (minutes < 1) return "Just now";
+    if (minutes < 60) return `${minutes} min ago`;
+    const today = new Date();
+    if (createdAt.toDateString() === today.toDateString()) return `Today, ${formatNotificationTime(createdAt)}`;
+    const yesterday = new Date(today);
+    yesterday.setDate(today.getDate() - 1);
+    if (createdAt.toDateString() === yesterday.toDateString()) return `Yesterday, ${formatNotificationTime(createdAt)}`;
+    return formatNotificationSchedule(createdAt);
+  }
+
+  function renderNotificationPanel() {
+    if (!notificationList) return;
+    const rows = [...notificationStore.notifications].sort((left, right) =>
+      new Date(right.createdAt).getTime() - new Date(left.createdAt).getTime(),
+    );
+    const unreadCount = rows.filter((item) => !item.read).length;
+    notificationDot.hidden = unreadCount === 0;
+    notificationBadge.hidden = unreadCount === 0;
+    notificationBadge.textContent = unreadCount > 9 ? "9+" : String(unreadCount);
+    notificationEmpty.hidden = rows.length > 0;
+    notificationList.innerHTML = rows.map((item) => {
+      const row = state.liveClasses.find((liveClass) => String(liveClass.id) === item.classId);
+      const title = item.type === "class-reminder"
+        ? "Class reminder"
+        : item.type === "class-starting-now"
+          ? "Class starting now"
+          : item.type === "class-cancelled"
+            ? "Class cancelled"
+            : "Class rescheduled";
+      const classLabel = classNameForNotification(row || {});
+      const classContext = ["class-rescheduled", "class-cancelled"].includes(item.type)
+        ? `<span class="notification-class-context">${escapeHtml(classLabel)}</span>`
+        : "";
+      const body = item.type === "class-rescheduled"
+        ? `<span class="notification-change-old">Old: ${escapeHtml(formatNotificationRange(item.oldStartAt, item.oldEndAt))}</span><strong class="notification-change-new">New: ${escapeHtml(formatNotificationRange(item.newStartAt, item.newEndAt))}</strong>`
+        : `<span class="notification-message">${escapeHtml(notificationMessage(item, row))}</span>`;
+      const accessibleMessage = item.type === "class-rescheduled"
+        ? `Old: ${formatNotificationRange(item.oldStartAt, item.oldEndAt)}. New: ${formatNotificationRange(item.newStartAt, item.newEndAt)}.`
+        : notificationMessage(item, row);
+      const joinButton = item.type === "class-starting-now"
+        ? `<button class="notification-join" type="button" data-notification-join="${escapeHtml(item.id)}">Join</button>`
+        : "";
+      return `<article class="notification-item${item.read ? "" : " unread"}" role="listitem" tabindex="0" data-notification-id="${escapeHtml(item.id)}" aria-label="${escapeHtml(`${title}. ${classLabel}. ${accessibleMessage} ${notificationRelativeTime(item.createdAt)}`)}">
+        <span class="notification-item-icon ${item.type}" aria-hidden="true"><i class="${notificationIcon(item.type)}"></i></span>
+        <span class="notification-item-copy">
+          <strong class="notification-item-title">${title}</strong>
+          ${classContext}
+          ${body}
+          <time class="notification-item-time" datetime="${escapeHtml(item.createdAt)}" data-notification-time="${escapeHtml(item.id)}">${escapeHtml(notificationRelativeTime(item.createdAt))}</time>
+        </span>
+        ${joinButton}
+        ${item.read ? "" : '<span class="notification-unread-dot" aria-hidden="true"></span>'}
+      </article>`;
+    }).join("");
+  }
+
+  function updateNotificationBadge() {
+    renderNotificationPanel();
+  }
+
+  function updateNotificationTimeLabels() {
+    notificationList.querySelectorAll("[data-notification-time]").forEach((timeElement) => {
+      const notification = notificationStore.notifications.find((item) => item.id === timeElement.dataset.notificationTime);
+      if (notification) timeElement.textContent = notificationRelativeTime(notification.createdAt);
+    });
+  }
+
+  function positionNotificationPanel() {
+    const buttonRect = notificationButton.getBoundingClientRect();
+    const wrapperRect = notifications.getBoundingClientRect();
+    const panelWidth = Math.min(370, window.innerWidth - 24);
+    const mobile = window.innerWidth < 560;
+    let panelLeft = mobile ? 12 : buttonRect.left;
+    if (!mobile && panelLeft + panelWidth > window.innerWidth - 12) {
+      panelLeft = Math.max(12, buttonRect.right - panelWidth);
+    }
+    notificationPanel.style.width = `${panelWidth}px`;
+    notificationPanel.style.left = `${panelLeft - wrapperRect.left}px`;
+    notificationPanel.style.right = "auto";
+  }
+
+  function closeNotifications() {
+    notificationPanel.hidden = true;
+    notificationButton.setAttribute("aria-expanded", "false");
+  }
+
+  function saveNotificationReadState(notification) {
+    notification.read = true;
+    saveNotificationStore();
+    updateNotificationBadge();
+  }
+
+  function classSnapshot(row) {
+    const start = classStartsAt(row);
+    return {
+      startAt: start ? start.toISOString() : "",
+      endAt: start ? classEndsAt(row, start).toISOString() : "",
+      status: classStatusValue(row),
+    };
+  }
+
+  function processClassNotifications(renderList = false) {
+    if (!notificationStore.ownerId) return;
+    const now = new Date();
+    const liveClasses = state.liveClasses.filter((row) =>
+      row?.id && String(row.publication_status || "published").toLowerCase() !== "draft",
+    );
+    let changed = false;
+
+    if (!notificationStore.snapshotsInitialized) {
+      liveClasses.forEach((row) => {
+        const snapshot = classSnapshot(row);
+        notificationStore.classSnapshots[String(row.id)] = snapshot;
+        if (isCancelledClass(row)) {
+          const updatedAt = new Date(row.updated_at || 0);
+          if (Number.isFinite(updatedAt.getTime()) && now.getTime() - updatedAt.getTime() <= 30 * 24 * 60 * 60_000) {
+            changed = addClassNotification("class-cancelled", row, {
+              startAt: classStartsAt(row),
+              createdAt: updatedAt.toISOString(),
+            }) || changed;
+          }
+        }
+      });
+      notificationStore.snapshotsInitialized = true;
+      changed = true;
+    } else {
+      liveClasses.forEach((row) => {
+        const classId = String(row.id);
+        const current = classSnapshot(row);
+        const previous = notificationStore.classSnapshots[classId];
+        const scheduleChanged = previous?.startAt && current.startAt &&
+          (previous.startAt !== current.startAt || (previous.endAt && current.endAt && previous.endAt !== current.endAt));
+        if (scheduleChanged) {
+          changed = removeTimingNotifications(classId, previous.startAt) || changed;
+          if (isCancelledClass(row)) {
+            changed = addClassNotification("class-cancelled", row, {
+              startAt: new Date(previous.startAt),
+              oldStartAt: previous.startAt,
+              oldEndAt: previous.endAt,
+              createdAt: row.updated_at || now.toISOString(),
+            }) || changed;
+          } else {
+            changed = addClassNotification("class-rescheduled", row, {
+              startAt: new Date(current.startAt),
+              identityTime: current.startAt,
+              oldStartAt: previous.startAt,
+              newStartAt: current.startAt,
+              oldEndAt: previous.endAt,
+              newEndAt: current.endAt,
+              createdAt: row.updated_at || now.toISOString(),
+            }) || changed;
+          }
+        } else if (isCancelledClass(row) && !["cancelled", "canceled"].includes(previous?.status)) {
+          changed = removeTimingNotifications(classId, previous?.startAt || current.startAt) || changed;
+          changed = addClassNotification("class-cancelled", row, {
+            startAt: previous?.startAt ? new Date(previous.startAt) : classStartsAt(row),
+            createdAt: row.updated_at || now.toISOString(),
+          }) || changed;
+        }
+        if (!previous || previous.startAt !== current.startAt || previous.endAt !== current.endAt || previous.status !== current.status) {
+          changed = true;
+        }
+        notificationStore.classSnapshots[classId] = current;
+      });
+    }
+
+    liveClasses.forEach((row) => {
+      const start = classStartsAt(row);
+      if (!start) return;
+      const end = classEndsAt(row, start);
+      const classId = String(row.id);
+      if (isCancelledClass(row)) return;
+      if (isFinishedClass(row) || now >= end) {
+        changed = removeTimingNotifications(classId, start.toISOString()) || changed;
+        return;
+      }
+      if (now >= new Date(start.getTime() - 60 * 60_000) && now < start) {
+        changed = addClassNotification("class-reminder", row, { startAt: start }) || changed;
+      } else if (now >= start && now < end) {
+        changed = addClassNotification("class-starting-now", row, { startAt: start }) || changed;
+      }
+    });
+
+    if (changed) saveNotificationStore();
+    if (changed || renderList) renderNotificationPanel();
+    else updateNotificationTimeLabels();
+    updateNotificationDetailsStatus();
+  }
+
+  function classStatusLabel(row, notification, now = new Date()) {
+    if (!row) return "This class is no longer available.";
+    if (notification.type === "class-cancelled" || isCancelledClass(row)) return "Cancelled";
+    if (notification.type === "class-rescheduled") return "Rescheduled";
+    const start = classStartsAt(row);
+    if (!start) return "Scheduled";
+    const end = classEndsAt(row, start);
+    if (isFinishedClass(row) || now >= end) return "Completed";
+    if (now >= start) return "Starting now";
+    const minutes = Math.max(0, Math.ceil((start.getTime() - now.getTime()) / 60_000));
+    if (minutes < 60) return `Starts in ${minutes} min`;
+    const hours = Math.floor(minutes / 60);
+    const remainingMinutes = minutes % 60;
+    return `Starts in ${hours} hr${hours === 1 ? "" : "s"}${remainingMinutes ? ` ${remainingMinutes} min` : ""}`;
+  }
+
+  function joinIsAvailable(row, now = new Date()) {
+    if (!row || isCancelledClass(row) || isFinishedClass(row)) return false;
+    const start = classStartsAt(row);
+    return Boolean(start && now >= new Date(start.getTime() - 10 * 60_000) && now < classEndsAt(row, start));
+  }
+
+  function renderNotificationDetails() {
+    const notification = notificationStore.notifications.find((item) => item.id === selectedNotificationId);
+    if (!notification) return;
+    const row = state.liveClasses.find((item) => String(item.id) === notification.classId);
+    const isCancelled = notification.type === "class-cancelled" || isCancelledClass(row);
+    $("notificationDetailsTitle").textContent = row
+      ? row.title || subjectOf(row) || "Class details"
+      : "Class details";
+    if (!row) {
+      const changeMarkup = notification.type === "class-rescheduled"
+        ? `<p><del>Old: ${escapeHtml(formatNotificationRange(notification.oldStartAt, notification.oldEndAt))}</del></p><p><strong>New: ${escapeHtml(formatNotificationRange(notification.newStartAt, notification.newEndAt))}</strong></p>`
+        : "";
+      notificationDetailsContent.innerHTML = `<p class="notification-class-unavailable">This class is no longer available.</p>${changeMarkup}`;
+      notificationDetailsJoin.hidden = true;
+      updateNotificationDetailsStatus();
+      return;
+    }
+
+    const start = classStartsAt(row);
+    const end = start ? classEndsAt(row, start) : null;
+    const grade = gradeOf(row) || "—";
+    const stream = String(row.stream || row.class_stream || "").trim();
+    const group = `Class ${grade}${stream ? ` · ${sectionLabels[stream.toLowerCase()] || stream}` : ""}`;
+    const subject = subjectOf(row) || row.title || "—";
+    const duration = start && end ? Math.max(0, Math.round((end - start) / 60_000)) : Number(row.duration_minutes) || 60;
+    const studentCount = state.studentsAvailable
+      ? state.students.filter((student) =>
+        gradeOf(student) === gradeOf(row) &&
+        String(student.stream || student.class_stream || "").trim().toLowerCase() === stream.toLowerCase(),
+      ).length
+      : "Unavailable";
+    const details = [
+      ["Subject", subject],
+      ["Class / grade and section", group],
+      ["Date", start ? fmtDate(start) : "—"],
+      ["Start time", start ? formatNotificationTime(start) : "—"],
+      ["End time", end ? formatNotificationTime(end) : "—"],
+      ["Duration", `${duration} minutes`],
+      row.topic || row.description ? ["Topic or description", row.topic || row.description] : null,
+      row.meeting_platform ? ["Meeting mode", row.meeting_platform] : null,
+      ["Students assigned", String(studentCount)],
+    ].filter(Boolean);
+    const changes = notification.type === "class-rescheduled"
+      ? `<div class="notification-detail-change"><span>Old time</span><del>${escapeHtml(formatNotificationRange(notification.oldStartAt, notification.oldEndAt))}</del><span>New time</span><strong>${escapeHtml(formatNotificationRange(notification.newStartAt, notification.newEndAt))}</strong></div>`
+      : "";
+    notificationDetailsContent.innerHTML = `<dl class="notification-detail-list">${details.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>${changes}<p class="notification-detail-status"><strong>Status</strong><span id="notificationDetailStatus"></span></p>`;
+    notificationDetailsJoin.hidden = isCancelled;
+    updateNotificationDetailsStatus();
+  }
+
+  function updateNotificationDetailsStatus() {
+    if (!notificationDetailsDialog?.open) return;
+    const notification = notificationStore.notifications.find((item) => item.id === selectedNotificationId);
+    const row = notification && state.liveClasses.find((item) => String(item.id) === notification.classId);
+    const status = $("notificationDetailStatus");
+    if (status) status.textContent = classStatusLabel(row, notification, new Date());
+    notificationDetailsJoin.hidden = !row || !notification || notification.type === "class-cancelled" || isCancelledClass(row);
+    notificationDetailsJoin.disabled = !joinIsAvailable(row);
+  }
+
+  function openNotificationDetails(notification, trigger) {
+    if (!notification) return;
+    notificationReturnFocus = trigger?.isConnected ? trigger : notificationButton;
+    selectedNotificationId = notification.id;
+    closeNotifications();
+    saveNotificationReadState(notification);
+    renderNotificationDetails();
+    if (!notificationDetailsDialog.open) notificationDetailsDialog.showModal();
+    updateNotificationDetailsStatus();
+  }
+
+  async function joinClassFromNotification(notification, button) {
+    const row = state.liveClasses.find((item) => String(item.id) === notification.classId);
+    saveNotificationReadState(notification);
+    if (!row) {
+      window.location.assign("live_classes.html");
+      return;
+    }
+    const meetingWindow = window.open("about:blank", "_blank");
+    if (meetingWindow) meetingWindow.opener = null;
+    button.disabled = true;
+    try {
+      const meetingUrl = await window.LiveClassService?.getMeetingUrl?.(notification.classId);
+      if (!meetingUrl) {
+        meetingWindow?.close();
+        window.location.assign("live_classes.html");
+        return;
+      }
+      const parsedUrl = new URL(meetingUrl);
+      if (parsedUrl.protocol !== "https:") throw new Error("Meeting link is not a secure HTTPS URL.");
+      if (meetingWindow) meetingWindow.location.replace(parsedUrl.href);
+      else window.location.assign(parsedUrl.href);
+    } catch (error) {
+      meetingWindow?.close();
+      console.error("Could not open the class meeting from its notification.", error);
+      window.location.assign("live_classes.html");
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  notificationButton.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const isOpen = notificationButton.getAttribute("aria-expanded") === "true";
+    notificationPanel.hidden = isOpen;
+    notificationButton.setAttribute("aria-expanded", String(!isOpen));
+    if (!isOpen) positionNotificationPanel();
+  });
+  $("markAllNotificationsRead").addEventListener("click", () => {
+    notificationStore.notifications.forEach((item) => { item.read = true; });
+    saveNotificationStore();
+    renderNotificationPanel();
+  });
+  notificationList.addEventListener("click", (event) => {
+    const joinButton = event.target.closest("[data-notification-join]");
+    if (joinButton) {
+      event.stopPropagation();
+      const notification = notificationStore.notifications.find((item) => item.id === joinButton.dataset.notificationJoin);
+      if (notification) void joinClassFromNotification(notification, joinButton);
+      return;
+    }
+    const itemElement = event.target.closest("[data-notification-id]");
+    if (!itemElement) return;
+    const notification = notificationStore.notifications.find((item) => item.id === itemElement.dataset.notificationId);
+    if (notification) openNotificationDetails(notification, itemElement);
+  });
+  notificationList.addEventListener("keydown", (event) => {
+    if (!["Enter", " "].includes(event.key) || event.target.closest("button")) return;
+    const itemElement = event.target.closest("[data-notification-id]");
+    if (!itemElement) return;
+    event.preventDefault();
+    const notification = notificationStore.notifications.find((item) => item.id === itemElement.dataset.notificationId);
+    if (notification) openNotificationDetails(notification, itemElement);
+  });
+  window.addEventListener("resize", () => {
+    if (!notificationPanel.hidden) positionNotificationPanel();
+  });
+  document.addEventListener("click", (event) => {
+    if (!notifications.contains(event.target)) closeNotifications();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !notificationPanel.hidden && !notificationDetailsDialog.open) {
+      closeNotifications();
+      notificationButton.focus();
+    }
+  });
+  $("closeNotificationDetailsX").addEventListener("click", () => notificationDetailsDialog.close());
+  $("closeNotificationDetails").addEventListener("click", () => notificationDetailsDialog.close());
+  notificationDetailsDialog.addEventListener("click", (event) => {
+    if (event.target === notificationDetailsDialog) notificationDetailsDialog.close();
+  });
+  notificationDetailsDialog.addEventListener("close", () => {
+    selectedNotificationId = "";
+    if (notificationReturnFocus?.isConnected) notificationReturnFocus.focus();
+    else notificationButton.focus();
+  });
+  notificationDetailsDialog.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab") return;
+    const focusable = [...notificationDetailsDialog.querySelectorAll('button:not([disabled]):not([hidden]), a[href]:not([hidden])')]
+      .filter((element) => element.getClientRects().length > 0);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+  notificationDetailsJoin.addEventListener("click", () => {
+    const notification = notificationStore.notifications.find((item) => item.id === selectedNotificationId);
+    if (notification) void joinClassFromNotification(notification, notificationDetailsJoin);
+  });
+  window.addEventListener("storage", (event) => {
+    if (event.key !== notificationStorageKey || !event.newValue) return;
+    try {
+      const stored = JSON.parse(event.newValue);
+      if (stored?.ownerId !== notificationStore.ownerId) return;
+      notificationStore.notifications = Array.isArray(stored.notifications)
+        ? stored.notifications.filter((item) => item && notificationTypes.has(item.type) && typeof item.id === "string")
+          .map((item) => ({ ...item, read: Boolean(item.read) }))
+        : [];
+      notificationStore.classSnapshots = stored.classSnapshots && typeof stored.classSnapshots === "object"
+        ? stored.classSnapshots
+        : {};
+      renderNotificationPanel();
+      renderNotificationDetails();
+    } catch (error) {
+      console.error("Could not synchronize teacher notification state across tabs.", error);
+    }
+  });
+
+  // REMOVE BEFORE PRODUCTION
+  window.testNotifications = (action = "create") => {
+    const testClassId = "teacher-notification-test-class";
+    const testClass = state.liveClasses.find((item) => String(item.id) === testClassId);
+    if (action === "create") {
+      notificationStore.notifications = notificationStore.notifications.filter((item) => item.classId !== testClassId);
+      const startsAt = new Date(Date.now() + 61 * 60_000);
+      startsAt.setMilliseconds(0);
+      const endsAt = new Date(startsAt.getTime() + 60 * 60_000);
+      const row = {
+        id: testClassId,
+        title: "Notification test class",
+        subject_name: "Mathematics",
+        subject: "Mathematics",
+        grade: "10",
+        class_grade: "10",
+        stream: "",
+        topic: "Temporary notification test",
+        class_date: `${startsAt.getFullYear()}-${String(startsAt.getMonth() + 1).padStart(2, "0")}-${String(startsAt.getDate()).padStart(2, "0")}`,
+        start_time: localTimeValue(startsAt),
+        end_time: localTimeValue(endsAt),
+        duration_minutes: 60,
+        status: "scheduled",
+        publication_status: "published",
+        updated_at: new Date().toISOString(),
+      };
+      state.liveClasses = [...state.liveClasses.filter((item) => String(item.id) !== testClassId), row];
+      delete notificationStore.classSnapshots[testClassId];
+      processClassNotifications();
+      saveNotificationStore();
+      return row;
+    }
+    if (!testClass) throw new Error('Create a test class first with testNotifications("create").');
+    if (action === "starting-now") {
+      const previousStart = notificationStore.classSnapshots[testClassId]?.startAt;
+      if (previousStart) removeTimingNotifications(testClassId, previousStart);
+      const startsAt = new Date(Date.now() - 60_000);
+      const endsAt = new Date(Date.now() + 59 * 60_000);
+      startsAt.setMilliseconds(0);
+      endsAt.setMilliseconds(0);
+      testClass.class_date = `${startsAt.getFullYear()}-${String(startsAt.getMonth() + 1).padStart(2, "0")}-${String(startsAt.getDate()).padStart(2, "0")}`;
+      testClass.start_time = localTimeValue(startsAt);
+      testClass.end_time = localTimeValue(endsAt);
+      notificationStore.classSnapshots[testClassId] = classSnapshot(testClass);
+      testClass.updated_at = new Date().toISOString();
+    } else if (action === "reschedule") {
+      const startsAt = new Date(Date.now() + 3 * 60 * 60_000);
+      const endsAt = new Date(startsAt.getTime() + 60 * 60_000);
+      startsAt.setMilliseconds(0);
+      endsAt.setMilliseconds(0);
+      testClass.class_date = `${startsAt.getFullYear()}-${String(startsAt.getMonth() + 1).padStart(2, "0")}-${String(startsAt.getDate()).padStart(2, "0")}`;
+      testClass.start_time = localTimeValue(startsAt);
+      testClass.end_time = localTimeValue(endsAt);
+      testClass.updated_at = new Date().toISOString();
+    } else if (action === "cancel") {
+      testClass.status = "cancelled";
+      testClass.updated_at = new Date().toISOString();
+    } else {
+      throw new Error('Use "create", "starting-now", "reschedule", or "cancel".');
+    }
+    processClassNotifications();
+    saveNotificationStore();
+    return testClass;
+  };
+
+  window.setInterval(() => {
+    processClassNotifications();
+    updateNotificationDetailsStatus();
+  }, 30_000);
 
   function updateClock() {
     const now = new Date();
@@ -594,6 +1251,7 @@
       if (profileError) throw new Error(`Unable to load your teacher profile. Check your access permissions. ${profileError.message}`);
       if (!profile) throw new Error("No teacher record was found for the authenticated account.");
       state.profile = profile;
+      loadNotificationStore(profile.id);
 
       const teacherDbId = profile.id;
       const [gradeGroups, materialResult] = await Promise.all([
@@ -632,6 +1290,7 @@
       }
       state.liveClasses = liveClasses;
       state.announcements = announcements;
+      processClassNotifications(true);
       renderAll();
       schedulePerformanceChartRefresh();
 
