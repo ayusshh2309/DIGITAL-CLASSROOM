@@ -180,78 +180,6 @@
         width: calc(100% - 280px);
       }
 
-      /* Header */
-      .header {
-        height: 76px;
-        background: transparent;
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        padding: 0 40px;
-        gap: 20px;
-      }
-
-      .notif-bell {
-        position: relative;
-        background: #fff;
-        width: 46px;
-        height: 46px;
-        border-radius: 50%;
-        display: grid;
-        place-items: center;
-        box-shadow: var(--shadow-sm);
-        cursor: pointer;
-        font-size: 1.25rem;
-      }
-
-      .notif-badge {
-        position: absolute;
-        top: 2px;
-        right: 2px;
-        background: var(--danger);
-        color: white;
-        font-size: 0.72rem;
-        font-weight: 800;
-        width: 20px;
-        height: 20px;
-        border-radius: 50%;
-        display: grid;
-        place-items: center;
-      }
-
-      .user-profile {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        background: #fff;
-        padding: 6px 18px 6px 8px;
-        border-radius: 30px;
-        box-shadow: var(--shadow-sm);
-      }
-
-      .user-avatar {
-        width: 42px;
-        height: 42px;
-        border-radius: 50%;
-        object-fit: cover;
-      }
-
-      .user-info {
-        display: flex;
-        flex-direction: column;
-      }
-
-      .user-name {
-        font-size: 1rem;
-        font-weight: 700;
-        color: var(--text-main);
-      }
-
-      .user-role {
-        font-size: 0.8rem;
-        color: var(--text-muted);
-      }
-
       /* Main Container */
       .main-box-container {
         margin: 0 40px 24px 40px;
@@ -268,13 +196,15 @@
 
       .welcome-banner {
         display: grid;
-        grid-template-columns: auto minmax(220px, 1.2fr) auto;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+          "main quote"
+          "sub quote";
         align-items: center;
-        gap: 18px;
+        gap: 4px 24px;
         position: relative;
         overflow: hidden;
-        min-height: 92px;
-        padding: 18px 26px 18px 18px;
+        padding: 22px 26px;
         border: 1px solid rgba(148, 163, 184, 0.18);
         border-radius: 18px;
         background: linear-gradient(90deg, rgba(164, 230, 213, 0.96) 0%, rgba(197, 235, 209, 0.78) 48%, rgba(216, 242, 230, 0.92) 100%);
@@ -295,25 +225,12 @@
       }
 
       .welcome-main {
+        grid-area: main;
         display: flex;
         align-items: center;
-        gap: 14px;
         position: relative;
         z-index: 1;
         flex: 1;
-      }
-
-      .welcome-icon {
-        width: 52px;
-        height: 52px;
-        border-radius: 16px;
-        display: grid;
-        place-items: center;
-        background: rgba(26, 49, 38, 0.92);
-        color: #ffffff;
-        font-size: 1.55rem;
-        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
-        flex-shrink: 0;
       }
 
       .welcome-text {
@@ -321,29 +238,31 @@
         z-index: 1;
       }
 
+      .welcome-main h1,
       .welcome-text h1 {
-        font-size: clamp(2.1rem, 2.5vw, 3.2rem);
-        line-height: 1.08;
-        font-weight: 800;
+        font-size: clamp(22px, 2.2vw, 28px);
+        line-height: 1.2;
+        font-weight: 700;
         letter-spacing: -0.04em;
         margin: 0;
         color: var(--text-main);
       }
 
       .welcome-subtext {
+        grid-area: sub;
         position: relative;
         z-index: 1;
         color: rgba(15, 23, 42, 0.72);
-        font-size: 1.05rem;
-        line-height: 1.5;
-        min-width: 190px;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        min-width: 0;
       }
 
       .welcome-meta {
         display: flex;
         align-items: center;
         gap: 8px;
-        margin-top: 10px;
+        margin-top: 12px;
         flex-wrap: wrap;
       }
 
@@ -351,12 +270,12 @@
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        padding: 6px 10px;
+        padding: 6px 12px;
         border: 1px solid rgba(255, 255, 255, 0.72);
         border-radius: 999px;
         background: rgba(255, 255, 255, 0.72);
         color: #0f4f53;
-        font-size: 0.72rem;
+        font-size: 0.78rem;
         font-weight: 700;
         white-space: nowrap;
         box-shadow: 0 2px 8px rgba(15, 118, 110, 0.05);
@@ -368,13 +287,14 @@
       }
 
       .welcome-quote {
+        grid-area: quote;
         position: relative;
         z-index: 1;
         display: flex;
         align-items: center;
         gap: 10px;
         color: rgba(15, 23, 42, 0.78);
-        font-size: 0.9rem;
+        font-size: 0.85rem;
         font-style: italic;
         font-weight: 700;
         text-align: left;
@@ -463,37 +383,27 @@
       .stats-grid {
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-auto-rows: 1fr;
         gap: 18px;
       }
 
       .stat-card {
+        position: relative;
         background: rgba(255, 255, 255, 0.72);
         border-radius: 18px;
-        padding: 16px 18px;
+        padding: 12px 16px;
         display: flex;
-        align-items: center;
-        gap: 12px;
+        flex-direction: column;
+        align-items: stretch;
         box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
         border: 1px solid rgba(148, 163, 184, 0.18);
-        min-height: 76px;
+        min-height: 116px;
         transition: transform 0.2s ease, box-shadow 0.2s ease;
       }
 
       .stat-card:hover {
         transform: translateY(-2px);
         box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
-      }
-
-      .stat-icon {
-        width: 42px;
-        height: 42px;
-        border-radius: 12px;
-        display: grid;
-        place-items: center;
-        font-size: 1.3rem;
-        color: #fff;
-        flex-shrink: 0;
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
       }
 
       .icon-purple {
@@ -515,44 +425,46 @@
       .stat-content {
         display: flex;
         flex-direction: column;
-        justify-content: center;
+        justify-content: flex-start;
         min-width: 0;
+        padding-right: 20px;
       }
 
       .stat-number {
-        font-size: 2.2rem;
+        font-size: 1.75rem;
         font-weight: 800;
-        line-height: 1;
+        line-height: 1.1;
         color: var(--text-main);
+        margin-top: 4px;
       }
 
       .stat-label {
-        font-size: 0.92rem;
+        font-size: 1rem;
         color: var(--text-main);
-        margin-top: 4px;
-        font-weight: 600;
-        line-height: 1.3;
+        font-weight: 700;
+        line-height: 1.25;
+      }
+
+      .teacher-dashboard .stat-card .stat-label {
+        color: var(--text-main) !important;
       }
 
       .stat-trend {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        font-size: 0.72rem;
-        margin-top: 4px;
+        display: block;
+        font-size: 0.78rem;
+        margin-top: 5px;
         font-weight: 700;
         color: rgba(15, 23, 42, 0.7);
+        line-height: 1.35;
+        overflow-wrap: anywhere;
       }
 
-      .trend-plus {
-        color: #059669;
-      }
-
-      .stat-trend::before {
-        content: "↑";
-        font-size: 0.75rem;
-        font-weight: 800;
-      }
+      .stat-card.tone-blue .stat-trend { color: #3979d6; }
+      .stat-card.tone-teal .stat-trend { color: #159da0; }
+      .stat-card.tone-purple .stat-trend { color: #7653e8; }
+      .stat-card.tone-green .stat-trend { color: #2f9b70; }
+      .stat-card.tone-orange .stat-trend { color: #cf8431; }
+      .stat-card .stat-arrow { position: absolute; top: 17px; right: 17px; color: #9aa8b7; font-size: 12px; }
 
       /* Grid 2-Column Split */
       .grid-2-col {
@@ -992,7 +904,7 @@
         }
       }
 
-      @media (max-width: 768px) {
+      @media (max-width: 760px) {
         .sidebar {
           display: flex;
         }
@@ -1008,7 +920,7 @@
           margin: 0 16px 20px 16px;
         }
         .stats-grid {
-          grid-template-columns: 1fr;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
         .classes-grid {
           grid-template-columns: 1fr;
@@ -1017,9 +929,26 @@
           grid-template-columns: 1fr 1fr;
         }
         .welcome-banner {
-          align-items: flex-start;
-          flex-direction: column;
-          padding: 24px;
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-areas:
+            "main"
+            "sub"
+            "quote";
+          align-items: start;
+          gap: 4px;
+          padding: 18px 16px 20px;
+        }
+      }
+
+      @media (max-width: 800px) {
+        .stats-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 560px) {
+        .stats-grid {
+          grid-template-columns: minmax(0, 1fr);
         }
       }
     </style>
@@ -1032,7 +961,6 @@
     <main class="page-content teacher-dashboard" id="teacherDashboard">
         <div class="welcome-banner">
           <div class="welcome-main">
-            <div class="welcome-icon">[[icon:book-open]]</div>
             <h1 id="greetingEl">Good morning, Ready!</h1>
           </div>
 
@@ -1059,49 +987,49 @@
 
         <!-- Stats Grid -->
         <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-icon icon-purple">�</div>
+          <div class="stat-card tone-teal">
             <div class="stat-content">
-              <span class="stat-number" id="statMaterials">0</span>
               <span class="stat-label">Materials Uploaded</span>
+              <span class="stat-number" id="statMaterials">0</span>
               <span class="stat-trend trend-plus" id="statMaterialsTrend">0 this week</span>
             </div>
+            <i class="fa-solid fa-chevron-right stat-arrow" aria-hidden="true"></i>
           </div>
 
-          <div class="stat-card">
-            <div class="stat-icon icon-teal">[[icon:file-pen]]</div>
+          <div class="stat-card tone-blue">
             <div class="stat-content">
-              <span class="stat-number" id="statLessons">0</span>
               <span class="stat-label">Lessons Created</span>
+              <span class="stat-number" id="statLessons">0</span>
               <span class="stat-trend trend-plus" id="statLessonsTrend">0 this week</span>
             </div>
+            <i class="fa-solid fa-chevron-right stat-arrow" aria-hidden="true"></i>
           </div>
 
-          <div class="stat-card">
-            <div class="stat-icon icon-green">[[icon:circle-check]]</div>
+          <div class="stat-card tone-purple">
             <div class="stat-content">
-              <span class="stat-number" id="statQuizzes">0</span>
               <span class="stat-label">Quizzes Published</span>
+              <span class="stat-number" id="statQuizzes">0</span>
               <span class="stat-trend trend-plus" id="statQuizzesTrend">0 this week</span>
             </div>
+            <i class="fa-solid fa-chevron-right stat-arrow" aria-hidden="true"></i>
           </div>
 
-          <div class="stat-card">
-            <div class="stat-icon icon-orange">[[icon:video]]</div>
+          <div class="stat-card tone-orange">
             <div class="stat-content">
-              <span class="stat-number" id="statLive">0</span>
               <span class="stat-label">Live Classes</span>
+              <span class="stat-number" id="statLive">0</span>
               <span class="stat-trend trend-plus" id="statLiveTrend">0 this week</span>
             </div>
+            <i class="fa-solid fa-chevron-right stat-arrow" aria-hidden="true"></i>
           </div>
 
-          <div class="stat-card">
-            <div class="stat-icon icon-blue">[[icon:users]]</div>
+          <div class="stat-card tone-green">
             <div class="stat-content">
-              <span class="stat-number" id="statStudents">0</span>
               <span class="stat-label">Total Students</span>
+              <span class="stat-number" id="statStudents">0</span>
               <span class="stat-trend">Across all classes</span>
             </div>
+            <i class="fa-solid fa-chevron-right stat-arrow" aria-hidden="true"></i>
           </div>
         </div>
 
@@ -1130,7 +1058,7 @@
                 <button class="btn-manage-class">Manage Class</button>
               </div>
               <div class="class-card">
-                <div class="class-badge-icon icon-orange">∑</div>
+                <div class="class-badge-icon icon-orange"><i class="fa-solid fa-atom" aria-hidden="true"></i></div>
                 <span class="class-title">Class 12</span>
                 <span class="class-sub">Physics</span>
                 <span class="class-students">[[icon:users]] 28 Students</span>
@@ -1191,7 +1119,7 @@
               <span class="action-arrow" aria-hidden="true">→</span>
             </a>
             <a class="action-card" id="quickLiveBtn" href="live_classes.html">
-              <div class="action-icon icon-blue">◉</div>
+              <div class="action-icon icon-blue"><i class="fa-solid fa-video" aria-hidden="true"></i></div>
               <div class="action-copy">
                 <span class="action-title">Start Live Class</span>
                 <span class="action-desc">Go Live with Students</span>
@@ -1207,7 +1135,7 @@
               <span class="action-arrow" aria-hidden="true">→</span>
             </a>
             <a class="action-card" href="calendar.html">
-              <div class="action-icon icon-purple">▣</div>
+              <div class="action-icon icon-purple"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i></div>
               <div class="action-copy">
                 <span class="action-title">View Calendar</span>
                 <span class="action-desc">Manage Schedule</span>
@@ -1215,7 +1143,7 @@
               <span class="action-arrow" aria-hidden="true">→</span>
             </a>
             <a class="action-card" href="attendance.html">
-              <div class="action-icon icon-teal">✓</div>
+              <div class="action-icon icon-teal"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i></div>
               <div class="action-copy">
                 <span class="action-title">Take Attendance</span>
                 <span class="action-desc">Mark Today's Attendance</span>
@@ -1223,7 +1151,7 @@
               <span class="action-arrow" aria-hidden="true">→</span>
             </a>
             <a class="action-card" href="student_performance.html">
-              <div class="action-icon icon-green">●</div>
+              <div class="action-icon icon-green"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></div>
               <div class="action-copy">
                 <span class="action-title">Student Performance</span>
                 <span class="action-desc">View Student Progress</span>
@@ -1244,6 +1172,8 @@
           <h3 id="modalTitle">Upload New Material</h3>
           <button
             id="closeModalBtn"
+            type="button"
+            aria-label="Close upload dialog"
             style="
               border: none;
               background: transparent;
@@ -1251,7 +1181,7 @@
               cursor: pointer;
             "
           >
-            ✕
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
           </button>
         </div>
         <form id="materialForm">
@@ -1349,13 +1279,9 @@
         const personal = registration.personal || {};
         const professional = registration.professional || {};
         const name = personal.fullName || personal.full_name || "Teacher";
-        const profileName = document.getElementById("profileNameEl");
         const greeting = document.getElementById("greetingEl");
-        const avatar = document.getElementById("avatarImg");
 
-        if (profileName) profileName.textContent = name;
         if (greeting) greeting.textContent = `Good morning, ${name}!`;
-        if (avatar && personal.profilePhoto) avatar.src = personal.profilePhoto;
 
         let selectedClasses = [];
         let classLoadFailed = false;
@@ -1511,12 +1437,8 @@
                 .single();
 
               if (profile) {
-                document.getElementById("profileNameEl").textContent =
-                  profile.full_name || "Ready";
                 document.getElementById("greetingEl").textContent =
                   `Good morning, ${profile.full_name || "Ready"}!`;
-                if (profile.avatar_url)
-                  document.getElementById("avatarImg").src = profile.avatar_url;
               }
             }
           } catch (err) {

@@ -5,16 +5,25 @@
 
   root.innerHTML = `
     <section class="dashboard-hero" aria-labelledby="greetingEl">
-      <span class="hero-mark" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
       <div class="hero-copy">
         <h1 id="greetingEl">Good morning!</h1>
         <p>Here's what's happening in your classroom today.</p>
         <div class="hero-meta" aria-label="Current local date and time">
           <span class="hero-meta-pill"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span id="dashboardDate"></span></span>
           <span class="hero-meta-pill"><i class="fa-regular fa-clock" aria-hidden="true"></i><span id="dashboardTime"></span></span>
+          <div class="dashboard-notifications" id="dashboardNotifications">
+            <button class="dashboard-notification-button" id="dashboardNotificationButton" type="button" aria-label="Notifications" aria-controls="dashboardNotificationPanel" aria-expanded="false">
+              <i class="fa-regular fa-bell" aria-hidden="true"></i>
+              <span class="dashboard-notification-label">Notifications</span>
+              <span class="dashboard-notification-badge" id="dashboardNotificationBadge" aria-hidden="true" hidden></span>
+            </button>
+            <div class="dashboard-notification-panel" id="dashboardNotificationPanel" role="status" hidden>No new notifications</div>
+          </div>
         </div>
       </div>
-      <div class="hero-quote"><span>“Better Teaching<br>Builds Brighter Futures”</span><i class="fa-solid fa-seedling" aria-hidden="true"></i></div>
+      <div class="hero-aside">
+        <div class="hero-quote"><span>“Better Teaching<br>Builds Brighter Futures”</span><i class="fa-solid fa-seedling" aria-hidden="true"></i></div>
+      </div>
     </section>
     <section class="dashboard-stats" aria-label="Classroom statistics" id="dashboardStats"></section>
     <div class="dashboard-analytics">
@@ -46,10 +55,45 @@
   const $ = (id) => document.getElementById(id);
   const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
   let teacherName = "N/A";
-  const profileName = () => document.getElementById("profileNameEl");
-  const avatar = () => document.getElementById("avatarImg");
-  if (profileName()) profileName().textContent = "Loading profile...";
-  if (avatar()) avatar().hidden = true;
+  const notificationButton = $("dashboardNotificationButton");
+  const notificationPanel = $("dashboardNotificationPanel");
+  const notifications = $("dashboardNotifications");
+  const positionNotificationPanel = () => {
+    const buttonRect = notificationButton.getBoundingClientRect();
+    const wrapperRect = notifications.getBoundingClientRect();
+    const panelWidth = Math.min(370, window.innerWidth - 24);
+    const mobile = window.innerWidth < 560;
+    let panelLeft = mobile ? 12 : buttonRect.left;
+    if (!mobile && panelLeft + panelWidth > window.innerWidth - 12) {
+      panelLeft = Math.max(12, buttonRect.right - panelWidth);
+    }
+    notificationPanel.style.width = `${panelWidth}px`;
+    notificationPanel.style.left = `${panelLeft - wrapperRect.left}px`;
+    notificationPanel.style.right = "auto";
+  };
+  const closeNotifications = () => {
+    notificationPanel.hidden = true;
+    notificationButton.setAttribute("aria-expanded", "false");
+  };
+  notificationButton.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const isOpen = notificationButton.getAttribute("aria-expanded") === "true";
+    notificationPanel.hidden = isOpen;
+    notificationButton.setAttribute("aria-expanded", String(!isOpen));
+    if (!isOpen) positionNotificationPanel();
+  });
+  window.addEventListener("resize", () => {
+    if (!notificationPanel.hidden) positionNotificationPanel();
+  });
+  document.addEventListener("click", (event) => {
+    if (!notifications.contains(event.target)) closeNotifications();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !notificationPanel.hidden) {
+      closeNotifications();
+      notificationButton.focus();
+    }
+  });
   const state = { user: null, profile: null, client: null, classes: [], gradeGroups: [], assignmentRows: [], assignments: new Map(), materials: [], quizzes: [], students: [], studentsAvailable: true, attendance: [], attendanceAvailable: true, performance: new Map(), liveClasses: [], announcements: [], calendarDate: new Date(), events: [], refreshing: false };
   let profileChannel = null;
   let stopAuthWatch = null;
@@ -561,21 +605,6 @@
       state.materials = materialResult.data || [];
 
       teacherName = profile.full_name || "N/A";
-      if (profileName()) profileName().textContent = teacherName;
-      if (avatar()) {
-        if (profile.profile_photo_url) {
-          try {
-            avatar().src = await window.TeacherData.getTeacherProfilePhotoUrl(profile.profile_photo_url);
-            avatar().hidden = false;
-          } catch (photoError) {
-            console.error("Unable to load teacher profile photo.", photoError);
-            avatar().hidden = true;
-          }
-        } else {
-          avatar().removeAttribute("src");
-          avatar().hidden = true;
-        }
-      }
       renderMaterials();
       updateClock();
 
@@ -614,12 +643,11 @@
       }
     } catch (error) {
       console.error("Unable to load teacher dashboard data.", error);
-      if (profileName()) profileName().textContent = "Unable to load profile";
     }
   }
 
-  function statMarkup(icon, tone, value, label, note) {
-    return `<article class="dashboard-stat tone-${tone || "blue"}"><span class="stat-icon ${tone}"><i class="fa-solid ${icon}" aria-hidden="true"></i></span><div class="stat-copy"><span class="stat-value">${escapeHtml(value)}</span><span class="stat-label">${escapeHtml(label)}</span><span class="stat-note">${escapeHtml(note)}</span></div></article>`;
+  function statMarkup(tone, value, label, note) {
+    return `<article class="dashboard-stat tone-${tone || "blue"}"><div class="stat-copy"><span class="stat-label">${escapeHtml(label)}</span><span class="stat-value">${escapeHtml(value)}</span><span class="stat-note">${escapeHtml(note)}</span></div><i class="fa-solid fa-chevron-right stat-arrow" aria-hidden="true"></i></article>`;
   }
 
   function emptyStateMarkup(variant, icon, title, description, href, actionLabel) {
@@ -634,11 +662,11 @@
     const studentCount = new Set(state.students.map((row) => String(row.id))).size;
     const subjectCount = state.assignmentRows.length;
     const values = [
-      ["fa-chalkboard", "", state.classes.length || "0", "My Classes", state.classes.length ? `${subjectCount} registered subject assignments` : "No classes registered yet"],
-      ["fa-folder-open", "teal", state.materials.length || "0", "Materials Uploaded", state.materials.length ? "Teacher-owned materials" : "No materials uploaded yet"],
-      ["fa-clipboard-check", "purple", state.quizzes.length || "0", "Quizzes Created", state.quizzes.length ? "Published assessments" : "No quizzes created yet"],
-      ["fa-user-group", "green", state.studentsAvailable ? studentCount : "—", "Total Students", state.studentsAvailable ? studentCount ? "In your assigned classes" : "No students in your assigned classes" : "Student records unavailable"],
-      ["fa-video", "orange", state.liveClasses.length || "0", "Live Classes", state.liveClasses.length ? "Scheduled by you" : "No classes scheduled yet"],
+      ["blue", state.classes.length || "0", "My Classes", state.classes.length ? `${subjectCount} registered subject assignments` : "No classes registered yet"],
+      ["teal", state.materials.length || "0", "Materials Uploaded", state.materials.length ? "Teacher-owned materials" : "No materials uploaded yet"],
+      ["purple", state.quizzes.length || "0", "Quizzes Created", state.quizzes.length ? "Published assessments" : "No quizzes created yet"],
+      ["green", state.studentsAvailable ? studentCount : "—", "Total Students", state.studentsAvailable ? studentCount ? "In your assigned classes" : "No students in your assigned classes" : "Student records unavailable"],
+      ["orange", state.liveClasses.length || "0", "Live Classes", state.liveClasses.length ? "Scheduled by you" : "No classes scheduled yet"],
     ];
     $("dashboardStats").innerHTML = values.map((value) => statMarkup(...value)).join("");
   }

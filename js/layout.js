@@ -141,6 +141,7 @@
   const activePage = currentPage === "create-announcement.html"
     ? "announcements.html"
     : currentPage;
+  const isTeacherDashboard = currentPage === "teacher_dashboard.html";
 
   if (!document.querySelector('link[data-layout-icons="font-awesome"]')) {
     const iconStylesheet = document.createElement("link");
@@ -168,11 +169,20 @@
     })
     .then(async (html) => {
       layoutHost.innerHTML = html;
+      if (isTeacherDashboard) {
+        const topbar = layoutHost.querySelector(".topbar");
+        const dashboardNotifications = document.querySelector("#dashboardNotifications");
+        const menuToggle = topbar?.querySelector("#menuToggle");
+        if (topbar && dashboardNotifications && menuToggle) {
+          dashboardNotifications.prepend(menuToggle);
+          topbar.remove();
+        }
+      }
 
-      const profileName = document.getElementById("profileNameEl");
-      const teacherRole = document.getElementById("profileRoleEl");
-      const profileEmail = document.getElementById("profileEmailEl");
-      const avatar = document.getElementById("avatarImg");
+      const profileName = isTeacherDashboard ? null : document.getElementById("profileNameEl");
+      const teacherRole = isTeacherDashboard ? null : document.getElementById("profileRoleEl");
+      const profileEmail = isTeacherDashboard ? null : document.getElementById("profileEmailEl");
+      const avatar = isTeacherDashboard ? null : document.getElementById("avatarImg");
       const renderIdentity = async (profile, user) => {
         if (profileName) profileName.textContent = profile.full_name || "Teacher";
         if (profileEmail) profileEmail.textContent = user.email || "";
@@ -203,29 +213,31 @@
           } catch (error) {
             console.warn("The teacher timezone could not be initialized.", error);
           }
-          await renderIdentity(profile, user);
-          try {
-            profileChannel = window.TeacherData.subscribeToTeacherProfile(
-              profile.id,
-              (event) => {
-                if (event.eventType === "DELETE") {
-                  void window.TeacherData.handleUnavailableTeacher(client);
-                  return;
-                }
-                if (event.new) renderIdentity(event.new, user);
-              },
-              (status, error) => {
-                if (status !== "SUBSCRIBED") {
-                  console.warn("Shared layout profile Realtime is unavailable.", {
-                    status,
-                    code: error?.code || error?.status || "UNKNOWN",
-                    message: error?.message || "No additional error details.",
-                  });
-                }
-              },
-            );
-          } catch (error) {
-            console.warn("Shared layout profile Realtime could not be started.", error);
+          if (!isTeacherDashboard) {
+            await renderIdentity(profile, user);
+            try {
+              profileChannel = window.TeacherData.subscribeToTeacherProfile(
+                profile.id,
+                (event) => {
+                  if (event.eventType === "DELETE") {
+                    void window.TeacherData.handleUnavailableTeacher(client);
+                    return;
+                  }
+                  if (event.new) renderIdentity(event.new, user);
+                },
+                (status, error) => {
+                  if (status !== "SUBSCRIBED") {
+                    console.warn("Shared layout profile Realtime is unavailable.", {
+                      status,
+                      code: error?.code || error?.status || "UNKNOWN",
+                      message: error?.message || "No additional error details.",
+                    });
+                  }
+                },
+              );
+            } catch (error) {
+              console.warn("Shared layout profile Realtime could not be started.", error);
+            }
           }
           stopAuthWatch = window.TeacherData.watchAuthState(() => {
             window.location.assign("../teacher_registration/login.html");
