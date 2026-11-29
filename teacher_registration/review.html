@@ -60,9 +60,10 @@
 
       body {
         font-family: var(--font);
-        min-height: 100vh;
+        height: 100vh;
         background: var(--right-bg);
         color: var(--dark-text);
+        overflow: hidden;
       }
 
       .profile-photo-review {
@@ -86,6 +87,7 @@
       .registration-container {
         width: 100%;
         min-height: 100vh;
+        min-width: 0;
       }
 
       /* =========================================================
@@ -113,21 +115,19 @@
         flex-direction: column;
         justify-content: space-between;
 
-        overflow-y: auto;
-        overflow-x: hidden;
-
+        overflow: hidden;
         z-index: 1000;
+      }
 
-        scrollbar-width: thin;
-        scrollbar-color: rgba(100, 116, 139, 0.3) transparent;
+      .left-sidebar > div:first-child {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        min-height: 0;
       }
 
       .left-sidebar::-webkit-scrollbar {
         width: 6px;
-      }
-
-      .left-sidebar::-webkit-scrollbar-track {
-        background: transparent;
       }
 
       .left-sidebar::-webkit-scrollbar-thumb {
@@ -144,7 +144,7 @@
         align-items: center;
         gap: 12px;
 
-        margin-bottom: 30px;
+        margin-bottom: 28px;
       }
 
       .brand-full-logo {
@@ -159,12 +159,10 @@
         font-size: 1.3rem;
         font-weight: 800;
         color: var(--dark-text);
-        line-height: 1.2;
       }
 
       .brand-text p {
-        margin-top: 3px;
-
+        margin-top: 2px;
         font-size: 0.85rem;
         color: var(--muted-text);
       }
@@ -174,7 +172,7 @@
       ========================================================= */
 
       .sidebar-hero {
-        margin-bottom: 24px;
+        margin-bottom: 22px;
       }
 
       .sidebar-hero h2 {
@@ -191,11 +189,8 @@
       .sidebar-hero p {
         color: var(--muted-text);
 
-        font-size: 0.95rem;
-
+        font-size: 1rem;
         line-height: 1.55;
-
-        max-width: 350px;
       }
 
       /* =========================================================
@@ -205,15 +200,13 @@
       .feature-list {
         display: flex;
         flex-direction: column;
-        gap: 18px;
-
-        margin: 26px 0;
+        gap: 16px;
+        margin: 24px 0;
       }
 
       .feature-item {
         display: flex;
-        align-items: flex-start;
-
+        align-items: center;
         gap: 14px;
       }
 
@@ -227,11 +220,9 @@
         align-items: center;
         justify-content: center;
 
-        font-size: 1.15rem;
-
-        flex-shrink: 0;
-
         color: white;
+        flex-shrink: 0;
+        font-size: 1.2rem;
       }
 
       .bg-purple {
@@ -250,28 +241,17 @@
         background: #f97316;
       }
 
-      .feature-text {
-        padding-top: 1px;
-      }
-
       .feature-text h4 {
-        font-size: 0.94rem;
-
+        font-size: 1.05rem;
         font-weight: 700;
-
         color: var(--dark-text);
-
-        line-height: 1.3;
-
         margin-bottom: 3px;
       }
 
       .feature-text p {
-        font-size: 0.81rem;
-
+        font-size: 0.9rem;
         color: var(--muted-text);
-
-        line-height: 1.4;
+        line-height: 1.35;
       }
 
       /* =========================================================
@@ -279,11 +259,12 @@
       ========================================================= */
 
       .sidebar-illustration {
+        display: flex;
+        flex: 0 1 200px;
+        align-items: stretch;
         width: 100%;
-
-        margin: 22px 0 18px;
-
-        text-align: center;
+        margin: 20px 0;
+        min-height: 120px;
       }
 
       /* =========================================================
@@ -291,38 +272,28 @@
       ========================================================= */
 
       .sidebar-quote {
-        background: rgba(255, 255, 255, 0.7);
-
+        background: rgba(255, 255, 255, 0.72);
         border-left: 4px solid var(--primary-purple);
-
         padding: 16px 18px;
-
         border-radius: 0 12px 12px 0;
-
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
-
-        margin-top: 18px;
+        margin-top: 20px;
       }
 
       .sidebar-quote p {
-        font-size: 0.86rem;
-
+        font-size: 0.88rem;
         font-style: italic;
-
         color: var(--dark-text);
-
-        line-height: 1.5;
+        line-height: 1.45;
       }
 
       .sidebar-quote span {
         display: block;
 
         margin-top: 7px;
-
-        font-size: 0.78rem;
-
+        font-size: 0.8rem;
+        font-style: normal;
         font-weight: 700;
-
         color: var(--muted-text);
       }
 
@@ -333,14 +304,10 @@
       .right-content {
         margin-left: var(--sidebar-width);
 
-        min-height: 100vh;
-
         background: var(--right-bg);
-
-        padding: 44px 60px 30px;
-
-        display: flex;
-        flex-direction: column;
+        height: 100vh;
+        padding: 44px 60px 50px;
+        overflow-y: auto;
       }
 
       /* =========================================================
@@ -348,15 +315,11 @@
       ========================================================= */
 
       .top-bar {
-        width: 100%;
-
         display: flex;
-
         justify-content: flex-end;
-
-        font-size: 0.92rem;
-
+        font-size: 0.95rem;
         color: var(--muted-text);
+        margin-bottom: 10px;
       }
 
       .top-bar a {
@@ -378,11 +341,8 @@
       ========================================================= */
 
       .form-header {
-        width: 100%;
-
-        max-width: 1000px;
-
-        margin: 16px auto 30px;
+        margin-top: 10px;
+        margin-bottom: 28px;
       }
 
       .form-header h1 {
@@ -391,8 +351,6 @@
         font-weight: 800;
 
         color: var(--dark-text);
-
-        line-height: 1.25;
       }
 
       .form-header p {
@@ -400,9 +358,7 @@
 
         font-size: 0.95rem;
 
-        margin-top: 6px;
-
-        line-height: 1.5;
+        margin-top: 5px;
       }
 
       /* =========================================================
@@ -412,7 +368,7 @@
       .stepper {
         display: flex;
 
-        align-items: flex-start;
+        align-items: center;
 
         justify-content: space-between;
 
@@ -458,8 +414,6 @@
         background: var(--right-bg);
 
         padding: 0 10px;
-
-        min-width: 120px;
       }
 
       .step-number {
@@ -479,8 +433,6 @@
 
         font-weight: 700;
 
-        font-size: 0.95rem;
-
         border: 2px solid var(--right-bg);
       }
 
@@ -499,13 +451,9 @@
       }
 
       .step-label {
-        font-size: 0.83rem;
-
+        font-size: 0.85rem;
         font-weight: 600;
-
         color: var(--muted-text);
-
-        white-space: nowrap;
       }
 
       .step.active .step-label {
@@ -1016,25 +964,97 @@
 
       @media (max-width: 1100px) {
         :root {
-          --sidebar-width: 350px;
+          --sidebar-width: 340px;
         }
 
         .left-sidebar {
-          padding: 36px 28px;
+          padding: 35px 28px;
         }
 
         .right-content {
-          padding: 36px 35px 30px;
+          padding: 35px 35px;
+        }
+
+        .sidebar-hero h2 {
+          font-size: 1.9rem;
+        }
+      }
+
+      @media (min-width: 851px) and (max-height: 1100px) {
+        .left-sidebar {
+          padding: 20px 28px;
+        }
+
+        .brand-logo {
+          margin-bottom: 12px;
+        }
+
+        .brand-full-logo {
+          width: 130px;
+        }
+
+        .sidebar-hero {
+          margin-bottom: 8px;
         }
 
         .sidebar-hero h2 {
           font-size: 2rem;
+          line-height: 1.1;
+          margin-bottom: 8px;
+        }
+
+        .sidebar-hero p {
+          font-size: 0.96rem;
+          line-height: 1.4;
         }
 
         .feature-list {
-          gap: 15px;
+          flex: 0 0 auto;
+          justify-content: flex-start;
+          gap: 8px;
+          margin: 6px 0;
         }
 
+        .feature-item {
+          gap: 9px;
+        }
+
+        .feature-icon {
+          width: 38px;
+          height: 38px;
+          flex-basis: 38px;
+          font-size: 1rem;
+        }
+
+        .feature-text h4 {
+          font-size: 0.96rem;
+        }
+
+        .feature-text p {
+          font-size: 0.84rem;
+          line-height: 1.28;
+        }
+
+        .sidebar-illustration {
+          flex: 1 1 140px;
+          margin: 8px 0 0;
+          min-height: 104px;
+        }
+
+        .sidebar-quote {
+          margin-top: 8px;
+          padding: 9px 12px;
+        }
+
+        .sidebar-quote p {
+          font-size: 0.8rem;
+          line-height: 1.35;
+        }
+
+        .sidebar-quote span {
+          margin-top: 5px;
+          font-size: 0.74rem;
+        }
       }
 
       /* =========================================================
@@ -1046,20 +1066,110 @@
           --sidebar-width: 0px;
         }
 
+        body {
+          height: auto;
+          overflow-y: auto;
+        }
+
         .left-sidebar {
-          display: none;
+          position: relative;
+          width: 100%;
+          height: auto;
+          min-height: auto;
+          padding: 30px 25px;
+        }
+
+        .left-sidebar > div:first-child {
+          display: block;
+          flex: initial;
         }
 
         .right-content {
           margin-left: 0;
-
-          width: 100%;
-
-          padding: 30px 24px;
+          height: auto;
+          min-height: 100vh;
+          padding: 30px 20px;
+          overflow: visible;
         }
 
-        .form-header {
+        .registration-container {
+          display: block;
+        }
+
+        .sidebar-illustration {
+          display: block;
+          min-height: 0;
+          margin: 18px 0;
+        }
+
+        .feature-list {
+          margin-bottom: 10px;
+        }
+
+        .sidebar-quote {
           margin-top: 20px;
+        }
+      }
+
+      @media (max-width: 650px) {
+        .form-header h1 {
+          font-size: 1.7rem;
+        }
+
+        .stepper {
+          margin-bottom: 25px;
+        }
+
+        .step-label {
+          font-size: 0.72rem;
+        }
+
+        .stepper::before {
+          left: 30px;
+          right: 30px;
+        }
+
+        .sidebar-hero h2 {
+          font-size: 2.1rem;
+          line-height: 1.12;
+        }
+
+        .sidebar-hero p {
+          font-size: 1.05rem;
+          line-height: 1.45;
+        }
+
+        .feature-list {
+          gap: 14px;
+          margin: 18px 0 12px;
+        }
+
+        .feature-item {
+          align-items: flex-start;
+          gap: 12px;
+        }
+
+        .feature-icon {
+          width: 44px;
+          height: 44px;
+          flex-basis: 44px;
+          border-radius: 12px;
+          font-size: 1.2rem;
+        }
+
+        .feature-text h4 {
+          font-size: 1.1rem;
+          margin-bottom: 4px;
+        }
+
+        .feature-text p {
+          font-size: 1rem;
+          line-height: 1.4;
+        }
+
+        .sidebar-illustration {
+          flex: none;
+          margin: 14px 0;
         }
       }
 
@@ -1068,52 +1178,17 @@
       ========================================================= */
 
       @media (max-width: 600px) {
-        .right-content {
-          padding: 24px 16px;
-        }
-
-        .top-bar {
-          font-size: 0.82rem;
-        }
-
-        .form-header h1 {
-          font-size: 1.7rem;
-        }
-
-        .form-header p {
-          font-size: 0.86rem;
-        }
-
         /* Stepper */
 
-        .stepper {
-          margin-bottom: 28px;
-        }
-
-        .step {
-          min-width: auto;
-
-          padding: 0 5px;
-        }
-
-        .step-number {
-          width: 34px;
-          height: 34px;
-        }
-
         .step-label {
-          font-size: 0.68rem;
-
+          font-size: 0.72rem;
           white-space: normal;
-
           text-align: center;
         }
 
         .stepper::before {
-          left: 25px;
-          right: 25px;
-
-          top: 17px;
+          left: 30px;
+          right: 30px;
         }
 
         /* Review Cards */
@@ -1183,10 +1258,6 @@
       ========================================================= */
 
       @media (max-width: 400px) {
-        .right-content {
-          padding: 20px 12px;
-        }
-
         .review-box {
           padding: 18px 15px;
         }
