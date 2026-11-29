@@ -1064,7 +1064,7 @@
         justify-content: space-between;
         gap: 24px;
         padding: 22px 28px 22px 24px;
-        overflow: hidden;
+        overflow: visible;
         position: relative;
         border: 1px solid var(--color-border);
         border-radius: 18px;
@@ -1080,6 +1080,8 @@
         top: -116px;
         border: 22px solid var(--color-border);
         border-radius: 50%;
+        clip-path: inset(116px 0 0);
+        pointer-events: none;
       }
 
       .welcome-copy,
@@ -1092,6 +1094,7 @@
         display: flex;
         align-items: center;
         gap: 16px;
+        z-index: 2;
       }
 
       .welcome-avatar {
@@ -2173,10 +2176,24 @@
                   ><i class="fa-regular fa-clock"></i
                   ><span id="currentTime">--:--</span></span
                 >
-                <span class="welcome-pill"
-                  ><i class="fa-solid fa-location-dot"></i
-                  ><span id="studentLocation">Learning space</span></span
-                >
+                <div class="student-topbar-actions">
+                  <button
+                    class="student-notification-button"
+                    id="studentNotificationButton"
+                    type="button"
+                    aria-label="Notifications"
+                    aria-controls="studentAnnouncementPanel"
+                    aria-expanded="false"
+                  >
+                    <i class="fa-regular fa-bell" aria-hidden="true"></i>
+                    <span class="student-notification-label">Notifications</span>
+                    <span
+                      class="student-notification-badge"
+                      aria-hidden="true"
+                      hidden
+                    >0</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>

@@ -9,9 +9,11 @@
   if (!client || !button || !badge) return;
 
   const panel = document.createElement("section");
+  panel.id = "studentAnnouncementPanel";
   panel.className = "student-announcement-panel";
   panel.hidden = true;
   panel.setAttribute("aria-label", "Announcements");
+  button.setAttribute("aria-controls", panel.id);
   panel.innerHTML = '<div class="student-announcement-panel-heading"><div class="student-announcement-heading-copy"><strong>Announcements</strong><span>Updates from your teachers</span></div><button type="button" aria-label="Close notifications"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><div class="student-announcement-list" aria-live="polite"><p>Loading announcements…</p></div>';
   button.insertAdjacentElement("afterend", panel);
 
