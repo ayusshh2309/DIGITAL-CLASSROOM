@@ -7,6 +7,7 @@
   --color-text: #1C1917;
   --color-text-muted: rgba(28,25,23,0.7);
   --color-border: #E2DCCB;
+  --color-border-strong: #8C8676;
   --color-surface: #FFFFFF;
   --color-success: #15803D;
   --color-success-bg: #DCFCE7;
@@ -327,7 +328,7 @@
   display:grid;
   place-items:center;
   padding:20px;
-  background:var(--color-tint);
+  background:rgba(28,25,23,0.45);
   backdrop-filter:blur(4px);
 }
 
@@ -339,7 +340,7 @@
   border:1px solid var(--color-border);
   border-radius:12px;
   background:var(--color-surface);
-  box-shadow:0 24px 70px rgba(28,25,23,0.08);
+  box-shadow:0 12px 32px rgba(28,25,23,0.18);
 }
 
 .material-modal-header,
@@ -353,12 +354,18 @@
 
 .material-modal-header { padding:16px 20px; background: var(--color-tint); }
 .material-modal-title-wrap { display:flex; align-items:center; gap:14px; }
-.material-modal-icon { display:grid; width:42px; height:42px; place-items:center; border-radius:11px; color:var(--color-surface); background: var(--color-tint); box-shadow:0 8px 16px rgba(28,25,23,0.08); font-size:1.2rem; }
+.material-modal-icon { display:grid; width:42px; height:42px; place-items:center; border-radius:11px; color:var(--color-surface); background: var(--color-primary); box-shadow:0 8px 16px rgba(28,25,23,0.08); font-size:1.2rem; }
 .material-modal-header h2 { color:var(--color-primary); font-size:1.25rem; }
 .material-modal-header p { margin-top:3px; color:var(--color-primary); font-size:.78rem; }
 .material-modal-close { border:0; background:transparent; font-size:1.2rem; cursor:pointer; color:var(--color-primary); }
 .material-modal-close:hover { color:var(--color-primary); }
-.material-form { display:grid; gap:16px; padding:20px; }
+.material-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; padding:20px; }
+.material-form .form-row { display:contents; }
+.material-form .form-row label { width:100%; }
+.material-form > label.full-width,
+.material-form > .assignment-message,
+.material-form > .material-modal-actions,
+.material-form > .material-dropzone { grid-column:1 / -1; }
 .material-form label { display:grid; gap:7px; color:var(--color-primary); font-size:.82rem; font-weight:700; }
 .field-label { display:flex; align-items:center; gap:8px; }
 .field-label i { width:15px; color:var(--color-primary); text-align:center; }
@@ -369,7 +376,7 @@
   width:100%;
   min-height:38px;
   padding:10px 13px;
-  border:1px solid var(--color-border);
+  border:1px solid var(--color-border-strong);
   border-radius:8px;
   color:var(--color-primary);
   background:var(--color-surface);
@@ -378,7 +385,11 @@
 .material-form textarea { min-height:72px; resize:vertical; }
 .material-form input:focus,
 .material-form select:focus,
-.material-form textarea:focus { outline:2px solid var(--color-primary); border-color:var(--color-primary); }
+.material-form textarea:focus { outline:0; box-shadow:0 0 0 2px rgba(22,101,52,0.25); border-color:var(--color-primary); }
+.material-form input::placeholder,
+.material-form textarea::placeholder { color:rgba(28,25,23,0.55); }
+.material-form input:disabled,
+.material-form select:disabled { border-color:#CFC8B2; background:var(--color-tint); color:rgba(28,25,23,0.55); cursor:not-allowed; }
 .material-help { color:var(--color-primary); font-size:.75rem; font-weight:500; }
 .assignment-message { display:flex; align-items:center; gap:7px; }
 .assignment-message i { color:var(--color-primary); }
@@ -386,15 +397,15 @@
 .material-modal-actions .btn-secondary,
 .material-modal-actions .btn-primary { min-height:38px; padding:9px 18px; border-radius:9px; }
 .material-modal-actions .btn-primary { background: var(--color-primary); box-shadow:0 8px 16px rgba(28,25,23,0.08); }
-.material-dropzone { display:flex !important; align-items:center; gap:12px; min-height:98px; padding:14px 16px; border:1px dashed var(--color-border); border-radius:9px; background:var(--color-surface); cursor:pointer; }
-.material-dropzone:hover { border-color:var(--color-border); background:var(--color-surface); }
+.material-dropzone { display:flex !important; align-items:center; gap:12px; min-height:98px; padding:14px 16px; border:1.5px dashed var(--color-border-strong); border-radius:9px; background:var(--color-surface); cursor:pointer; }
+.material-dropzone:hover { border-color:var(--color-primary); background:var(--color-surface); }
 .material-dropzone input { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
 .dropzone-icon { display:grid; width:38px; height:38px; flex:0 0 auto; place-items:center; border-radius:50%; color:var(--color-primary); background:var(--color-tint); font-size:1rem; }
 .dropzone-copy { display:grid; gap:4px; min-width:0; }
 .dropzone-copy strong { color:var(--color-primary); font-size:.82rem; }
 .dropzone-copy small { color:var(--color-primary); font-size:.72rem; font-weight:500; }
-.file-picker { display:inline-flex; align-items:center; gap:6px; width:fit-content; margin-top:2px; padding:5px 9px; border:1px solid var(--color-border); border-radius:7px; color:var(--color-primary); background:var(--color-surface); font-size:.73rem; font-weight:700; }
-.file-name { overflow:hidden; margin-left:auto; color:var(--color-primary); font-size:.76rem; text-overflow:ellipsis; white-space:nowrap; }
+.file-picker { display:inline-flex; align-items:center; gap:6px; width:fit-content; margin-top:2px; padding:5px 9px; border:1px solid var(--color-primary); border-radius:7px; color:var(--color-primary); background:var(--color-surface); font-size:.73rem; font-weight:700; }
+.file-name { overflow:hidden; margin-left:auto; color:rgba(28,25,23,0.55); font-size:.76rem; font-weight:500; text-overflow:ellipsis; white-space:nowrap; }
 .toast-region { position:fixed; right:22px; bottom:22px; z-index:1300; display:grid; gap:8px; }
 .toast { max-width:360px; padding:12px 16px; border-radius:9px; color:var(--color-surface); background:var(--color-tint); box-shadow:var(--shadow-md); font-size:.9rem; }
 .toast.error { background:var(--color-tint); }
@@ -410,7 +421,9 @@
   .materials-page .breakdown-item { padding:0 12px; }
 }
 
-@media (max-width:560px) {
+@media (max-width:640px) {
+  .material-form { grid-template-columns:minmax(0,1fr); }
+  .material-form > * { grid-column:1 / -1; }
   .materials-page .storage-card { align-items:flex-start; flex-direction:column; padding:20px; }
   .materials-page .storage-left { min-width:0; }
   .materials-page .storage-breakdown { width:100%; grid-template-columns:repeat(2, minmax(0, 1fr)); row-gap:16px; }

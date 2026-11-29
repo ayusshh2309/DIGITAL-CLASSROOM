@@ -122,7 +122,7 @@
           const readRate = counts.total ? `${Math.round((counts.read / counts.total) * 100)}%` : "—";
           const date = item.status === "scheduled" ? item.publish_at : item.published_at || item.created_at;
           return `<tr>
-            <td><div class="announcement-title">${escapeHtml(item.title)}</div><div class="announcement-message">${escapeHtml(item.message)}</div></td>
+            <td><div class="announcement-main"><div class="announcement-title">${escapeHtml(item.title)}</div><div class="announcement-message">${escapeHtml(item.message)}</div></div></td>
             <td>${escapeHtml(formatClass(item.grade, item.stream))}<br><small>${escapeHtml(item.subject || "All registered subjects")}</small></td>
             <td><span class="badge ${escapeHtml(item.type.toLowerCase())}">${escapeHtml(item.type)}</span></td>
             <td><span class="badge ${escapeHtml(item.status)}">${escapeHtml(statusLabel(item.status))}</span><br><small>${dateLabel(date)}</small></td>
@@ -311,7 +311,8 @@
   }
 
   document.addEventListener("DOMContentLoaded", async () => {
-    $("announcementMode").textContent = "Connecting…";
+    $("announcementMode").textContent = "Connecting...";
+    $("announcementMode").className = "performance-mode";
     try {
       state.context = await AnnouncementService.getTeacherContext();
       state.groups = await AnnouncementService.loadScope(state.context);
@@ -319,7 +320,8 @@
       populateClasses();
       populateTypes();
       await load();
-      $("announcementMode").textContent = "Supabase mode";
+      $("announcementMode").textContent = "Connected";
+      $("announcementMode").className = "performance-mode";
       state.stopRealtime = AnnouncementService.subscribe(
         state.context,
         () => void refreshFromRealtime(),

@@ -38,7 +38,7 @@
     </section>
     <section class="dashboard-stats" aria-label="Classroom statistics" id="dashboardStats"></section>
     <div class="dashboard-analytics">
-      <section class="dashboard-panel">
+      <section class="dashboard-panel performance-overview-panel">
         <div class="panel-heading">
           <div><h2><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Class performance overview</h2><div class="panel-kicker">Assessment scores and attendance</div></div>
           <select class="period-select" id="performancePeriod" aria-label="Performance period">
@@ -1361,11 +1361,14 @@
     const chartClasses = rows.map((row) => {
       const scoreText = row.score === null ? "--" : `${Math.round(row.score)}%`;
       const attendanceText = row.attendance === null ? "--" : `${Math.round(row.attendance)}%`;
-      const scoreHeight = row.score === null ? 0 : Math.max(2, row.score * 2);
-      const attendanceHeight = row.attendance === null ? 0 : Math.max(2, row.attendance * 2);
+      const scoreHeight = row.score === null ? 0 : row.score;
+      const attendanceHeight = row.attendance === null ? 0 : row.attendance;
       const scoreTitle = `${row.label} · Average assessment score: ${row.score === null ? "No assessment data" : `${row.score.toFixed(1)}%`} · ${row.assessmentCount} unique graded student-assessment result(s) across ${row.assessmentQuizCount} published assessment(s) · ${periodSummary}`;
       const attendanceTitle = `${row.label} · Attendance: ${row.attendance === null ? "No finalized attendance data" : `${row.attendance.toFixed(1)}% (${row.attendancePresent}/${row.attendanceCount})`} · Present records / finalized student-session records · ${periodSummary}`;
-      return `<div class="chart-class"><div class="chart-values"><span>${scoreText}</span><span>${attendanceText}</span></div><div class="bar-pair"><span class="bar ${row.score === null ? "no-data" : ""}" style="height:${scoreHeight}px" title="${escapeHtml(scoreTitle)}" aria-label="${escapeHtml(scoreTitle)}"></span><span class="bar attendance ${row.attendance === null ? "no-data" : ""}" style="height:${attendanceHeight}px" title="${escapeHtml(attendanceTitle)}" aria-label="${escapeHtml(attendanceTitle)}"></span></div><span class="chart-class-label" title="${escapeHtml(row.label)}">${escapeHtml(row.label)}</span></div>`;
+      const scoreClass = row.score === null ? "no-data" : row.score === 0 ? "zero-value" : "";
+      const attendanceClass = row.attendance === null ? "no-data" : row.attendance === 0 ? "zero-value" : "";
+      const noDataClass = row.score === null && row.attendance === null ? " no-data" : "";
+      return `<div class="chart-class${noDataClass}"><div class="bar-pair"><div class="bar-column ${scoreClass}" style="--bar-height:${scoreHeight}%"><span class="bar-value">${scoreText}</span><span class="bar" style="--bar-height:${scoreHeight}%" title="${escapeHtml(scoreTitle)}" aria-label="${escapeHtml(scoreTitle)}"></span></div><div class="bar-column ${attendanceClass}" style="--bar-height:${attendanceHeight}%"><span class="bar-value">${attendanceText}</span><span class="bar attendance" style="--bar-height:${attendanceHeight}%" title="${escapeHtml(attendanceTitle)}" aria-label="${escapeHtml(attendanceTitle)}"></span></div></div><span class="chart-class-label" title="${escapeHtml(row.label)}">${escapeHtml(row.label)}</span></div>`;
     }).join("");
     const assessmentSummary = assessmentTotal
       ? `${assessmentTotal} graded student-assessment result(s) across ${assessmentQuizTotal} published assessment(s)`
@@ -1373,7 +1376,8 @@
     const attendanceSummary = attendanceTotal
       ? `${attendancePresent} present of ${attendanceTotal} finalized student-session record(s)`
       : "No finalized attendance data";
-    root.innerHTML = `<div class="chart-legend"><span class="legend-item"><i class="legend-dot"></i>Average assessment score</span><span class="legend-item"><i class="legend-dot attendance"></i>Attendance</span></div><div class="chart-legend" role="status">${escapeHtml(periodSummary)} · Assessment: ${escapeHtml(assessmentSummary)} · Attendance: ${escapeHtml(attendanceSummary)}</div><div class="chart-scroller"><div class="chart-area"><div class="chart-y-axis"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div><div class="chart-columns">${chartClasses}</div></div></div>`;
+    const displayPeriodNote = chartState.periodNote.replace(/\b(week starts\s+)([a-z])/i, (_, prefix, initial) => `${prefix}${initial.toUpperCase()}`);
+    root.innerHTML = `<div class="chart-legend"><span class="legend-item"><i class="legend-dot"></i>Average assessment score</span><span class="legend-item"><i class="legend-dot attendance"></i>Attendance</span></div><div class="chart-summary" role="status"><div class="chart-summary-period"><i class="fa-regular fa-calendar-days" aria-hidden="true"></i><span>${escapeHtml(chartState.periodLabel)}</span></div><div class="chart-summary-details">${displayPeriodNote ? `<span>${escapeHtml(displayPeriodNote)}</span>` : ""}<span>Assessment: ${escapeHtml(assessmentSummary)}</span><span class="chart-summary-attendance">Attendance: ${escapeHtml(attendanceSummary)}</span></div></div><div class="chart-scroller"><div class="chart-area"><div class="chart-y-axis"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div><div class="chart-columns" style="min-width:${Math.max(rows.length, 1) * 76}px">${chartClasses}</div></div></div>`;
   }
 
   function schedulePerformanceChartRefresh() {

@@ -396,7 +396,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", async () => {
-    $("performanceMode").textContent = "Supabase mode";
+    $("performanceMode").textContent = "Connected";
     try {
       state.context = await PerformanceService.initialize();
       state.groups = state.context.groups;

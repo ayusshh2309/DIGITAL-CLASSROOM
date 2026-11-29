@@ -70,7 +70,7 @@
     const cell = document.createElement("td");
     cell.colSpan = 7;
     cell.className = "empty-state";
-    cell.textContent = message;
+    cell.innerHTML = '<i class="fa-solid fa-users" aria-hidden="true"></i><span>' + escapeHtml(message) + "</span>";
     row.appendChild(cell);
     $("attendanceBody").replaceChildren(row);
   }
@@ -273,7 +273,7 @@
     for (let day = 1; day <= days; day += 1) {
       const value = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
       const sessionStatus = sessionsByDate.get(value);
-      html += `<button class="calendar-day ${value === today() ? "today" : ""} ${value === state.date ? "selected" : ""} ${sessionStatus === "completed" ? "completed" : ""} ${sessionStatus === "draft" ? "draft" : ""}" data-date="${value}">${day}</button>`;
+      html += `<button class="calendar-day ${value === today() ? "today" : ""} ${value === state.date ? "selected" : ""} ${sessionStatus === "completed" ? "completed" : ""} ${sessionStatus === "draft" ? "draft" : ""}" data-date="${value}"><span class="date-number">${day}</span></button>`;
     }
     $("calendarGrid").innerHTML = html;
   }
@@ -427,7 +427,7 @@
       renderClassOptions();
       renderStreamOptions();
       renderSubjectOptions();
-      $("modeLabel").textContent = "Supabase mode";
+      $("modeLabel").textContent = "Connected";
       $("dateSelect").value = state.date;
       state.loading = false;
       if (!state.classes.length) {
@@ -461,7 +461,7 @@
         return;
       }
       state.error = error?.message || "Unable to initialize attendance.";
-      $("modeLabel").textContent = "Supabase unavailable";
+      $("modeLabel").textContent = "Connection unavailable";
       $("tableSubtitle").textContent = state.error;
       console.error("Attendance initialization error:", error);
       renderRows();

@@ -7,6 +7,7 @@
   --color-text: #1C1917;
   --color-text-muted: rgba(28,25,23,0.7);
   --color-border: #E2DCCB;
+  --color-border-strong: #8C8676;
   --color-surface: #FFFFFF;
   --color-success: #15803D;
   --color-success-bg: #DCFCE7;
@@ -118,8 +119,27 @@
 .section-heading-text h2 { color:var(--color-primary); font-size:0.94rem; }
 .section-heading-text p { display:none; }
 .filter-controls { gap:10px; }
-.search-input-box { width:270px; min-height:38px; padding:7px 14px; border-color:var(--color-border); border-radius:8px; background:var(--color-surface); }
-.search-input-box input { color:var(--color-primary); font-size:0.86rem; }
+.search-input-box {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  width:270px;
+  min-height:44px;
+  padding:0 12px;
+  border:1px solid var(--color-border-strong);
+  border-radius:8px;
+  background:var(--color-surface);
+}
+.search-input-box input {
+  width:100%;
+  min-height:34px;
+  border:0 !important;
+  outline:0;
+  box-shadow:none !important;
+  background:transparent !important;
+  color:var(--color-primary);
+  font-size:0.86rem;
+}
 
 .data-table th { padding:13px 14px; color:var(--color-primary); background:var(--color-surface); font-size:0.78rem; }
 .data-table th:first-child { border-radius:5px 0 0 5px; }
@@ -146,8 +166,12 @@
   .data-table { min-width:800px; }
 }
 
-@media (max-width:560px) {
-  .page-content.main-box-container:has(.students-content-layout) { padding:20px !important; }
+@media (max-width:1024px) {
+  .page-content.main-box-container:has(.students-content-layout) { padding:24px !important; }
+}
+
+@media (max-width:640px) {
+  .page-content.main-box-container:has(.students-content-layout) { padding:16px !important; }
   .student-filter-bar { grid-template-columns:1fr; }
   .student-count-pill { grid-column:auto; }
   .table-toolbar { align-items:flex-start; flex-direction:column; gap:10px; }

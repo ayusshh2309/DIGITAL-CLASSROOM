@@ -7,6 +7,7 @@
   --color-text: #1C1917;
   --color-text-muted: rgba(28,25,23,0.7);
   --color-border: #E2DCCB;
+  --color-border-strong: #8C8676;
   --color-surface: #FFFFFF;
   --color-success: #15803D;
   --color-success-bg: #DCFCE7;
@@ -802,12 +803,631 @@ dialog,
     padding: 3px 2px;
   }
 
-  .calendar-page .calendar-grid .day-number:not(.today) {
-    width: auto;
-  }
-
   .calendar-page .day-number.today {
-    width: 22px;
-    height: 22px;
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* Strong form borders, readable controls, and consistent action states */
+:where(.page-content, .student-page-content, .student-layout-main) :is(input, select, textarea) {
+  border: 1px solid var(--color-border-strong) !important;
+  background: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+:where(.page-content, .student-page-content, .student-layout-main) :is(input, select, textarea):disabled,
+:where(.page-content, .student-page-content, .student-layout-main) :is(input, select, textarea)[disabled] {
+  border-color: #CFC8B2 !important;
+  background: var(--color-tint) !important;
+  color: rgba(28,25,23,0.55) !important;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+:where(.page-content, .student-page-content, .student-layout-main) :is(input, select, textarea)::placeholder {
+  color: rgba(28,25,23,0.55) !important;
+  opacity: 1;
+}
+
+:where(.page-content, .student-page-content, .student-layout-main) :is(button, .btn-primary, .primary, .primary-button, .save-btn, .submit-btn, .create-btn) {
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.page-content :is(.btn-primary, button.primary, .primary-button, .save-btn, .submit-btn, .create-btn, .ann-button.primary, .att-button.primary, .cal-button.primary),
+.student-page-content :is(.btn-primary, button.primary, .primary-button, .save-btn, .submit-btn, .create-btn) {
+  min-height: 44px;
+  border: 1px solid var(--color-primary) !important;
+  background: var(--color-primary) !important;
+  color: #FFFFFF !important;
+  box-shadow: none;
+  padding: 10px 18px;
+}
+
+.page-content :is(.btn-primary, button.primary, .primary-button, .save-btn, .submit-btn, .create-btn, .ann-button.primary, .att-button.primary, .cal-button.primary):hover:not(:disabled),
+.student-page-content :is(.btn-primary, button.primary, .primary-button, .save-btn, .submit-btn, .create-btn):hover:not(:disabled) {
+  background: var(--color-primary-hover) !important;
+  border-color: var(--color-primary-hover) !important;
+  color: #FFFFFF !important;
+}
+
+.page-content :is(.btn-primary, button.primary, .primary-button, .save-btn, .submit-btn, .create-btn, .ann-button.primary, .att-button.primary, .cal-button.primary) i,
+.student-page-content :is(.btn-primary, button.primary, .primary-button, .save-btn, .submit-btn, .create-btn) i {
+  color: #FFFFFF;
+  font-size: 16px;
+  margin-right: 8px;
+}
+
+:where(.page-content, .student-page-content) :is(.btn-secondary, button.secondary, .outline-button, .ann-button:not(.primary), .att-button:not(.primary), .cal-button:not(.primary)) {
+  border: 1px solid var(--color-primary) !important;
+  background: var(--color-surface) !important;
+  color: var(--color-primary) !important;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+:where(.page-content, .student-page-content) :is(.btn-secondary, button.secondary, .outline-button, .ann-button:not(.primary), .att-button:not(.primary), .cal-button:not(.primary)) i {
+  color: var(--color-primary);
+  font-size: 16px;
+  margin-right: 8px;
+}
+
+:where(.page-content, .student-page-content) :is(button:disabled, button[disabled], .btn-primary:disabled, .btn-secondary:disabled, .save-btn:disabled, .submit-btn:disabled) {
+  border: 1px solid #CFC8B2 !important;
+  background: var(--color-tint-hover) !important;
+  color: rgba(28,25,23,0.60) !important;
+  box-shadow: none !important;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+:where(.page-content, .student-page-content) :is(button:disabled, button[disabled]) i,
+:where(.page-content, .student-page-content) :is(button:disabled, button[disabled]) svg {
+  color: rgba(28,25,23,0.60) !important;
+}
+
+.attendance-page .empty-state,
+.announcements-page .empty,
+.performance-page .empty,
+.calendar-page .empty,
+.page-content .empty-state-row {
+  width: 100%;
+  min-height: 160px;
+  padding: 48px 16px 56px;
+  border: 0 !important;
+  background: var(--color-surface) !important;
+  color: var(--color-text-muted) !important;
+  text-align: center;
+}
+
+.attendance-page .empty-state i,
+.announcements-page .empty i,
+.performance-page .empty i,
+.calendar-page .empty i,
+.empty-state-row i {
+  display: block;
+  margin: 0 auto 10px;
+  color: var(--color-primary) !important;
+  font-size: 18px;
+}
+
+.announcements-page .filter-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid var(--color-border) !important;
+}
+
+.announcements-page .filter-bar .filter-group {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.announcements-page .filter-bar select,
+.announcements-page .filter-bar input,
+.announcements-page .search-box {
+  height: 44px;
+  min-height: 44px;
+  font-size: 14px;
+}
+
+.announcements-page .filter-bar .search-box {
+  flex: 1 1 200px;
+  min-width: 180px;
+}
+
+.performance-page .details-tools {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.performance-page .details-tools .performance-filter {
+  height: 44px;
+  min-height: 44px;
+  font-size: 14px;
+}
+
+.performance-page .details-tools .performance-filter:first-child {
+  flex: 1 1 220px;
+  min-width: 160px;
+}
+
+.performance-page .details-tools .performance-filter:not(:first-child) {
+  flex: 0 0 auto;
+  width: 170px;
+}
+
+.calendar-page .day-number,
+.calendar-page .mini-calendar button,
+.date-number,
+.mini-calendar-day,
+.mini-calendar button {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  justify-self: flex-start;
+  flex: none;
+  line-height: 1;
+  font-family: inherit;
+  font-weight: 700;
+  box-sizing: border-box;
+  color: var(--color-text);
+  background: transparent;
+}
+
+.calendar-page .day-number.today,
+.calendar-page .day-number.selected,
+.calendar-page .mini-calendar button.today,
+.calendar-page .mini-calendar button.selected,
+.date-number.today,
+.date-number.selected,
+.mini-calendar-day.today,
+.mini-calendar-day.selected,
+.mini-calendar button.today,
+.mini-calendar button.selected,
+.today .date-number,
+.selected-day .date-number {
+  background: var(--color-primary) !important;
+  color: #FFFFFF !important;
+  font-weight:800 !important;
+  box-shadow: none;
+  outline: 0;
+}
+
+.calendar-page .day-number:not(.today):not(.selected):hover,
+.calendar-page .mini-calendar button:not(.today):not(.selected):hover,
+.mini-calendar-day:not(.today):not(.selected):hover,
+.mini-calendar button:not(.today):not(.selected):hover {
+  background: var(--color-tint) !important;
+  color: var(--color-text);
+}
+
+.calendar-page .other-month .day-number,
+.other-month .date-number,
+.mini-calendar-day.other-month {
+  color: rgba(28,25,23,0.40) !important;
+}
+
+.calendar-page .day-heading,
+.mini-calendar-weekday,
+.mini-week {
+  color: rgba(28,25,23,0.55) !important;
+}
+
+@media (max-width:1279px) {
+  .announcements-page .filter-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .announcements-page .filter-bar .filter-group {
+    display: contents;
+  }
+}
+
+@media (min-width:768px) and (max-width:1099px) {
+  .performance-page .details-card > .section-head {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .performance-page .details-tools {
+    width: 100%;
+  }
+}
+
+@media (max-width:767px) {
+  .announcements-page .filter-bar {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .performance-page .details-tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .performance-page .details-tools .performance-filter:first-child {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .performance-page .details-tools .performance-filter:not(:first-child) {
+    width: 100%;
+  }
+}
+
+button:has(> i),
+.btn:has(> i),
+.ann-button:has(> i),
+.att-button:has(> i),
+.cal-button:has(> i) {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+
+button:has(> i) > i,
+.btn:has(> i) > i,
+.ann-button:has(> i) > i,
+.att-button:has(> i) > i,
+.cal-button:has(> i) > i {
+  flex:none;
+  margin:0;
+  line-height:1;
+  vertical-align:0;
+}
+
+@media (max-width:480px) {
+  .performance-page .details-tools {
+    grid-template-columns: 1fr;
+  }
+  .calendar-page .day-number,
+  .calendar-page .mini-calendar button,
+  .date-number,
+  .mini-calendar-day,
+  .mini-calendar button {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+  }
+}
+
+.search-box input,
+.quiz-search-control input,
+.quiz-select-control select,
+.performance-filter input,
+.performance-filter select,
+.global-search input {
+  border:0 !important;
+  box-shadow:none !important;
+  background:transparent !important;
+}
+
+#modeLabel,
+#performanceMode,
+#announcementMode,
+.performance-mode {
+  display:none !important;
+}
+
+.calendar-page .day-number,
+.calendar-page .mini-calendar-grid button,
+.calendar-page .mini-calendar button,
+.student-calendar-page .date-number,
+.student-calendar-page .mini-calendar-day,
+.date-number,
+.mini-calendar-day {
+  width:34px !important;
+  height:34px !important;
+  min-width:34px !important;
+  max-width:34px !important;
+  aspect-ratio:1 / 1 !important;
+  border-radius:50% !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:0 !important;
+  line-height:1 !important;
+  flex:none !important;
+  box-sizing:border-box !important;
+  font-weight:500 !important;
+}
+
+.calendar-page .day-number,
+.student-calendar-page .date-number,
+.date-number {
+  align-self:flex-start !important;
+  justify-self:flex-start !important;
+}
+
+.calendar-page .mini-calendar-grid button,
+.calendar-page .mini-calendar button,
+.student-calendar-page .mini-calendar-day,
+.mini-calendar-day {
+  align-self:center !important;
+  justify-self:center !important;
+}
+
+.calendar-page .day-number.today,
+.calendar-page .day-number.selected,
+.calendar-page .day-cell.selected .day-number:not(.today),
+.calendar-page .mini-calendar-grid button.today,
+.calendar-page .mini-calendar-grid button.selected,
+.calendar-page .mini-calendar button.today,
+.calendar-page .mini-calendar button.selected,
+.student-calendar-page .today .date-number,
+.student-calendar-page .selected-day .date-number,
+.today .date-number,
+.selected-day .date-number,
+.mini-calendar-day.today,
+.mini-calendar-day.selected {
+  background:var(--color-primary) !important;
+  color:#FFFFFF !important;
+  box-shadow:none !important;
+  outline:0 !important;
+}
+
+.calendar-page .day-number.outside-month,
+.calendar-page .mini-calendar-grid button.outside-month,
+.outside-month .date-number,
+.student-calendar-page .outside-month .date-number {
+  color:rgba(28,25,23,0.40) !important;
+}
+
+.attendance-page .calendar-grid .calendar-day:not(.muted) {
+  position:relative;
+  width:100% !important;
+  height:auto !important;
+  min-width:0 !important;
+  max-width:none !important;
+  min-height:44px;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  display:grid !important;
+  place-items:center;
+  align-self:stretch !important;
+  justify-self:stretch !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+
+.attendance-page .calendar-grid .calendar-day .date-number {
+  width:34px !important;
+  height:34px !important;
+  min-width:34px !important;
+  max-width:34px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:50% !important;
+  aspect-ratio:1 / 1 !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  align-self:center !important;
+  justify-self:center !important;
+  flex:none !important;
+  line-height:1 !important;
+  font-weight:500 !important;
+  transform:translateY(-4px);
+  box-shadow:none !important;
+}
+
+.attendance-page .calendar-grid .calendar-day.muted {
+  width:100% !important;
+  min-height:44px;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  color:transparent !important;
+  box-shadow:none !important;
+}
+
+.attendance-page .calendar-grid .calendar-day.today .date-number,
+.attendance-page .calendar-grid .calendar-day.selected .date-number,
+.teacher-dashboard .calendar-grid .calendar-day.today {
+  color:#FFFFFF !important;
+  background:var(--color-primary) !important;
+  font-weight:800 !important;
+}
+
+.attendance-page .calendar-grid .calendar-day:not(.today):not(.selected):hover .date-number,
+.teacher-dashboard .calendar-grid .calendar-day:not(.today):hover {
+  background:var(--color-tint) !important;
+}
+
+.attendance-page .calendar-grid .calendar-day.completed:not(.today):not(.selected) .date-number,
+.attendance-page .calendar-grid .calendar-day.draft:not(.today):not(.selected) .date-number {
+  color:var(--color-text) !important;
+  background:transparent !important;
+}
+
+.teacher-dashboard .calendar-grid .calendar-day {
+  width:34px !important;
+  height:34px !important;
+  min-width:34px !important;
+  max-width:34px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:50% !important;
+  aspect-ratio:1 / 1 !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  align-self:center !important;
+  justify-self:center !important;
+  flex:none !important;
+  line-height:1 !important;
+  font-weight:500 !important;
+  box-shadow:none !important;
+}
+
+.teacher-dashboard .calendar-grid .calendar-day.today {
+  color:#FFFFFF !important;
+  background:var(--color-primary) !important;
+  font-weight:800 !important;
+}
+
+.attendance-page .calendar-grid .calendar-day.completed::after,
+.teacher-dashboard .calendar-grid .calendar-day.has-event::after {
+  width:6px !important;
+  height:6px !important;
+  bottom:2px !important;
+}
+
+.attendance-page .calendar-grid .calendar-day.completed::after {
+  background:var(--color-primary) !important;
+}
+
+.attendance-page .calendar-grid .calendar-day.draft::after {
+  position:absolute;
+  left:50%;
+  content:"";
+  width:6px !important;
+  height:6px !important;
+  bottom:2px !important;
+  border-radius:50%;
+  background:var(--attendance-amber) !important;
+  transform:translateX(-50%);
+}
+
+.attendance-page .calendar-grid .calendar-day.selected.completed::after,
+.attendance-page .calendar-grid .calendar-day.selected.draft::after,
+.attendance-page .calendar-grid .calendar-day.today.completed::after,
+.attendance-page .calendar-grid .calendar-day.today.draft::after,
+.teacher-dashboard .calendar-grid .calendar-day.today.has-event::after {
+  background:#FFFFFF !important;
+}
+
+@media (max-width:480px) {
+  .calendar-page .day-number,
+  .calendar-page .mini-calendar-grid button,
+  .calendar-page .mini-calendar button,
+  .student-calendar-page .date-number,
+  .student-calendar-page .mini-calendar-day,
+  .attendance-page .calendar-grid .calendar-day .date-number,
+  .teacher-dashboard .calendar-grid .calendar-day,
+  .date-number,
+  .mini-calendar-day {
+    width:30px !important;
+    height:30px !important;
+    min-width:30px !important;
+    max-width:30px !important;
+  }
+}
+
+@media (max-width:480px) {
+  .attendance-page .calendar-grid .calendar-day:not(.muted),
+  .attendance-page .calendar-grid .calendar-day.muted {
+    min-height:38px;
+  }
+}
+
+.recorded-search,
+.search-input-box,
+.search-box,
+.quiz-search-control,
+.global-search,
+.announcements-page .filter-group .search-box,
+.performance-page .details-tools .performance-filter:first-child {
+  box-sizing:border-box;
+  display:flex;
+  width:100%;
+  max-width:360px;
+  height:44px;
+  min-height:44px;
+  align-items:center;
+  gap:10px;
+  padding:0 14px;
+  border:1px solid var(--color-border-strong, #8C8676);
+  border-radius:10px;
+  background:#FFFFFF;
+  box-shadow:none;
+}
+
+.recorded-search > i,
+.search-input-box > i,
+.search-box > i,
+.quiz-search-control > i,
+.global-search > i,
+.announcements-page .filter-group .search-box > i,
+.performance-page .details-tools .performance-filter:first-child > i {
+  flex:none;
+  margin:0;
+  color:var(--color-primary);
+  font-size:17px;
+  line-height:1;
+}
+
+.recorded-search input,
+.search-input-box input,
+.search-box input,
+.quiz-search-control input,
+.global-search input,
+.announcements-page .filter-group .search-box input,
+.performance-page .details-tools .performance-filter:first-child input {
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
+  min-width:0;
+  flex:1;
+  padding:0;
+  border:0 !important;
+  border-radius:0;
+  outline:0;
+  box-shadow:none !important;
+  background:transparent !important;
+  color:var(--color-text);
+  font:inherit;
+  font-size:14px;
+}
+
+.recorded-search:focus-within,
+.search-input-box:focus-within,
+.search-box:focus-within,
+.quiz-search-control:focus-within,
+.global-search:focus-within,
+.announcements-page .filter-group .search-box:focus-within,
+.performance-page .details-tools .performance-filter:first-child:focus-within {
+  border-color:var(--color-primary);
+  box-shadow:0 0 0 2px rgba(22,101,52,0.25);
+}
+
+.recorded-search input::placeholder,
+.search-input-box input::placeholder,
+.search-box input::placeholder,
+.quiz-search-control input::placeholder,
+.global-search input::placeholder,
+.announcements-page .filter-group .search-box input::placeholder,
+.performance-page .details-tools .performance-filter:first-child input::placeholder {
+  color:rgba(28,25,23,0.55);
+  opacity:1;
+}
+
+@media (max-width:767px) {
+  .recorded-search,
+  .search-input-box,
+  .search-box,
+  .quiz-search-control,
+  .global-search,
+  .announcements-page .filter-group .search-box,
+  .performance-page .details-tools .performance-filter:first-child {
+    width:100%;
+    max-width:none;
   }
 }
