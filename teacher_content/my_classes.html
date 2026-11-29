@@ -309,57 +309,12 @@
         margin-top: 4px;
       }
 
-      .title-actions {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-
-      .view-toggle {
-        display: flex;
-        background: #e2e8f0;
-        padding: 3px;
-        border-radius: 10px;
-        gap: 2px;
-      }
-
-      .toggle-btn {
-        border: none;
-        background: transparent;
-        padding: 8px 12px;
-        border-radius: 8px;
-        cursor: pointer;
-        font-size: 1rem;
-        color: var(--text-muted);
-      }
-
-      .toggle-btn.active {
-        background: #ffffff;
-        color: var(--text-main);
-        box-shadow: var(--shadow-sm);
-      }
-
       /* ── CLASSES GRID (Scaled for higher vertical presence) ── */
       .classes-main-grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         gap: 20px;
         flex: 1; /* Takes remaining vertical space inside box */
-      }
-
-      .classes-main-grid.list-view {
-        grid-template-columns: 1fr;
-      }
-
-      .classes-main-grid.list-view .registered-class-card {
-        display: grid;
-        grid-template-columns: minmax(180px, 0.8fr) minmax(300px, 1.5fr) auto;
-        align-items: center;
-        gap: 18px;
-      }
-
-      .classes-main-grid.list-view .registered-class-card .subject-list {
-        margin: 0;
       }
 
       .class-card {
@@ -446,9 +401,10 @@
       }
 
       .class-meta-line {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 6px;
         font-size: 0.82rem;
         color: var(--text-muted);
         font-weight: 600;
@@ -456,9 +412,55 @@
       }
 
       .meta-item {
-        display: flex;
+        display: grid;
+        grid-template-columns: 16px minmax(0, 1fr);
+        grid-template-rows: auto auto;
         align-items: center;
-        gap: 5px;
+        align-content: center;
+        gap: 2px 6px;
+        min-width: 0;
+        line-height: 1.15;
+      }
+
+      .meta-item-icon {
+        display: grid;
+        width: 16px;
+        height: 16px;
+        grid-row: 1 / span 2;
+        place-items: center;
+        color: #647d91;
+      }
+
+      .meta-item-icon svg {
+        display: block;
+        width: 14px;
+        height: 14px;
+      }
+
+      .meta-value {
+        grid-column: 2;
+        color: var(--text-main);
+        font-size: 0.88rem;
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      .meta-label {
+        grid-column: 2;
+        min-width: 0;
+        color: var(--text-muted);
+        font-size: 0.68rem;
+        font-weight: 600;
+        line-height: 1.15;
+        white-space: nowrap;
+      }
+
+      .meta-item-status {
+        grid-template-columns: 8px minmax(0, 1fr);
+        grid-template-rows: 1fr;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
       }
 
       .status-dot-active {
@@ -467,7 +469,6 @@
         height: 8px;
         border-radius: 50%;
         background-color: #10b981;
-        margin-right: 4px;
       }
 
       .progress-section {
@@ -509,11 +510,11 @@
       .subject-item {
         display: flex;
         align-items: center;
-        gap: 8px;
         flex: 1 1 155px;
         min-width: 0;
         max-width: 100%;
-        padding: 8px;
+        min-height: 44px;
+        padding: 10px 12px;
         border: 1px solid #e2e8f0;
         border-radius: 10px;
         background: #f8fafc;
@@ -522,18 +523,7 @@
         font-weight: 700;
       }
 
-      .subject-item-icon {
-        width: 28px;
-        height: 28px;
-        display: grid;
-        place-items: center;
-        flex-shrink: 0;
-        border-radius: 8px;
-        color: #ffffff;
-        font-size: 0.9rem;
-      }
-
-      .subject-item span:last-child {
+      .subject-item-label {
         min-width: 0;
         overflow-wrap: anywhere;
         white-space: normal;
@@ -700,9 +690,6 @@
         .classes-main-grid {
           grid-template-columns: 1fr;
         }
-        .classes-main-grid.list-view .registered-class-card {
-          grid-template-columns: 1fr;
-        }
         .overview-banner {
           flex-direction: column;
           gap: 20px;
@@ -745,11 +732,6 @@
         text-transform: uppercase;
       }
 
-      .classes-page .view-toggle {
-        border: 1px solid #d6e2e8;
-        background: rgba(231, 241, 244, 0.8);
-      }
-
       .classes-page .class-card {
         min-height: 285px;
         border-color: rgba(210, 224, 231, 0.9);
@@ -769,10 +751,8 @@
       .classes-page .subject-item:hover { border-color: rgba(41, 174, 184, 0.35); background: #eefafa; }
       .classes-page .overview-banner { border-color: rgba(41, 174, 184, 0.22); box-shadow: 0 10px 28px rgba(24, 63, 78, 0.06); }
       .classes-page .overview-3d-icon { color: #00818a; }
-
       @media (max-width: 768px) {
         .classes-page .page-title-row { align-items: stretch; flex-direction: column; gap: 18px; }
-        .classes-page .title-actions { justify-content: space-between; }
       }
 
       @media (max-width: 1050px) {
@@ -810,26 +790,6 @@
             <h1>My Classes</h1>
             <p>Manage all your classes and view their progress.</p>
           </div>
-          <div class="title-actions">
-            <div class="view-toggle">
-              <button
-                class="toggle-btn active"
-                id="gridViewButton"
-                type="button"
-                title="Grid View"
-                aria-label="Grid view"
-                aria-pressed="true"
-              >⣿</button>
-              <button
-                class="toggle-btn"
-                id="listViewButton"
-                type="button"
-                title="List View"
-                aria-label="List view"
-                aria-pressed="false"
-              >☰</button>
-            </div>
-          </div>
         </div>
 
         <!-- REGISTERED CLASSES GRID -->
@@ -850,11 +810,9 @@
               <button class="class-more-btn">⋮</button>
             </div>
             <div class="class-meta-line">
-              <span class="meta-item">[[icon:users]] 34 Students</span>
-              <span class="meta-item">[[icon:file-text]] 12 Lessons</span>
-              <span class="meta-item"
-                ><span class="status-dot-active"></span> Active</span
-              >
+              <span class="meta-item"><span class="meta-item-icon" aria-hidden="true">[[icon:users]]</span><strong class="meta-value">34</strong><span class="meta-label">Students</span></span>
+              <span class="meta-item"><span class="meta-item-icon" aria-hidden="true">[[icon:file-text]]</span><strong class="meta-value">12</strong><span class="meta-label">Lessons</span></span>
+              <span class="meta-item meta-item-status"><span class="status-dot-active" aria-hidden="true"></span><span class="meta-label">Active</span></span>
             </div>
             <div class="progress-section">
               <div class="progress-bar-bg">
@@ -886,11 +844,9 @@
               <button class="class-more-btn">⋮</button>
             </div>
             <div class="class-meta-line">
-              <span class="meta-item">[[icon:users]] 32 Students</span>
-              <span class="meta-item">[[icon:file-text]] 15 Lessons</span>
-              <span class="meta-item"
-                ><span class="status-dot-active"></span> Active</span
-              >
+              <span class="meta-item"><span class="meta-item-icon" aria-hidden="true">[[icon:users]]</span><strong class="meta-value">32</strong><span class="meta-label">Students</span></span>
+              <span class="meta-item"><span class="meta-item-icon" aria-hidden="true">[[icon:file-text]]</span><strong class="meta-value">15</strong><span class="meta-label">Lessons</span></span>
+              <span class="meta-item meta-item-status"><span class="status-dot-active" aria-hidden="true"></span><span class="meta-label">Active</span></span>
             </div>
             <div class="progress-section">
               <div class="progress-bar-bg">
@@ -922,11 +878,9 @@
               <button class="class-more-btn">⋮</button>
             </div>
             <div class="class-meta-line">
-              <span class="meta-item">[[icon:users]] 28 Students</span>
-              <span class="meta-item">[[icon:file-text]] 10 Lessons</span>
-              <span class="meta-item"
-                ><span class="status-dot-active"></span> Active</span
-              >
+              <span class="meta-item"><span class="meta-item-icon" aria-hidden="true">[[icon:users]]</span><strong class="meta-value">28</strong><span class="meta-label">Students</span></span>
+              <span class="meta-item"><span class="meta-item-icon" aria-hidden="true">[[icon:file-text]]</span><strong class="meta-value">10</strong><span class="meta-label">Lessons</span></span>
+              <span class="meta-item meta-item-status"><span class="status-dot-active" aria-hidden="true"></span><span class="meta-label">Active</span></span>
             </div>
             <div class="progress-section">
               <div class="progress-bar-bg">
@@ -958,11 +912,9 @@
               <button class="class-more-btn">⋮</button>
             </div>
             <div class="class-meta-line">
-              <span class="meta-item">[[icon:users]] 30 Students</span>
-              <span class="meta-item">[[icon:file-text]] 14 Lessons</span>
-              <span class="meta-item"
-                ><span class="status-dot-active"></span> Active</span
-              >
+              <span class="meta-item"><span class="meta-item-icon" aria-hidden="true">[[icon:users]]</span><strong class="meta-value">30</strong><span class="meta-label">Students</span></span>
+              <span class="meta-item"><span class="meta-item-icon" aria-hidden="true">[[icon:file-text]]</span><strong class="meta-value">14</strong><span class="meta-label">Lessons</span></span>
+              <span class="meta-item meta-item-status"><span class="status-dot-active" aria-hidden="true"></span><span class="meta-label">Active</span></span>
             </div>
             <div class="progress-section">
               <div class="progress-bar-bg">
@@ -994,11 +946,9 @@
               <button class="class-more-btn">⋮</button>
             </div>
             <div class="class-meta-line">
-              <span class="meta-item">[[icon:users]] 33 Students</span>
-              <span class="meta-item">[[icon:file-text]] 11 Lessons</span>
-              <span class="meta-item"
-                ><span class="status-dot-active"></span> Active</span
-              >
+              <span class="meta-item"><span class="meta-item-icon" aria-hidden="true">[[icon:users]]</span><strong class="meta-value">33</strong><span class="meta-label">Students</span></span>
+              <span class="meta-item"><span class="meta-item-icon" aria-hidden="true">[[icon:file-text]]</span><strong class="meta-value">11</strong><span class="meta-label">Lessons</span></span>
+              <span class="meta-item meta-item-status"><span class="status-dot-active" aria-hidden="true"></span><span class="meta-label">Active</span></span>
             </div>
             <div class="progress-section">
               <div class="progress-bar-bg">
@@ -1030,11 +980,9 @@
               <button class="class-more-btn">⋮</button>
             </div>
             <div class="class-meta-line">
-              <span class="meta-item">[[icon:users]] 31 Students</span>
-              <span class="meta-item">[[icon:file-text]] 13 Lessons</span>
-              <span class="meta-item"
-                ><span class="status-dot-active"></span> Active</span
-              >
+              <span class="meta-item"><span class="meta-item-icon" aria-hidden="true">[[icon:users]]</span><strong class="meta-value">31</strong><span class="meta-label">Students</span></span>
+              <span class="meta-item"><span class="meta-item-icon" aria-hidden="true">[[icon:file-text]]</span><strong class="meta-value">13</strong><span class="meta-label">Lessons</span></span>
+              <span class="meta-item meta-item-status"><span class="status-dot-active" aria-hidden="true"></span><span class="meta-label">Active</span></span>
             </div>
             <div class="progress-section">
               <div class="progress-bar-bg">
@@ -1057,7 +1005,7 @@
                 class="class-icon-wrapper"
                 style="background-color: var(--chip-purple)"
               >
-                Aa
+                [[icon:book-open]]
               </div>
               <div class="class-info-header">
                 <h3>Class 11</h3>
@@ -1066,11 +1014,9 @@
               <button class="class-more-btn">⋮</button>
             </div>
             <div class="class-meta-line">
-              <span class="meta-item">[[icon:users]] 29 Students</span>
-              <span class="meta-item">[[icon:file-text]] 9 Lessons</span>
-              <span class="meta-item"
-                ><span class="status-dot-active"></span> Active</span
-              >
+              <span class="meta-item"><span class="meta-item-icon" aria-hidden="true">[[icon:users]]</span><strong class="meta-value">29</strong><span class="meta-label">Students</span></span>
+              <span class="meta-item"><span class="meta-item-icon" aria-hidden="true">[[icon:file-text]]</span><strong class="meta-value">9</strong><span class="meta-label">Lessons</span></span>
+              <span class="meta-item meta-item-status"><span class="status-dot-active" aria-hidden="true"></span><span class="meta-label">Active</span></span>
             </div>
             <div class="progress-section">
               <div class="progress-bar-bg">
@@ -1102,11 +1048,9 @@
               <button class="class-more-btn">⋮</button>
             </div>
             <div class="class-meta-line">
-              <span class="meta-item">[[icon:users]] 27 Students</span>
-              <span class="meta-item">[[icon:file-text]] 16 Lessons</span>
-              <span class="meta-item"
-                ><span class="status-dot-active"></span> Active</span
-              >
+              <span class="meta-item"><span class="meta-item-icon" aria-hidden="true">[[icon:users]]</span><strong class="meta-value">27</strong><span class="meta-label">Students</span></span>
+              <span class="meta-item"><span class="meta-item-icon" aria-hidden="true">[[icon:file-text]]</span><strong class="meta-value">16</strong><span class="meta-label">Lessons</span></span>
+              <span class="meta-item meta-item-status"><span class="status-dot-active" aria-hidden="true"></span><span class="meta-label">Active</span></span>
             </div>
             <div class="progress-section">
               <div class="progress-bar-bg">

@@ -7,27 +7,27 @@
     commerce: "Commerce",
     arts_humanities: "Arts / Humanities",
   };
-  const SUBJECT_DETAILS = {
-    English: ["Aa", "var(--chip-purple)"],
-    Mathematics: ["+", "var(--chip-pink)"],
-    EVS: ["[[icon:sprout]]", "var(--chip-green)"],
-    Science: ["[[icon:flask-conical]]", "var(--chip-green)"],
-    "Social Science": ["[[icon:building-2]]", "var(--chip-cyan)"],
-    SST: ["[[icon:building-2]]", "var(--chip-cyan)"],
-    Hindi: ["अ", "var(--chip-orange)"],
-    Physics: ["[[icon:atom]]", "var(--chip-orange)"],
-    Chemistry: ["[[icon:flask-conical]]", "var(--chip-blue)"],
-    Biology: ["[[icon:dna]]", "var(--chip-green)"],
-    Accountancy: ["▤", "var(--chip-purple)"],
-    "Business Studies": ["▥", "var(--chip-blue)"],
-    Economics: ["▰", "var(--chip-amber)"],
-    History: ["[[icon:building-2]]", "var(--chip-cyan)"],
-    Geography: ["◎", "var(--chip-green)"],
-    "Political Science": ["[[icon:scale]]", "var(--chip-purple)"],
-    Psychology: ["◉", "var(--chip-pink)"],
-    Sociology: ["◌", "var(--chip-cyan)"],
-    "Physical Education": ["[[icon:trophy]]", "var(--chip-orange)"],
-    "Computer Science": ["⌘", "var(--chip-amber)"],
+  const SUBJECT_COLORS = {
+    English: "var(--chip-purple)",
+    Mathematics: "var(--chip-pink)",
+    EVS: "var(--chip-green)",
+    Science: "var(--chip-green)",
+    "Social Science": "var(--chip-cyan)",
+    SST: "var(--chip-cyan)",
+    Hindi: "var(--chip-orange)",
+    Physics: "var(--chip-orange)",
+    Chemistry: "var(--chip-blue)",
+    Biology: "var(--chip-green)",
+    Accountancy: "var(--chip-purple)",
+    "Business Studies": "var(--chip-blue)",
+    Economics: "var(--chip-amber)",
+    History: "var(--chip-cyan)",
+    Geography: "var(--chip-green)",
+    "Political Science": "var(--chip-purple)",
+    Psychology: "var(--chip-pink)",
+    Sociology: "var(--chip-cyan)",
+    "Physical Education": "var(--chip-orange)",
+    "Computer Science": "var(--chip-amber)",
   };
 
   const normalizeStream = (stream) => String(stream || "").trim().toLowerCase();
@@ -40,7 +40,7 @@
       "'": "&#39;",
       '"': "&quot;",
     })[character]);
-  const subjectIcon = (subject) => SUBJECT_DETAILS[subject] || ["•", "var(--primary)"];
+  const subjectColor = (subject) => SUBJECT_COLORS[subject] || "var(--primary)";
 
   async function readAllRows(createQuery) {
     const rows = [];
@@ -234,13 +234,11 @@
           .sort((left, right) => left.name.localeCompare(right.name));
         const classStats = stats.get(key) || { students: null, lessons: null };
         const subjectCards = subjects.map((subject) => {
-          const [icon, color] = subjectIcon(subject.name);
           return `<div class="subject-item" title="${escapeHtml(subject.name)}">
-            <span class="subject-item-icon" style="background-color: ${color}">${icon}</span>
-            <span>${escapeHtml(subject.name)}</span>
+            <span class="subject-item-label">${escapeHtml(subject.name)}</span>
           </div>`;
         }).join("");
-        const accent = subjectIcon(subjects[0]?.name)[1];
+        const accent = subjectColor(subjects[0]?.name);
         const streamLabel = classInfo.stream
           ? ` · ${escapeHtml(STREAM_LABELS[classInfo.stream] || classInfo.stream)}`
           : "";
@@ -254,9 +252,20 @@
               </div>
             </div>
             <div class="class-meta-line">
-              <span class="meta-item">[[icon:users]] ${classStats.students ?? "—"} Students</span>
-              <span class="meta-item">[[icon:file-text]] ${classStats.lessons ?? "—"} Lessons</span>
-              <span class="meta-item"><span class="status-dot-active"></span> Active</span>
+              <span class="meta-item">
+                <span class="meta-item-icon" aria-hidden="true">[[icon:users]]</span>
+                <strong class="meta-value">${classStats.students ?? "—"}</strong>
+                <span class="meta-label">Students</span>
+              </span>
+              <span class="meta-item">
+                <span class="meta-item-icon" aria-hidden="true">[[icon:file-text]]</span>
+                <strong class="meta-value">${classStats.lessons ?? "—"}</strong>
+                <span class="meta-label">Lessons</span>
+              </span>
+              <span class="meta-item meta-item-status">
+                <span class="status-dot-active" aria-hidden="true"></span>
+                <span class="meta-label">Active</span>
+              </span>
             </div>
             <div class="subject-list">${subjectCards || '<p class="class-empty-subjects">No subjects assigned.</p>'}</div>
           </div>
@@ -306,24 +315,10 @@
     const profileNameElement = document.getElementById("profileNameEl");
     const avatarElement = document.getElementById("avatarImg");
     const classesGrid = document.getElementById("classesGrid");
-    const gridViewButton = document.getElementById("gridViewButton");
-    const listViewButton = document.getElementById("listViewButton");
     if (classesGrid) {
       classesGrid.setAttribute("aria-busy", "true");
       classesGrid.innerHTML = '<p class="empty-state" role="status">Loading your registered classes…</p>';
     }
-    const setView = (view) => {
-      const isList = view === "list";
-      classesGrid?.classList.toggle("list-view", isList);
-      gridViewButton?.classList.toggle("active", !isList);
-      listViewButton?.classList.toggle("active", isList);
-      gridViewButton?.setAttribute("aria-pressed", String(!isList));
-      listViewButton?.setAttribute("aria-pressed", String(isList));
-      localStorage.setItem("teacherClassesView", view);
-    };
-    gridViewButton?.addEventListener("click", () => setView("grid"));
-    listViewButton?.addEventListener("click", () => setView("list"));
-    setView(localStorage.getItem("teacherClassesView") || "grid");
 
     let client = null;
     let teacherProfile = null;
