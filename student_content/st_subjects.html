@@ -205,24 +205,6 @@
         min-width: 0;
       }
 
-      .subject-icon {
-        width: 62px;
-        height: 62px;
-
-        min-width: 62px;
-
-        border-radius: 12px;
-
-        display: flex;
-
-        align-items: center;
-        justify-content: center;
-
-        color: white;
-
-        font-size: 28px;
-      }
-
       .subject-name {
         font-size: 16px;
 
@@ -265,86 +247,6 @@
         background: linear-gradient(135deg, #ffb500, #f19a00);
       }
 
-      /* =====================================================
-           THREE DOT MENU
-        ===================================================== */
-
-      .menu-wrapper {
-        position: relative;
-      }
-
-      .menu-btn {
-        border: none;
-
-        background: transparent;
-
-        color: #183765;
-
-        width: 30px;
-        height: 30px;
-
-        border-radius: 6px;
-
-        font-size: 17px;
-      }
-
-      .menu-btn:hover {
-        background: #f1f4f9;
-      }
-
-      .dropdown-menu {
-        position: absolute;
-
-        right: 0;
-
-        top: 34px;
-
-        width: 145px;
-
-        background: white;
-
-        border: 1px solid #e4e9f0;
-
-        border-radius: 9px;
-
-        padding: 5px;
-
-        box-shadow: 0 12px 30px rgba(15, 35, 65, 0.12);
-
-        display: none;
-
-        z-index: 20;
-      }
-
-      .dropdown-menu.show {
-        display: block;
-      }
-
-      .dropdown-menu button {
-        width: 100%;
-
-        border: none;
-
-        background: transparent;
-
-        padding: 9px 10px;
-
-        border-radius: 6px;
-
-        text-align: left;
-
-        font-size: 12px;
-
-        color: #24385d;
-      }
-
-      .dropdown-menu button:hover {
-        background: #f4f6fa;
-      }
-
-      .dropdown-menu .delete-btn {
-        color: #e63946;
-      }
 
       /* =====================================================
            STATISTICS
@@ -407,20 +309,17 @@
 
         display: grid;
 
-        grid-template-columns: repeat(5, 1fr);
+        grid-template-columns: repeat(5, minmax(0, 1fr));
 
         box-shadow: 0 8px 25px rgba(24, 45, 78, 0.045);
       }
 
       .summary-item {
         display: flex;
-
-        align-items: center;
-
+        align-items: flex-start;
         gap: 15px;
-
+        min-width: 0;
         padding: 0 22px;
-
         border-right: 1px solid #e3e9f0;
       }
 
@@ -433,45 +332,40 @@
       }
 
       .summary-icon {
-        width: 52px;
-        height: 52px;
-
-        min-width: 52px;
-
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
         border-radius: 11px;
-
         display: flex;
-
         align-items: center;
-
         justify-content: center;
+        background: #e6f4f1;
+        color: #0f766e;
+        font-size: 26px;
+      }
 
-        color: white;
-
-        font-size: 21px;
+      .summary-item > div:last-child {
+        min-width: 0;
       }
 
       .summary-number {
-        font-size: 24px;
-
+        font-size: 28px;
         font-weight: 800;
-
         color: #07183f;
-
         margin-bottom: 2px;
       }
 
       .summary-title {
-        font-size: 12px;
-
+        font-size: 14px;
+        font-weight: 700;
         color: #52698e;
-
         margin-bottom: 5px;
+        white-space: normal;
       }
 
       .summary-subtitle {
-        font-size: 11px;
-
+        font-size: 12px;
+        line-height: 1.45;
         color: #7083a3;
       }
 
@@ -574,12 +468,6 @@
         gap: 15px;
 
         margin-bottom: 25px;
-      }
-
-      .modal-subject .subject-icon {
-        width: 58px;
-
-        height: 58px;
       }
 
       .modal-info-grid {
@@ -688,23 +576,37 @@
            RESPONSIVE
         ===================================================== */
 
-      @media (max-width: 1250px) {
+      @media (min-width: 1024px) and (max-width: 1279px) {
         .subjects-grid {
           grid-template-columns: repeat(3, 1fr);
         }
 
         .summary-card {
-          grid-template-columns: repeat(3, 1fr);
-
-          gap: 20px;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          row-gap: 0;
         }
 
         .summary-item {
+          padding: 18px 16px;
           border-right: none;
+          border-bottom: 1px solid #e3e9f0;
+        }
+
+        .summary-item:nth-child(3) {
+          border-right: none;
+        }
+
+        .summary-item:nth-child(n + 4) {
+          border-bottom: none;
+        }
+
+        .summary-item:nth-child(4),
+        .summary-item:nth-child(5) {
+          grid-column: span 1;
         }
       }
 
-      @media (max-width: 900px) {
+      @media (min-width: 768px) and (max-width: 1023px) {
         .main-content {
           padding: 30px 25px;
         }
@@ -714,11 +616,26 @@
         }
 
         .summary-card {
-          grid-template-columns: repeat(2, 1fr);
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          row-gap: 0;
+        }
+
+        .summary-item {
+          border-right: none;
+          border-bottom: 1px solid #e3e9f0;
+          padding: 18px 16px;
+        }
+
+        .summary-item:nth-child(odd) {
+          border-right: 1px solid #e3e9f0;
+        }
+
+        .summary-item:last-child {
+          border-bottom: none;
         }
       }
 
-      @media (max-width: 600px) {
+      @media (max-width: 767px) {
         .main-content {
           padding: 25px 16px;
         }
@@ -732,15 +649,19 @@
         }
 
         .summary-card {
-          grid-template-columns: 1fr;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          row-gap: 0;
+          padding: 16px;
         }
 
         .summary-item {
           border-right: none;
-
           border-bottom: 1px solid #e3e9f0;
+          padding: 14px 10px;
+        }
 
-          padding: 15px 5px;
+        .summary-item:nth-child(odd) {
+          border-right: 1px solid #e3e9f0;
         }
 
         .summary-item:last-child {
@@ -754,6 +675,30 @@
         .close-modal {
           width: 44px;
           height: 44px;
+        }
+      }
+
+      @media (max-width: 479px) {
+        .summary-card {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .summary-item,
+        .summary-item:nth-child(odd) {
+          min-height: 64px;
+          border-right: none;
+          border-bottom: 1px solid #e3e9f0;
+          padding: 12px 4px;
+        }
+
+        .summary-item:last-child {
+          border-bottom: none;
+        }
+
+        .summary-icon {
+          width: 56px;
+          height: 56px;
+          min-width: 56px;
         }
       }
     </style>
@@ -820,7 +765,7 @@
         <!-- Total Subjects -->
 
         <div class="summary-item">
-          <div class="summary-icon purple">
+          <div class="summary-icon">
             <i class="fa-solid fa-book-open"></i>
           </div>
 
@@ -836,8 +781,8 @@
         <!-- Total Videos -->
 
         <div class="summary-item">
-          <div class="summary-icon blue">
-            <i class="fa-solid fa-play"></i>
+          <div class="summary-icon">
+            <i class="fa-solid fa-circle-play"></i>
           </div>
 
           <div>
@@ -852,7 +797,7 @@
         <!-- Total Notes -->
 
         <div class="summary-item">
-          <div class="summary-icon green">
+          <div class="summary-icon">
             <i class="fa-solid fa-file-lines"></i>
           </div>
 
@@ -868,8 +813,8 @@
         <!-- Total Quizzes -->
 
         <div class="summary-item">
-          <div class="summary-icon orange">
-            <i class="fa-solid fa-bullseye"></i>
+          <div class="summary-icon">
+            <i class="fa-solid fa-clipboard-question"></i>
           </div>
 
           <div>
@@ -884,8 +829,8 @@
         <!-- Subjects with learning content -->
 
         <div class="summary-item">
-          <div class="summary-icon purple">
-            <i class="fa-solid fa-book-open"></i>
+          <div class="summary-icon">
+            <i class="fa-solid fa-layer-group"></i>
           </div>
 
           <div>
@@ -922,7 +867,7 @@
 
         <div class="modal-info-grid">
           <div class="modal-stat">
-            <i class="fa-solid fa-play"></i>
+            <i class="fa-solid fa-circle-play"></i>
 
             <strong id="modalVideos"> — </strong>
 
@@ -938,7 +883,7 @@
           </div>
 
           <div class="modal-stat">
-            <i class="fa-solid fa-bullseye"></i>
+            <i class="fa-solid fa-clipboard-question"></i>
 
             <strong id="modalQuizzes"> — </strong>
 
@@ -957,29 +902,29 @@
        SUBJECT DATA
     ===================================================== */
 
-      const subjectStyles = {
-        English: ["fa-book-open", "blue", "blue-card"],
-        Mathematics: ["fa-sigma", "orange", "orange-card"],
-        Physics: ["fa-atom", "purple", ""],
-        Chemistry: ["fa-flask", "green", "green-card"],
-        Biology: ["fa-dna", "green", "green-card"],
-        Science: ["fa-flask", "green", "green-card"],
-        "General Science": ["fa-flask", "green", "green-card"],
-        "Social Science": ["fa-globe", "teal", "teal-card"],
-        History: ["fa-landmark", "orange", "orange-card"],
-        Geography: ["fa-earth-americas", "teal", "teal-card"],
-        "Political Science": ["fa-scale-balanced", "purple", ""],
-        Sociology: ["fa-people-group", "pink", "pink-card"],
-        Hindi: ["fa-language", "pink", "pink-card"],
-        Sanskrit: ["fa-scroll", "yellow", "yellow-card"],
-        "Environmental Studies": ["fa-leaf", "green", "green-card"],
-        "Computer Science": ["fa-code", "purple", ""],
-        "Physical Education": ["fa-person-running", "pink", "pink-card"],
-        "General Knowledge": ["fa-lightbulb", "yellow", "yellow-card"],
-        Art: ["fa-palette", "orange", "orange-card"],
-        Accountancy: ["fa-calculator", "yellow", "yellow-card"],
-        "Business Studies": ["fa-briefcase", "blue", "blue-card"],
-        Economics: ["fa-chart-line", "teal", "teal-card"],
+      const subjectCardStyles = {
+        English: "blue-card",
+        Mathematics: "orange-card",
+        Physics: "",
+        Chemistry: "green-card",
+        Biology: "green-card",
+        Science: "green-card",
+        "General Science": "green-card",
+        "Social Science": "teal-card",
+        History: "orange-card",
+        Geography: "teal-card",
+        "Political Science": "",
+        Sociology: "pink-card",
+        Hindi: "pink-card",
+        Sanskrit: "yellow-card",
+        "Environmental Studies": "green-card",
+        "Computer Science": "",
+        "Physical Education": "pink-card",
+        "General Knowledge": "yellow-card",
+        Art: "orange-card",
+        Accountancy: "yellow-card",
+        "Business Studies": "blue-card",
+        Economics: "teal-card",
       };
 
       const streamLabels = {
@@ -1275,20 +1220,13 @@
           });
           subjects = records.map((record) => {
             const name = record.name;
-            const style = subjectStyles[name] || [
-              "fa-book",
-              "blue",
-              "blue-card",
-            ];
             return {
               id: record.id,
               name,
               videos: null,
               notes: null,
               quizzes: null,
-              icon: style[0],
-              color: style[1],
-              cardColor: style[2],
+              cardColor: subjectCardStyles[name] ?? "blue-card",
             };
           });
           renderSubjects();
@@ -1416,19 +1354,6 @@
 
 
                         <div class="subject-info">
-
-
-                            <div
-                                class="subject-icon ${subject.color}"
-                            >
-
-                                <i
-                                    class="fa-solid ${subject.icon}"
-                                ></i>
-
-                            </div>
-
-
                             <div class="subject-name">
 
                                 ${escapeHtml(subject.name)}
@@ -1438,49 +1363,6 @@
 
                         </div>
 
-
-                        <!-- MENU -->
-
-                        <div class="menu-wrapper">
-
-
-                            <button
-                                class="menu-btn"
-                                onclick="toggleMenu(${index})"
-                            >
-
-                                <i
-                                    class="fa-solid fa-ellipsis-vertical"
-                                ></i>
-
-                            </button>
-
-
-                            <div
-                                class="dropdown-menu"
-                                id="menu-${index}"
-                            >
-
-
-                                <button
-                                    onclick="viewDetails(${index})"
-                                >
-
-                                    <i
-                                        class="fa-regular fa-eye"
-                                    ></i>
-
-                                    &nbsp;
-
-                                    View Details
-
-                                </button>
-
-
-                            </div>
-
-
-                        </div>
 
 
                     </div>
@@ -1497,7 +1379,7 @@
                             <div class="stat-left">
 
                                 <i
-                                    class="fa-solid fa-play"
+                                    class="fa-solid fa-circle-play"
                                 ></i>
 
                                 <span>
@@ -1539,7 +1421,7 @@
                             <div class="stat-left">
 
                                 <i
-                                    class="fa-solid fa-bullseye"
+                                    class="fa-solid fa-clipboard-question"
                                 ></i>
 
                                 <span>
@@ -1591,38 +1473,6 @@
           statisticsLoaded ? String(subjectsWithContent) : "—";
       }
 
-      /* =====================================================
-       THREE DOT MENU
-    ===================================================== */
-
-      function toggleMenu(index) {
-        const menu = document.getElementById(`menu-${index}`);
-
-        document.querySelectorAll(".dropdown-menu").forEach((item) => {
-          if (item !== menu) {
-            item.classList.remove("show");
-          }
-        });
-
-        menu.classList.toggle("show");
-      }
-
-      /* =====================================================
-       VIEW DETAILS
-    ===================================================== */
-
-      function viewDetails(index) {
-        const subject = subjects[index];
-        if (!subject) return;
-        selectedModalSubjectId = String(subject.id);
-        renderSelectedSubjectDetails();
-        document.getElementById("detailsModal").classList.add("show");
-        document.getElementById("modalRefreshStatus").textContent =
-          "Checking for the latest counts…";
-        closeAllMenus();
-        void loadSubjects();
-      }
-
       function renderSelectedSubjectDetails() {
         if (!selectedModalSubjectId ||
           !document.getElementById("detailsModal").classList.contains("show")) return;
@@ -1634,9 +1484,6 @@
           return;
         }
         document.getElementById("modalSubject").innerHTML = `
-          <div class="subject-icon ${subject.color}">
-            <i class="fa-solid ${subject.icon}"></i>
-          </div>
           <div>
             <h3 style="font-size:18px;margin-bottom:5px;">${escapeHtml(subject.name)}</h3>
             <p style="font-size:12px;color:#71809a;">Available learning content for this subject</p>
@@ -1673,34 +1520,12 @@
       }
 
       /* =====================================================
-       CLOSE ALL MENUS
-    ===================================================== */
-
-      function closeAllMenus() {
-        document.querySelectorAll(".dropdown-menu").forEach((menu) => {
-          menu.classList.remove("show");
-        });
-      }
-
-      /* =====================================================
-       CLICK OUTSIDE MENU
-    ===================================================== */
-
-      document.addEventListener("click", function (event) {
-        if (!event.target.closest(".menu-wrapper")) {
-          closeAllMenus();
-        }
-      });
-
-      /* =====================================================
        ESC KEY
     ===================================================== */
 
       document.addEventListener("keydown", function (event) {
         if (event.key === "Escape") {
           closeDetailsModal();
-
-          closeAllMenus();
         }
       });
 

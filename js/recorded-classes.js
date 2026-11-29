@@ -287,9 +287,14 @@
     $("availableRecordings").textContent = String(
       state.recordings.filter((recording) => recording.status === "available").length,
     );
-    $("processingRecordings").textContent = String(
-      state.recordings.filter((recording) => recording.status === "processing").length,
-    );
+    const processingCount = state.recordings.filter(
+      (recording) => recording.status === "processing",
+    ).length;
+    $("processingRecordings").textContent = String(processingCount);
+    const processingIcon = document.querySelector(".processing-stat-icon");
+    if (processingIcon) {
+      processingIcon.classList.toggle("is-active", processingCount > 0);
+    }
   }
 
   function populateFilters() {

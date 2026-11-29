@@ -142,47 +142,59 @@
         display: flex;
         justify-content: space-between;
         align-items: flex-end;
-        margin-bottom: 7px;
+        margin-bottom: 16px;
       }
 
       .tabs {
         display: flex;
-        gap: 30px;
-        border-bottom: 1px solid #e4e9f0;
+        gap: 4px;
+        padding: 4px;
+        border: 1px solid #e7ecf2;
+        border-radius: 12px;
+        background: #f7f9fc;
       }
 
       .tab {
         position: relative;
-        padding: 0 10px 16px;
+        min-height: 42px;
+        padding: 0 18px;
         border: none;
+        border-radius: 8px;
         background: transparent;
-        font-size: 13px;
+        font-size: 14px;
         font-weight: 700;
-        color: #0e1738;
+        color: #64748b;
         cursor: pointer;
       }
 
       .tab.active {
-        color: #5836e4;
+        background: #00818a;
+        color: #ffffff;
+        box-shadow: 0 4px 10px rgba(0, 129, 138, 0.16);
       }
 
       .tab.active::after {
-        content: "";
-        position: absolute;
-        bottom: -1px;
-        left: 0;
-        right: 0;
-        height: 2px;
-        background: #5b36e5;
-        border-radius: 5px;
+        display: none;
       }
 
       .schedule-link {
-        color: #5836e4;
-        font-size: 12px;
-        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        min-height: 42px;
+        padding: 0 14px;
+        border: 1px solid #ddd8fb;
+        border-radius: 9px;
+        background: #f8f7ff;
+        color: #5b3dd6;
+        font-size: 13px;
+        font-weight: 700;
         text-decoration: none;
-        padding-bottom: 15px;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+
+      .schedule-link:hover {
+        border-color: #bfb5f2;
+        background: #f2efff;
       }
 
       .schedule-link i {
@@ -696,27 +708,46 @@
 ========================================= */
 
       .empty-state {
-        background: white;
-        border: 1px dashed #d9dfe8;
-        border-radius: 14px;
-        padding: 60px 20px;
+        min-height: 260px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+        border: 1px solid #e5eaf1;
+        border-radius: 16px;
+        padding: 48px 24px;
         text-align: center;
+        box-shadow: 0 6px 18px rgba(28, 45, 80, 0.035);
       }
 
       .empty-state i {
-        font-size: 32px;
-        color: #98a2b3;
-        margin-bottom: 14px;
+        width: 64px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 0 18px;
+        border: 1px solid #dfe7ef;
+        border-radius: 18px;
+        background: #f5f8fb;
+        color: #7e8da3;
+        font-size: 28px;
       }
 
       .empty-state h3 {
-        font-size: 15px;
-        margin-bottom: 6px;
+        margin: 0 0 8px;
+        color: #172554;
+        font-size: 18px;
+        font-weight: 800;
       }
 
       .empty-state p {
+        max-width: 480px;
+        margin: 0;
         color: #7b879d;
-        font-size: 11px;
+        font-size: 13px;
+        line-height: 1.6;
       }
 
       /* =========================================
@@ -774,10 +805,26 @@
         .tabs-row {
           flex-direction: column;
           gap: 10px;
+          align-items: stretch;
+        }
+
+        .tabs {
+          width: 100%;
+        }
+
+        .tab {
+          flex: 1 1 0;
+          min-height: 44px;
+          padding: 0 12px;
         }
 
         .schedule-link {
           align-self: flex-end;
+        }
+
+        .empty-state {
+          min-height: 220px;
+          padding: 36px 16px;
         }
 
         .class-card {
@@ -878,7 +925,7 @@
               </button>
             </div>
 
-            <a href="#" class="schedule-link">
+            <a href="st_calendar.html" class="schedule-link">
               View full schedule
               <i class="fa-solid fa-arrow-right"></i>
             </a>

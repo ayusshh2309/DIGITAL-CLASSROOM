@@ -267,18 +267,22 @@
       streakCursor = addDays(streakCursor, -1);
     }
     $("studyStreak").textContent = `${streak} Day${streak === 1 ? "" : "s"}`;
-    $("streakStatus").textContent = streak ? "Active" : "None";
+    const streakStatus = $("streakStatus");
+    streakStatus.textContent = streak ? "Active" : "None";
+    streakStatus.classList.toggle("is-muted", !streak);
     $("streakNote").textContent = streak
       ? "Keep your verified activity streak going!"
       : "Complete a tracked learning activity to start";
     $("todayChange").textContent =
       dateKey(state.selectedDate) === dateKey(new Date()) ? "Today" : "Selected";
-    $("weekChange").textContent =
-      `${mondayOf(state.selectedDate).toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-        timeZone: CALENDAR_TIME_ZONE,
-      })}`;
+    const weekStartLabel = mondayOf(state.selectedDate).toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      timeZone: CALENDAR_TIME_ZONE,
+    });
+    const weekChange = $("weekChange");
+    weekChange.textContent = `Week of ${weekStartLabel}`;
+    weekChange.title = `Week starting Monday, ${weekStartLabel}`;
   }
 
   function renderChart() {

@@ -201,14 +201,15 @@
       .stats-grid {
         display: grid;
 
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
 
-        gap: 18px;
+        gap: 20px;
 
         margin-bottom: 22px;
       }
 
       .stat-card {
+        min-width: 0;
         background: white;
 
         border: 1px solid #e5edf4;
@@ -234,8 +235,9 @@
       }
 
       .stat-icon {
-        width: 39px;
-        height: 39px;
+        width: 50px;
+        height: 50px;
+        flex: 0 0 50px;
 
         border-radius: 10px;
 
@@ -245,7 +247,7 @@
 
         color: white;
 
-        font-size: 15px;
+        font-size: 22px;
       }
 
       .purple {
@@ -265,33 +267,43 @@
       }
 
       .stat-label {
-        color: #5e7495;
-        font-size: 11px;
+        color: #1e293b;
+        font-size: 14px;
         font-weight: 600;
       }
 
       .stat-value {
-        font-size: 25px;
+        font-size: 30px;
         font-weight: 800;
         color: #08183e;
+        line-height: 1.1;
       }
 
       .stat-small {
-        color: #7485a0;
-        font-size: 10px;
+        color: #64748b;
+        font-size: 12px;
         margin-top: 5px;
+        line-height: 1.4;
       }
 
       .stat-change {
-        font-size: 10px;
-        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        max-width: 100%;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: #e6f4f1;
+        color: #0f766e;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.2;
+        white-space: nowrap;
+      }
 
-        padding: 5px 8px;
-
-        border-radius: 15px;
-
-        background: #e8faf3;
-        color: #08a876;
+      .stat-change.is-muted {
+        background: #f1f5f9;
+        color: #64748b;
       }
 
       /* =========================================
@@ -749,11 +761,17 @@
 
       @media (max-width: 1100px) {
         .stats-grid {
-          grid-template-columns: repeat(2, 1fr);
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
         .main-grid {
           grid-template-columns: 1fr;
+        }
+      }
+
+      @media (min-width: 1101px) and (max-width: 1279px) {
+        .stats-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
       }
 
@@ -780,10 +798,6 @@
           flex: 0 0 44px;
         }
 
-        .stats-grid {
-          grid-template-columns: 1fr;
-        }
-
         .subject-row {
           grid-template-columns:
             minmax(0, 1fr)
@@ -791,6 +805,16 @@
             50px;
         }
 
+      }
+
+      @media (max-width: 639px) {
+        .stats-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .stat-card {
+          min-height: 120px;
+        }
       }
     </style>
     <link rel="stylesheet" href="../css/student-layout.css" />
@@ -850,7 +874,7 @@
         <div class="stat-card">
           <div class="stat-top">
             <div class="stat-icon purple">
-              <i class="fa-solid fa-clock"></i>
+              <i class="fa-regular fa-clock" aria-hidden="true"></i>
             </div>
 
             <span class="stat-change" id="todayChange"> 0% </span>
@@ -870,7 +894,7 @@
         <div class="stat-card">
           <div class="stat-top">
             <div class="stat-icon blue">
-              <i class="fa-solid fa-calendar-week"></i>
+              <i class="fa-solid fa-calendar-week" aria-hidden="true"></i>
             </div>
 
             <span class="stat-change" id="weekChange"> 0% </span>
@@ -888,7 +912,7 @@
         <div class="stat-card">
           <div class="stat-top">
             <div class="stat-icon green">
-              <i class="fa-solid fa-chart-line"></i>
+              <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
             </div>
           </div>
 
@@ -904,10 +928,10 @@
         <div class="stat-card">
           <div class="stat-top">
             <div class="stat-icon orange">
-              <i class="fa-solid fa-fire"></i>
+              <i class="fa-solid fa-fire" aria-hidden="true"></i>
             </div>
 
-            <span class="stat-change" id="streakStatus"> None </span>
+            <span class="stat-change is-muted" id="streakStatus"> None </span>
           </div>
 
           <div class="stat-label">Study Streak</div>
