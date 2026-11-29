@@ -999,8 +999,6 @@
       /* =====================================================
          MAIN DASHBOARD REDESIGN
          STRICT SCOPE: Modify ONLY the <main> / dashboard content area.
-         Do not edit, remove, recreate, resize, recolor, or restructure
-         the existing sidebar and topbar/header code.
       ===================================================== */
 
       .main > :not(.dashboard-redesign) {
@@ -1013,18 +1011,24 @@
         gap: 16px;
         width: 100%;
         max-width: none;
-        min-height: calc(100vh - var(--student-topbar-height) - 48px);
+        min-height: calc(100vh - 48px);
         margin: 0;
       }
 
       .student-page-content:has(.dashboard-redesign) {
         min-height: auto;
-        margin: 0;
+        margin: 20px 0 0;
         padding: 0;
         background: transparent;
         border: 0;
         border-radius: 0;
         box-shadow: none;
+      }
+
+      @media (max-width: 600px) {
+        .student-page-content:has(.dashboard-redesign) {
+          margin-top: 12px;
+        }
       }
 
       .welcome-banner {

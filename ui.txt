@@ -1,0 +1,144 @@
+PROJECT: Smart Learning DC (HTML/CSS/JS). It has a Teacher panel, a Student panel, a Landing page, a Login page, and registration flows for both Teacher and Student.
+
+GOAL: Redesign the colors of the ENTIRE project into a strict 3-color system and replace the dark sidebar with a light sidebar. This is a color and style change only. Do not change layouts, content, features, or JavaScript behavior.
+
+IMPORTANT RULES:
+- Do NOT create any new CSS, JS, or HTML file. Make all changes inside the existing files (existing <style> blocks, existing linked CSS/JS files, inline styles). If a shared stylesheet already exists, use it. If the CSS is duplicated across pages, define the variables inside each existing stylesheet or <style> block.
+- Do not change text, features, form logic, routes, data handling, or the existing responsive layout. Only colors, backgrounds, borders, shadows, and icon colors (and the sidebar's color scheme).
+- Work in the phases below, and re-check the previous phase before moving on.
+
+=====================================================
+THE 3-COLOR PALETTE (use only these)
+=====================================================
+1. MAIN COLOR, Teal: #0F766E
+   Use for: primary buttons, active sidebar item, links, selected tabs and pills, focus rings, progress bars, chart main series, checkboxes and radio buttons, toggle switches, selected calendar day, key icons.
+2. SOFT TINT, Mint: #E6F4F1
+   Use for: sidebar background, card/section tints, banner backgrounds, table header rows, hover states, input background on focus, empty-state boxes, icon tile backgrounds, soft chips and badges.
+3. DARK SLATE: #1E293B
+   Use for: headings, body text, icons, input text, table text. Use it at reduced opacity for secondary text (about 70% for secondary, 50% for placeholders).
+
+Neutrals allowed (these do not count as colors): pure white #FFFFFF for the page background and cards, and a very light border color #CBE3DE (a mint-leaning gray) for 1px borders and dividers.
+
+Allowed derived shades (generate these only from the 3 colors, no new hues):
+- Teal hover/pressed: #0B5F58
+- Teal light (selected backgrounds, light fills): #CFE8E3
+- Teal at 10% to 20% opacity for soft fills and shadows
+- Shadows: soft, using slate at 6% to 10% opacity, no colored glows
+
+STATUS EXCEPTION (functional meaning only, small badges/dots/text, never large areas):
+- Success / Present / Active: #15803D (text) on #DCFCE7 (badge background)
+- Warning / Late / Pending: #B45309 on #FEF3C7
+- Error / Absent / Delete / Log out text: #B91C1C on #FEE2E2
+Use these only where the meaning is needed (attendance status, form validation errors, destructive actions, "Active" badges).
+
+=====================================================
+PHASE 1: DEFINE THE PALETTE ONCE (CSS VARIABLES)
+=====================================================
+1. Add these CSS variables on :root in each existing stylesheet or <style> block that the pages use:
+   --color-primary: #0F766E;
+   --color-primary-hover: #0B5F58;
+   --color-primary-light: #CFE8E3;
+   --color-tint: #E6F4F1;
+   --color-text: #1E293B;
+   --color-text-muted: rgba(30, 41, 59, 0.7);
+   --color-border: #CBE3DE;
+   --color-surface: #FFFFFF;
+   --color-success: #15803D; --color-success-bg: #DCFCE7;
+   --color-warning: #B45309; --color-warning-bg: #FEF3C7;
+   --color-danger: #B91C1C; --color-danger-bg: #FEE2E2;
+2. Find EVERY hard-coded color across all HTML, CSS and JS files: hex codes, rgb()/rgba(), hsl(), gradients, box-shadow colors, border colors, SVG fill/stroke attributes, inline style="" attributes, and colors inside JS strings (chart libraries, dynamically created elements, calendar event colors, badge colors). Replace each with the correct variable or palette color.
+3. Remove ALL rainbow accents: the blue, purple, green, orange, pink and red colored icon squares and tiles (for example on stat cards, Attendance, Announcements, Calendar, Student Performance, Live Classes) must become teal icon on a mint tile (icon color #0F766E, tile background #E6F4F1). No other hues except the status exception.
+4. Remove gradients that use other hues (purple/blue banners, colorful headers). Use solid mint or solid teal. A gradient is allowed only between teal and its own lighter shade.
+
+=====================================================
+PHASE 2: LIGHT SIDEBAR (replace the dark navy sidebar)
+=====================================================
+Applies to the Teacher panel AND the Student panel sidebars.
+- Sidebar background: mint #E6F4F1, with a 1px right border #CBE3DE. No dark navy anywhere.
+- Menu item (default): slate text and icons, 100% opacity for text and about 80% for icons; hover: background #CFE8E3 (teal light); active item: solid teal #0F766E background with white text and white icon, rounded like the current active item.
+- The divider line above Profile / Settings: #CBE3DE.
+- Log out: text and icon in danger red #B91C1C; hover background #FEE2E2.
+- LOGO: the logo currently sits on a dark background and its "Smart Learning DC" text may be white. Check the logo. Reuse the logo version that is already used on the light login/registration pages. Do not create any new image file. If only a white-text version exists, keep the infinity symbol image and render "Smart Learning DC" and "LEARN. GROW. SUCCEED." as live HTML text in slate, so it is readable on the mint background.
+- Keep sidebar width, spacing, icon sizes, collapse/mobile drawer behavior and scrolling exactly as they are now. On mobile, the open drawer uses the same mint background and a light dimmed overlay.
+- Make sure the sidebar contrast is accessible: slate on mint passes; white on teal passes.
+
+=====================================================
+PHASE 3: GLOBAL COMPONENT STYLES (all panels and pages)
+=====================================================
+- Page background: white #FFFFFF, or mint at a very light level only if needed. Main content area stays white so cards stay clean.
+- Cards and panels: white, 1px border #CBE3DE, soft slate shadow (about 0 1px 3px rgba(30,41,59,0.08)), same radius as now.
+- Page headings, section titles, and card titles: slate, bold. Small uppercase eyebrow labels ("TEACHER WORKSPACE" and similar): teal.
+- Primary buttons: teal background, white text, hover #0B5F58. Secondary/outline buttons: white background, teal 1px border and teal text, hover mint background. Ghost/text buttons: teal text. Disabled: slate at 30% opacity on mint, no pointer.
+- Inputs, selects, textareas: white background, 1px #CBE3DE border, slate text, placeholder at 50% slate; focus: 2px teal ring (teal at 25% as outer glow) and teal border. Labels: slate, semibold. Required asterisk: danger red.
+- Checkboxes, radios, toggles, sliders, range inputs, and date pickers: teal accent (accent-color: #0F766E).
+- Tabs and pills (for example All Materials / PDFs / Documents, All Quizzes / Active / Drafts, Upcoming / Previous, Month / Week / Day): active = teal background with white text; inactive = slate text on white or mint, hover mint.
+- Tables: header row mint with slate text (uppercase small labels stay), row dividers #CBE3DE, row hover mint at 50%, selected row teal light.
+- Badges and chips: default = mint background with teal text. Status badges follow the status exception.
+- Stat cards and icon tiles: white card, bold slate number, slate muted label, icon = teal on a mint rounded tile. Every card uses the same style. Subtitle texts on cards use slate muted, not colored text.
+- Welcome banner on the dashboard: mint background, slate greeting, slate muted subtitle, date/time/notification chips white with teal icons, seedling icon in teal. The Notifications chip badge: danger red circle with white number, hidden at 0.
+- Notification panel and modals: white surface, border #CBE3DE, header text slate, unread items mint background with a teal dot, "Join" and primary actions teal buttons.
+- Settings page header banner (currently purple): solid teal with white text. Other banners and hero sections: mint or solid teal, never purple/blue.
+- Profile page banner (currently green gradient): mint with slate text; avatar ring in teal.
+- Empty-state illustrations/boxes: mint background with teal icons.
+- Progress bars and loaders: teal fill on mint track. Scrollbars: teal thumb on mint track (where already styled).
+- Links: teal, underline on hover.
+- Charts (performance, attendance, analytics): use teal #0F766E as the main series, teal light #CFE8E3 / #5FB3AA shades for secondary series (shades of teal only), slate for axes and labels, #CBE3DE for grid lines. If two series must be distinguished, use teal and slate, not new colors. Update chart colors both in CSS and in the JS chart config.
+- Calendar: event types (Classes, Materials, Quizzes, Announcements, Assignments, Rescheduled, Holidays, Exams) must NOT use separate rainbow colors. Distinguish them by small icon or label plus teal/slate tones; keep Rescheduled/Cancelled in the warning/danger status colors only. Selected/today date: teal circle with white text. Legend dots follow the same rule.
+- Icons: all icon colors slate or teal (white on teal fills). Remove colored icon variants.
+- Focus-visible outlines on every interactive element: 2px teal outline with 2px offset.
+
+=====================================================
+PHASE 4: PAGE-BY-PAGE CHECKLIST
+=====================================================
+TEACHER PANEL (teacher_content/):
+teacher_dashboard.html, my_classes.html, materials.html, quizzes.html, create_quiz.html (including the AI Quiz Generator popup), live_classes.html, teacher_recorded_classes.html, students.html, attendance.html, student_performance.html, announcements.html, calendar.html, profile.html, settings.html.
+Specific things to check:
+- Dashboard: banner, 5 stat cards, performance chart, Today's classes empty state and "Schedule a class" button, calendar widget (selected day), Recent Materials, notification chip and panel.
+- My Classes: purple class icon tiles become teal on mint; subject rows, Active badge, Total Overview strip.
+- Materials: stat cards, file-type tabs (PDF/Documents/Videos/Photos icons become teal or slate, single color), table, Upload button, upload modal.
+- Quizzes / Create Quiz: tabs with counters, table header icons, Quiz Summary side panel, info boxes (the purple/teal tinted notes become mint), the AI generator modal (radio pills selected state = teal border plus mint background, Generate button teal).
+- Live Classes: stat cards, Upcoming/Previous toggle, empty state, Create Live Class button.
+- Attendance: stat tiles (the purple/green/red/orange tiles become teal on mint; Present/Absent/Late badges in the table keep the status colors), filters, Save attendance button, calendar grid.
+- Student Performance: stat tiles, "Students needing help" warning keeps the warning status only for its small badge, charts per the chart rule.
+- Announcements: stat tiles, table, New Announcement buttons.
+- Calendar: per the calendar rule above; Add event and Today buttons.
+- Profile: banner, info cards, side menu active item.
+- Settings: banner, section cards, action buttons.
+
+STUDENT PANEL:
+First, list every student page and file in the project (dashboard, my classes, materials, quizzes, live classes, recordings, attendance, performance, announcements, calendar, profile, settings, and any others you find). Apply exactly the same system, the same light sidebar, and the same component styles to ALL of them. Student quiz-taking screens and result screens: question cards white, selected option = teal border plus mint background, correct answer = success status colors, wrong answer = danger status colors, timer and progress = teal.
+
+AUTH AND REGISTRATION:
+- Login page (and forgot password / reset password if they exist), Teacher registration (all 3 steps: Personal Info, Professional Info, Review & Submit, plus any success page), Student registration (all steps and success page).
+- Left side panel (the one with "Create Your Teacher Account", the feature list, image and quote): mint background; the 4 feature icon squares become teal on white (not blue/green/orange); quote box white with a teal left border line (use a plain 3px teal border-left with border-radius 0 for that single box).
+- Stepper: completed step = teal circle with white check; current step = teal circle with white number; upcoming = mint circle with slate number; connector lines #CBE3DE (completed part teal).
+- Form cards: white with border #CBE3DE; selected option cards ("Fresher / Currently Teaching", "Teach All Subjects / Subject Specialist") = teal border plus mint background; section header icons teal.
+- "Already have an account? Login" link: teal. Profile photo area: mint dashed border, Upload Photo = teal button, Take Photo = outline teal button.
+- Inputs, selects, date fields and validation messages per the global component rules.
+
+LANDING PAGE:
+- Navbar: white with a subtle border; links slate, hover teal; "Login" outline teal button; "Register / Get Started" teal button.
+- Hero: mint (or white-to-mint) background, slate headline with a teal highlighted word if it already has one, slate muted subtext, a primary teal CTA and an outline teal secondary CTA.
+- Feature/section cards: white cards, mint icon tiles with teal icons, slate text.
+- Alternating sections: white and mint backgrounds only. Testimonials, stats, and pricing: same card style. Footer: either mint with slate text, or solid teal with white text; pick one and keep it consistent.
+- Remove any other accent colors (purple, orange, blue) from badges, buttons, icons, illustrations (CSS-colored shapes) and gradients. Photographs stay unchanged.
+
+=====================================================
+PHASE 5: QUALITY CHECKS
+=====================================================
+1. Search ALL files for leftover colors: any hex/rgb/hsl value that is not part of the palette or the three status pairs, and any named colors (blue, purple, orange, navy, etc.), including inside JS strings and inline styles. Fix every one. Report anything intentionally kept (for example photos, brand logo).
+2. Contrast: all body text must meet WCAG AA (4.5:1). Check teal text on white, teal on mint, white on teal, slate on mint, and the status badges. Adjust only within the palette's derived shades if something fails.
+3. Hover, focus, active, disabled, and error states must be styled for buttons, inputs, tabs, table rows, and sidebar items on every page.
+4. Make sure nothing became invisible: white text on a white background, dark icons on a teal background, an old dark-sidebar color left on text, logo text unreadable, chart labels unreadable.
+5. Responsive: check 1920px, 1440px, 1024px, 768px and 375px, including the mobile sidebar drawer. No layout shifts and no horizontal scrollbars introduced by this change.
+6. All existing behavior must still work (navigation, forms, modals, notifications, calendar, charts, quiz generator, registration steps, login).
+
+=====================================================
+FINAL REPORT
+=====================================================
+- List every file you changed and summarize what changed in each (variables added, colors replaced, components restyled).
+- List all remaining non-palette colors and why they stay.
+- List any place where the 3-color rule could not be applied cleanly, with a suggested fix.
+- Do not create any new file.
+
+Here are the files: [attach or paste ALL HTML, CSS and JS files of the teacher panel, student panel, login, registration pages, and the landing page]

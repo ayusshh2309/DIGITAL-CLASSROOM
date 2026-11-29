@@ -170,12 +170,10 @@
     .then(async (html) => {
       layoutHost.innerHTML = html;
       if (isTeacherDashboard) {
-        const topbar = layoutHost.querySelector(".topbar");
         const dashboardNotifications = document.querySelector("#dashboardNotifications");
-        const menuToggle = topbar?.querySelector("#menuToggle");
-        if (topbar && dashboardNotifications && menuToggle) {
+        const menuToggle = layoutHost.querySelector("#menuToggle");
+        if (dashboardNotifications && menuToggle) {
           dashboardNotifications.prepend(menuToggle);
-          topbar.remove();
         }
       }
 
@@ -213,7 +211,7 @@
           } catch (error) {
             console.warn("The teacher timezone could not be initialized.", error);
           }
-          if (!isTeacherDashboard) {
+          if (!isTeacherDashboard && profileName) {
             await renderIdentity(profile, user);
             try {
               profileChannel = window.TeacherData.subscribeToTeacherProfile(
