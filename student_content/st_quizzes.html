@@ -26,6 +26,23 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <style>
+:root {
+  --color-primary: #166534;
+  --color-primary-hover: #14532D;
+  --color-primary-light: #DCE8DC;
+  --color-tint: #F4F1E8;
+  --color-tint-hover: #E9E4D4;
+  --color-text: #1C1917;
+  --color-text-muted: rgba(28,25,23,0.7);
+  --color-border: #E2DCCB;
+  --color-surface: #FFFFFF;
+  --color-success: #15803D;
+  --color-success-bg: #DCFCE7;
+  --color-warning: #B45309;
+  --color-warning-bg: #FEF3C7;
+  --color-danger: #B91C1C;
+  --color-danger-bg: #FEE2E2;
+}
       /* =====================================================
    RESET
 ===================================================== */
@@ -38,8 +55,8 @@
 
       body {
         font-family: "Inter", sans-serif;
-        background: #f7fafc;
-        color: #101a3b;
+        background: var(--color-surface);
+        color: var(--color-text);
       }
 
       /* =====================================================
@@ -51,12 +68,7 @@
         min-height: 100vh;
         padding: 45px 48px 40px;
         background:
-          radial-gradient(
-            circle at top left,
-            rgba(76, 57, 237, 0.04),
-            transparent 35%
-          ),
-          #f5f9fd;
+          var(--color-surface);
       }
 
       /* =====================================================
@@ -76,7 +88,7 @@
         margin-top: 7px;
         font-size: clamp(2rem, 3vw, 2.7rem);
         font-weight: 800;
-        color: #08183e;
+        color: var(--color-text);
         letter-spacing: -0.8px;
       }
 
@@ -84,7 +96,7 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        color: #008b95;
+        color: var(--color-primary);
         font-size: 0.72rem;
         font-weight: 800;
         letter-spacing: 0.1em;
@@ -98,7 +110,7 @@
       .page-title p {
         max-width: 540px;
         margin-top: 4px;
-        color: #536789;
+        color: var(--color-text);
         font-size: 1.05rem;
       }
 
@@ -110,14 +122,14 @@
         width: fit-content;
         margin-top: 20px;
         padding: 8px 12px;
-        border: 1px solid #c6e8df;
+        border: 1px solid var(--color-border);
         border-radius: 10px;
-        background: #e6f4f1;
-        color: #0f766e;
+        background: var(--color-tint);
+        color: var(--color-primary);
       }
 
       .registration-context .scope-label {
-        color: #00818a;
+        color: var(--color-primary);
         font-weight: 800;
       }
 
@@ -129,7 +141,7 @@
       }
 
       .registration-context i {
-        color: #0f766e;
+        color: var(--color-primary);
         font-size: 17px;
       }
 
@@ -146,7 +158,7 @@
 
       .stat-card {
         background: #ffffff;
-        border: 1px solid #edf0f5;
+        border: 1px solid var(--color-border);
         border-radius: 14px;
 
         min-height: 112px;
@@ -157,7 +169,7 @@
         align-items: center;
         gap: 16px;
 
-        box-shadow: 0 4px 15px rgba(16, 24, 40, 0.025);
+        box-shadow: 0 4px 15px rgba(28,25,23,0.08);
       }
 
       .stat-icon {
@@ -168,41 +180,42 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: #e6f4f1;
-        color: #0f766e;
+        background: var(--color-tint);
+        color: var(--color-primary);
         font-size: 24px;
+        border: 1px solid var(--color-border);
       }
 
       .stat-blue {
-        background: #e5f5fa;
-        color: #0794b2;
+        background: var(--color-tint);
+        color: var(--color-primary);
       }
 
       .stat-number {
         font-size: 30px;
         font-weight: 800;
-        color: #101a3b;
+        color: var(--color-text);
         margin: 4px 0 0;
         line-height: 1.1;
       }
 
       .stat-label {
         font-size: 14px;
-        color: #1e293b;
+        color: var(--color-text);
         font-weight: 600;
         line-height: 1.3;
       }
 
       .stat-change {
         margin-top: 5px;
-        color: #64748b;
+        color: var(--color-text);
         font-size: 12px;
         line-height: 1.4;
         font-weight: 600;
       }
 
       .stat-change-success {
-        color: #15803d;
+        color: var(--color-text-muted);
       }
 
       .stat-card > div:last-child {
@@ -226,12 +239,12 @@
 
       .quiz-list-card {
         background: #ffffff;
-        border: 1px solid #edf0f5;
+        border: 1px solid var(--color-border);
         border-radius: 14px;
 
         overflow: hidden;
 
-        box-shadow: 0 4px 15px rgba(16, 24, 40, 0.025);
+        box-shadow: 0 4px 15px rgba(28,25,23,0.08);
       }
 
       .quiz-list-header {
@@ -239,7 +252,7 @@
 
         padding: 0 20px;
 
-        border-bottom: 1px solid #edf0f4;
+        border-bottom: 1px solid var(--color-border);
 
         display: flex;
         align-items: center;
@@ -249,7 +262,7 @@
       .quiz-list-header h2 {
         font-size: 15px;
         font-weight: 750;
-        color: #111b3d;
+        color: var(--color-text);
       }
 
       /* =====================================================
@@ -266,12 +279,12 @@
 
         padding: 0 11px;
 
-        border: 1px solid #e3e8ef;
+        border: 1px solid var(--color-border);
         border-radius: 7px;
 
         background: #ffffff;
 
-        color: #1a294a;
+        color: var(--color-text);
 
         font-family: inherit;
         font-size: 10px;
@@ -282,7 +295,7 @@
       }
 
       .filter-select:focus {
-        border-color: #6940e9;
+        border-color: var(--color-primary);
       }
 
       /* =====================================================
@@ -294,7 +307,7 @@
 
         padding: 15px 20px;
 
-        border-bottom: 1px solid #edf0f4;
+        border-bottom: 1px solid var(--color-border);
 
         display: grid;
 
@@ -316,7 +329,7 @@
       }
 
       .quiz-item:hover {
-        background: #fcfcff;
+        background: var(--color-tint);
       }
 
       /* =====================================================
@@ -339,27 +352,27 @@
       }
 
       .icon-purple {
-        background: #5832d6;
+        background: var(--color-tint);
       }
 
       .icon-green {
-        background: #08a66a;
+        background: var(--color-tint);
       }
 
       .icon-orange {
-        background: #ee8c00;
+        background: var(--color-tint);
       }
 
       .icon-blue {
-        background: #2774dd;
+        background: var(--color-tint);
       }
 
       .icon-teal {
-        background: #079ca3;
+        background: var(--color-tint);
       }
 
       .icon-pink {
-        background: #c92d82;
+        background: var(--color-tint);
       }
 
       /* =====================================================
@@ -369,14 +382,14 @@
       .quiz-info h3 {
         font-size: 14px;
         font-weight: 750;
-        color: #111b3d;
+        color: var(--color-text);
 
         margin-bottom: 6px;
       }
 
       .quiz-subject {
         font-size: 10px;
-        color: #40557d;
+        color: var(--color-text);
 
         margin-bottom: 8px;
       }
@@ -386,7 +399,7 @@
         align-items: center;
         gap: 13px;
 
-        color: #536587;
+        color: var(--color-text-muted);
 
         font-size: 9px;
       }
@@ -407,21 +420,21 @@
 
       .quiz-date {
         font-size: 10px;
-        color: #42577e;
+        color: var(--color-text);
 
         line-height: 1.7;
       }
 
       .quiz-date .due {
-        color: #40557d;
+        color: var(--color-text);
       }
 
       .quiz-date.overdue {
-        color: #ef3030;
+        color: var(--color-danger);
       }
 
       .quiz-date.completed {
-        color: #00a466;
+        color: var(--color-success);
       }
 
       /* =====================================================
@@ -439,10 +452,10 @@
         width: 110px;
         min-height: 44px;
 
-        border: none;
+        border: 1px solid var(--color-primary);
         border-radius: 7px;
 
-        background: linear-gradient(135deg, #6238e8, #5130d0);
+        background: var(--color-primary);
 
         color: #ffffff;
 
@@ -457,13 +470,38 @@
 
       .attempt-btn:hover {
         transform: translateY(-1px);
+        border-color: var(--color-primary-hover);
+        background: var(--color-primary-hover);
+        box-shadow: 0 5px 15px rgba(28,25,23,0.08);
+      }
 
-        box-shadow: 0 5px 15px rgba(89, 53, 220, 0.22);
+      .attempt-btn:focus-visible,
+      .attempt-review-button:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+      }
+
+      .attempt-btn:disabled {
+        border-color: var(--color-border);
+        background: var(--color-tint);
+        color: rgba(28,25,23,0.3);
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
       }
 
       .result-btn {
-        background: #edf3ff;
-        color: #2165d3;
+        border-color: var(--color-primary);
+        background: var(--color-tint);
+        color: var(--color-primary);
+      }
+
+      .result-btn:hover:not(:disabled) {
+        border-color: var(--color-primary);
+        background: var(--color-tint-hover);
+        color: var(--color-primary);
+        transform: none;
+        box-shadow: none;
       }
 
       .status {
@@ -480,18 +518,18 @@
       }
 
       .status-pending {
-        background: #e8f8f1;
-        color: #009b62;
+        background: var(--color-warning-bg);
+        color: var(--color-warning);
       }
 
       .status-overdue {
-        background: #ffebeb;
-        color: #ed3030;
+        background: var(--color-danger-bg);
+        color: var(--color-danger);
       }
 
       .status-completed {
-        background: #e5f8ee;
-        color: #009c63;
+        background: var(--color-success-bg);
+        color: var(--color-success);
       }
 
       /* =====================================================
@@ -511,13 +549,13 @@
       .right-card {
         background: #ffffff;
 
-        border: 1px solid #edf0f5;
+        border: 1px solid var(--color-border);
 
         border-radius: 14px;
 
         padding: 20px;
 
-        box-shadow: 0 4px 15px rgba(16, 24, 40, 0.025);
+        box-shadow: 0 4px 15px rgba(28,25,23,0.08);
       }
 
       .right-card-header {
@@ -534,7 +572,7 @@
       }
 
       .view-all {
-        color: #5035df;
+        color: var(--color-primary);
 
         font-size: 10px;
         font-weight: 600;
@@ -559,8 +597,9 @@
 
         border-radius: 10px;
 
-        background: #5934d8;
-        color: #ffffff;
+        background: var(--color-tint);
+        color: var(--color-primary);
+        border: 1px solid var(--color-border);
 
         display: flex;
         align-items: center;
@@ -578,7 +617,7 @@
 
       .upcoming-info p {
         font-size: 10px;
-        color: #526587;
+        color: var(--color-text);
       }
 
       .upcoming-details {
@@ -595,19 +634,19 @@
         gap: 11px;
 
         font-size: 10px;
-        color: #43577d;
+        color: var(--color-text);
       }
 
       .upcoming-detail i {
         width: 17px;
 
-        color: #617394;
+        color: var(--color-text);
 
         font-size: 14px;
       }
 
       .due-box {
-        background: #f3efff;
+        background: var(--color-tint);
 
         border-radius: 8px;
 
@@ -619,7 +658,7 @@
       .due-box strong {
         display: block;
 
-        color: #5b36df;
+        color: var(--color-primary);
 
         font-size: 13px;
 
@@ -627,7 +666,7 @@
       }
 
       .due-box span {
-        color: #526487;
+        color: var(--color-text);
 
         font-size: 9px;
       }
@@ -658,12 +697,7 @@
 
         border-radius: 50%;
 
-        background: conic-gradient(
-          #06a969 0deg 155deg,
-          #2577dc 155deg 255deg,
-          #f39a12 255deg 315deg,
-          #ef3b3b 315deg 360deg
-        );
+        background: var(--color-surface);
 
         position: relative;
 
@@ -697,12 +731,12 @@
       .donut-score {
         font-size: 19px;
         font-weight: 800;
-        color: #111b3d;
+        color: var(--color-text);
       }
 
       .donut-label {
         font-size: 8px;
-        color: #607294;
+        color: var(--color-text);
       }
 
       /* =====================================================
@@ -724,7 +758,7 @@
         gap: 8px;
 
         font-size: 9px;
-        color: #405477;
+        color: var(--color-text);
       }
 
       .legend-dot {
@@ -737,26 +771,26 @@
       }
 
       .dot-green {
-        background: #08a76a;
+        background: var(--color-tint);
       }
 
       .dot-blue {
-        background: #2577dc;
+        background: var(--color-tint);
       }
 
       .dot-orange {
-        background: #f39a12;
+        background: var(--color-tint);
       }
 
       .dot-red {
-        background: #ef3b3b;
+        background: var(--color-tint);
       }
 
       .legend-count {
         margin-left: auto;
 
         font-weight: 700;
-        color: #182546;
+        color: var(--color-text);
       }
 
       /* =====================================================
@@ -764,7 +798,7 @@
 ===================================================== */
 
       .performance-bottom {
-        border-top: 1px solid #e7ebf0;
+        border-top: 1px solid var(--color-border);
 
         padding-top: 16px;
 
@@ -779,7 +813,7 @@
       }
 
       .performance-stat + .performance-stat {
-        border-left: 1px solid #e7ebf0;
+        border-left: 1px solid var(--color-border);
         padding-left: 18px;
       }
 
@@ -789,8 +823,8 @@
 
         border-radius: 9px;
 
-        background: #f0edff;
-        color: #5a35db;
+        background: var(--color-tint);
+        color: var(--color-primary);
 
         display: flex;
         align-items: center;
@@ -798,8 +832,8 @@
       }
 
       .performance-stat-icon.orange {
-        background: #fff0dd;
-        color: #ec8b00;
+        background: var(--color-tint);
+        color: var(--color-primary);
       }
 
       .performance-stat strong {
@@ -812,7 +846,7 @@
 
       .performance-stat span {
         font-size: 8px;
-        color: #687999;
+        color: var(--color-text);
       }
 
       /* =====================================================
@@ -824,7 +858,7 @@
 
         text-align: center;
 
-        color: #71809d;
+        color: var(--color-text);
 
         font-size: 12px;
       }
@@ -844,7 +878,7 @@
 
         text-align: center;
 
-        color: #73819b;
+        color: var(--color-text);
       }
 
       .empty i {
@@ -852,11 +886,11 @@
 
         margin-bottom: 12px;
 
-        color: #9ba6b8;
+        color: var(--color-text-muted);
       }
 
       .empty h3 {
-        color: #1a2747;
+        color: var(--color-text);
 
         font-size: 14px;
 
@@ -876,7 +910,7 @@
       }
 
       .quiz-attempt-view {
-        color: #101a3b;
+        color: var(--color-text);
       }
 
       .attempt-back-link {
@@ -884,23 +918,23 @@
         align-items: center;
         gap: 8px;
         margin-bottom: 18px;
-        color: #00818a;
+        color: var(--color-primary);
         font-size: 13px;
         font-weight: 700;
         text-decoration: none;
       }
 
       .attempt-back-link:hover {
-        color: #5a35db;
+        color: var(--color-primary);
       }
 
       .attempt-overview,
       .attempt-question-card,
       .attempt-navigation-card {
-        border: 1px solid #e7ebf0;
+        border: 1px solid var(--color-border);
         border-radius: 14px;
-        background: #fff;
-        box-shadow: 0 8px 24px rgba(24, 37, 70, 0.05);
+        background: var(--color-surface);
+        box-shadow: 0 8px 24px rgba(28,25,23,0.08);
       }
 
       .attempt-overview {
@@ -914,7 +948,7 @@
 
       .attempt-overview h1 {
         margin: 6px 0 12px;
-        color: #08183e;
+        color: var(--color-text);
         font-size: clamp(1.35rem, 2.4vw, 1.9rem);
         line-height: 1.25;
       }
@@ -923,33 +957,33 @@
         display: flex;
         flex-wrap: wrap;
         gap: 8px 18px;
-        color: #536789;
+        color: var(--color-text-muted);
         font-size: 12px;
       }
 
       .attempt-overview-meta strong {
-        color: #1a2747;
+        color: var(--color-text-muted);
       }
 
       .attempt-timer {
         min-width: 142px;
         padding: 13px 18px;
-        border: 1px solid rgba(0, 139, 149, 0.2);
+        border: 1px solid var(--color-border);
         border-radius: 12px;
-        background: #f0fbfb;
+        background: var(--color-tint);
         text-align: center;
       }
 
       .attempt-timer-label {
         display: block;
         margin-bottom: 3px;
-        color: #00818a;
+        color: var(--color-primary);
         font-size: 11px;
         font-weight: 700;
       }
 
       .attempt-timer-value {
-        color: #08183e;
+        color: var(--color-text);
         font-size: 27px;
         font-variant-numeric: tabular-nums;
         font-weight: 800;
@@ -976,13 +1010,13 @@
 
       .attempt-question-top h2,
       .attempt-navigation-card h2 {
-        color: #111b3d;
+        color: var(--color-text);
         font-size: 16px;
       }
 
       .attempt-question-subtitle {
         margin-top: 5px;
-        color: #687999;
+        color: var(--color-text-muted);
         font-size: 12px;
       }
 
@@ -991,7 +1025,7 @@
         flex-wrap: wrap;
         gap: 8px 14px;
         margin: 16px 0 10px;
-        color: #536789;
+        color: var(--color-text);
         font-size: 11px;
       }
 
@@ -1000,28 +1034,28 @@
         overflow: hidden;
         margin-bottom: 18px;
         border-radius: 99px;
-        background: #edf1f6;
+        background: var(--color-tint);
       }
 
       .attempt-progress > span {
         display: block;
         height: 100%;
         border-radius: inherit;
-        background: #5a35db;
+        background: var(--color-tint);
         transition: width 160ms ease;
       }
 
       .attempt-question-prompt {
         min-height: 155px;
         padding: 20px;
-        border: 1px solid #e7ebf0;
+        border: 1px solid var(--color-border);
         border-radius: 12px;
-        background: #fbfcfe;
+        background: var(--color-surface);
       }
 
       .attempt-question-prompt p {
         margin: 10px 0 0;
-        color: #1a2747;
+        color: var(--color-text);
         font-size: 15px;
         line-height: 1.7;
         white-space: pre-wrap;
@@ -1035,8 +1069,8 @@
       .attempt-question-badge {
         padding: 6px 9px;
         border-radius: 99px;
-        background: #f0edff;
-        color: #5935df;
+        background: var(--color-tint);
+        color: var(--color-primary);
         font-size: 10px;
         font-weight: 700;
         text-transform: capitalize;
@@ -1053,10 +1087,10 @@
         align-items: flex-start;
         gap: 12px;
         padding: 13px 15px;
-        border: 1px solid #e3e8ef;
+        border: 1px solid var(--color-border);
         border-radius: 10px;
-        background: #fff;
-        color: #344563;
+        background: var(--color-tint);
+        color: var(--color-text);
         cursor: pointer;
         transition:
           border-color 140ms ease,
@@ -1064,17 +1098,17 @@
       }
 
       .attempt-option:hover {
-        border-color: #9c8ae8;
+        border-color: var(--color-border);
       }
 
       .attempt-option.is-selected {
-        border-color: #5a35db;
-        background: #f5f2ff;
-        color: #251758;
+        border-color: var(--color-primary);
+        background: var(--color-tint);
+        color: var(--color-text);
       }
 
       .attempt-option input {
-        accent-color: #5a35db;
+        accent-color: var(--color-primary);
         margin-top: 2px;
       }
 
@@ -1087,10 +1121,10 @@
 
       .attempt-question-number {
         min-height: 44px;
-        border: 1px solid #e1e6ed;
+        border: 1px solid var(--color-border);
         border-radius: 9px;
-        background: #f0f2f5;
-        color: #58677f;
+        background: var(--color-surface);
+        color: var(--color-text);
         font: inherit;
         font-size: 12px;
         font-weight: 700;
@@ -1098,26 +1132,26 @@
       }
 
       .attempt-question-number.is-current {
-        border-color: #5a35db;
-        background: #5a35db;
-        color: #fff;
+        border-color: var(--color-primary);
+        background: var(--color-primary);
+        color: #FFFFFF;
       }
 
       .attempt-question-number.is-answered:not(.is-current) {
-        border-color: #a7dfca;
-        background: #e8f7f0;
-        color: #08794c;
+        border-color: var(--color-primary);
+        background: var(--color-tint);
+        color: var(--color-primary);
       }
 
       .attempt-question-number.is-review {
-        border-color: #e9b65a;
-        box-shadow: inset 0 0 0 2px #f7d58d;
+        border-color: var(--color-border);
+        box-shadow: inset 0 0 0 2px rgba(28,25,23,0.08);
       }
 
       .attempt-navigation-legend {
         display: grid;
         gap: 9px;
-        color: #536789;
+        color: var(--color-text);
         font-size: 11px;
       }
 
@@ -1131,20 +1165,20 @@
         width: 10px;
         height: 10px;
         border-radius: 3px;
-        background: #e8f7f0;
+        background: var(--color-tint);
       }
 
       .attempt-legend-dot.current {
-        background: #5a35db;
+        background: var(--color-primary);
       }
 
       .attempt-legend-dot.unanswered {
-        background: #f0f2f5;
+        background: var(--color-surface);
       }
 
       .attempt-legend-dot.review {
-        border: 2px solid #e9b65a;
-        background: #fff7e6;
+        border: 2px solid var(--color-border);
+        background: var(--color-tint);
       }
 
       .attempt-question-actions,
@@ -1170,10 +1204,10 @@
       }
 
       .attempt-review-button {
-        border: 1px solid #e9b65a;
+        border: 1px solid var(--color-border);
         border-radius: 8px;
-        background: #fff7e6;
-        color: #875b00;
+        background: var(--color-tint);
+        color: var(--color-primary);
         cursor: pointer;
         font: inherit;
         font-size: 12px;
@@ -1181,14 +1215,16 @@
       }
 
       .attempt-submit-button {
-        background: #5a35db !important;
+        border-color: var(--color-primary) !important;
+        background: var(--color-primary) !important;
+        color: #FFFFFF !important;
       }
 
       .attempt-submit-summary {
         display: grid;
         gap: 8px;
         margin: 14px 0;
-        color: #536789;
+        color: var(--color-text);
         font-size: 13px;
       }
 
@@ -2436,7 +2472,7 @@
           dialog = document.createElement("dialog");
           dialog.id = "studentQuizDialog";
           dialog.style.cssText =
-            "width:min(900px,94vw);max-height:92vh;overflow:auto;border:0;border-radius:16px;padding:0;box-shadow:0 24px 70px rgba(8,25,45,.28)";
+            "width:min(900px,94vw);max-height:92vh;overflow:auto;border:0;border-radius:16px;padding:0;box-shadow:0 24px 70px rgba(28,25,23,0.08)";
           dialog.addEventListener("click", (event) => {
             if (event.target === dialog) dialog.close();
           });
@@ -2476,9 +2512,9 @@
         const dialog = getQuizDialog();
         const hasResult = attempt?.status === "submitted" &&
           hasValidAttemptResult(attempt);
-        dialog.innerHTML = `<section style="padding:28px;font-family:Inter,sans-serif;color:#101a3b"><button type="button" data-close style="float:right;border:0;background:none;font-size:24px;cursor:pointer" aria-label="Close">×</button><span style="color:#008b95;font-size:12px;font-weight:800;text-transform:uppercase">Quiz result</span><h2 style="margin:10px 0">${escapeHTML(quiz.title)}</h2>${
+        dialog.innerHTML = `<section style="padding:28px;font-family:Inter,sans-serif;color:var(--color-text)"><button type="button" data-close style="float:right;border:0;background:none;font-size:24px;cursor:pointer" aria-label="Close">×</button><span style="color:var(--color-primary);font-size:12px;font-weight:800;text-transform:uppercase">Quiz result</span><h2 style="margin:10px 0">${escapeHTML(quiz.title)}</h2>${
           hasResult
-            ? `<p style="font-size:24px;font-weight:800">${Number(attempt.score)} / ${Number(attempt.total_marks)} marks</p><p style="font-size:20px;font-weight:700;color:#5935df">${Number(attempt.percentage)}%</p><div style="display:flex;gap:18px;flex-wrap:wrap;margin:16px 0"><span>Correct: <strong>${Number(attempt.correct_answers)}</strong></span><span>Incorrect: <strong>${Number(attempt.wrong_answers)}</strong></span><span>Unanswered: <strong>${Number(attempt.unanswered)}</strong></span></div>`
+            ? `<p style="font-size:24px;font-weight:800">${Number(attempt.score)} / ${Number(attempt.total_marks)} marks</p><p style="font-size:20px;font-weight:700;color:var(--color-primary)">${Number(attempt.percentage)}%</p><div style="display:flex;gap:18px;flex-wrap:wrap;margin:16px 0"><span>Correct: <strong>${Number(attempt.correct_answers)}</strong></span><span>Incorrect: <strong>${Number(attempt.wrong_answers)}</strong></span><span>Unanswered: <strong>${Number(attempt.unanswered)}</strong></span></div>`
             : `<p>Your quiz has been submitted. The result is not available yet.</p>`
         }<p><strong>Status:</strong> ${attempt?.status === "submitted" ? "Submitted" : escapeHTML(attempt?.status || "Unknown")}</p><button type="button" data-close class="attempt-btn">Back to Quizzes</button></section>`;
         bindDialogClose(dialog);
@@ -2489,7 +2525,7 @@
         console.error("Quiz workflow failed:", error);
         window.clearInterval(activeQuizTimer);
         setQuizAttemptViewVisible(false);
-        dialog.innerHTML = `<section style="padding:28px;font-family:Inter,sans-serif;color:#101a3b"><h2>Quiz unavailable</h2><p role="alert" style="color:#b83d4b">${escapeHTML(error.message || "The quiz could not be loaded.")}</p><button type="button" data-close class="attempt-btn">Close</button></section>`;
+        dialog.innerHTML = `<section style="padding:28px;font-family:Inter,sans-serif;color:var(--color-danger)"><h2>Quiz unavailable</h2><p role="alert" style="color:var(--color-danger)">${escapeHTML(error.message || "The quiz could not be loaded.")}</p><button type="button" data-close class="attempt-btn">Close</button></section>`;
         bindDialogClose(dialog);
         if (!dialog.open) dialog.showModal();
       }
@@ -2499,7 +2535,7 @@
         const streamLabel = quiz.stream
           ? streamLabels[quiz.stream] || quiz.stream
           : "General";
-        dialog.innerHTML = `<section style="padding:28px;font-family:Inter,sans-serif;color:#101a3b"><button type="button" data-close style="float:right;border:0;background:none;font-size:24px;cursor:pointer" aria-label="Close">×</button><span style="color:#008b95;font-size:12px;font-weight:800;text-transform:uppercase">Grade ${escapeHTML(quiz.grade)} · ${escapeHTML(streamLabel)}</span><h2 style="margin:10px 0">${escapeHTML(quiz.title)}</h2><p>${escapeHTML(quiz.subject)} · ${Number(quiz.question_count)} questions · ${Number(quiz.total_marks)} marks · ${Number(quiz.duration_minutes)} minutes</p><p>${escapeHTML(quiz.instructions || "Read each question carefully. Your timer starts when you begin.")}</p><p><strong>Starting begins your official timer.</strong> Answers and review marks are held in this page until submission; refreshing may clear them.</p><button id="beginQuizButton" class="attempt-btn" type="button">Start Quiz</button></section>`;
+        dialog.innerHTML = `<section style="padding:28px;font-family:Inter,sans-serif;color:var(--color-text)"><button type="button" data-close style="float:right;border:0;background:none;font-size:24px;cursor:pointer" aria-label="Close">×</button><span style="color:var(--color-primary);font-size:12px;font-weight:800;text-transform:uppercase">Grade ${escapeHTML(quiz.grade)} · ${escapeHTML(streamLabel)}</span><h2 style="margin:10px 0">${escapeHTML(quiz.title)}</h2><p>${escapeHTML(quiz.subject)} · ${Number(quiz.question_count)} questions · ${Number(quiz.total_marks)} marks · ${Number(quiz.duration_minutes)} minutes</p><p>${escapeHTML(quiz.instructions || "Read each question carefully. Your timer starts when you begin.")}</p><p><strong>Starting begins your official timer.</strong> Answers and review marks are held in this page until submission; refreshing may clear them.</p><button id="beginQuizButton" class="attempt-btn" type="button">Start Quiz</button></section>`;
         bindDialogClose(dialog);
         dialog
           .querySelector("#beginQuizButton")
@@ -3404,7 +3440,7 @@
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#039;");
+          .replace(/'/g, "&#39;");
       }
 
       /* =====================================================

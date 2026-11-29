@@ -276,7 +276,7 @@
     const storagePercent = Math.min(100, Math.round((totalBytes / (10 * 1024 * 1024 * 1024)) * 100));
     $("storageUsed").textContent = formatSize(totalBytes);
     $("storagePercent").textContent = `${storagePercent}%`;
-    $("storageRing").style.background = `conic-gradient(#6157ef ${storagePercent}%, #dfe4f4 ${storagePercent}% 100%)`;
+    $("storageRing").style.background = `conic-gradient(#166534 ${storagePercent}%, #E9E4D4 ${storagePercent}% 100%)`;
     $("storageVideos").textContent = formatSize(state.materials.filter((item) => item.storage_bucket === "videos").reduce((sum, item) => sum + Number(item.file_size || 0), 0));
     $("storagePdfs").textContent = formatSize(state.materials.filter((item) => item.storage_bucket === "pdfs").reduce((sum, item) => sum + Number(item.file_size || 0), 0));
     $("storageImages").textContent = formatSize(state.materials.filter((item) => item.storage_bucket === "photos").reduce((sum, item) => sum + Number(item.file_size || 0), 0));

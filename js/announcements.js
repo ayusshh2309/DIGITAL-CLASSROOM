@@ -36,7 +36,10 @@
     const node = document.createElement("div");
     node.className = "toast";
     node.textContent = message;
-    if (isError) node.style.background = "#b63b4a";
+    if (isError) {
+      node.style.background = "var(--color-danger-bg)";
+      node.style.color = "var(--color-danger)";
+    }
     $("announcementToastRoot").replaceChildren(node);
     window.setTimeout(() => node.remove(), 5000);
   }
@@ -159,7 +162,7 @@
       ? drafts.map((item) => `<div class="draft">
           <strong>${escapeHtml(item.title)}</strong>
           <small>${escapeHtml(formatClass(item.grade, item.stream))} · ${dateLabel(item.updated_at)}</small>
-          <button class="history-action" data-draft="${escapeHtml(item.id)}" style="border:0;background:transparent;color:#00818a;font-weight:800;cursor:pointer;margin-top:7px">Continue editing</button>
+          <button class="history-action" data-draft="${escapeHtml(item.id)}" style="border:0;background:transparent;color:var(--color-primary);font-weight:800;cursor:pointer;margin-top:7px">Continue editing</button>
         </div>`).join("")
       : '<div class="empty"><i class="fa-solid fa-file-circle-plus"></i>No drafts yet.</div>';
   }

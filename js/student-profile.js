@@ -205,7 +205,7 @@
     list.replaceChildren();
     subjects.forEach((subject, index) => {
       const item = document.createElement("span");
-      item.className = `subject ${["", "blue", "green", "orange"][index % 4]}`.trim();
+      item.className = `subject ${["", "forest", "forest", "forest"][index % 4]}`.trim();
       item.textContent = streamLabel(subject.name);
       list.appendChild(item);
     });

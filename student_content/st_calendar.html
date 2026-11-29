@@ -21,6 +21,23 @@
     />
 
     <style>
+:root {
+  --color-primary: #166534;
+  --color-primary-hover: #14532D;
+  --color-primary-light: #DCE8DC;
+  --color-tint: #F4F1E8;
+  --color-tint-hover: #E9E4D4;
+  --color-text: #1C1917;
+  --color-text-muted: rgba(28,25,23,0.7);
+  --color-border: #E2DCCB;
+  --color-surface: #FFFFFF;
+  --color-success: #15803D;
+  --color-success-bg: #DCFCE7;
+  --color-warning: #B45309;
+  --color-warning-bg: #FEF3C7;
+  --color-danger: #B91C1C;
+  --color-danger-bg: #FEE2E2;
+}
       * {
         margin: 0;
         padding: 0;
@@ -29,8 +46,8 @@
 
       body {
         font-family: "Inter", sans-serif;
-        background: #f5f8fc;
-        color: #172033;
+        background: var(--color-surface);
+        color: var(--color-text);
         min-height: 100vh;
       }
 
@@ -61,7 +78,7 @@
         margin-top: 7px;
         font-size: clamp(2rem, 3vw, 2.7rem);
         font-weight: 800;
-        color: #08183e;
+        color: var(--color-text);
         letter-spacing: -0.8px;
       }
 
@@ -69,7 +86,7 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        color: #008b95;
+        color: var(--color-primary);
         font-size: 0.72rem;
         font-weight: 800;
         letter-spacing: 0.1em;
@@ -83,7 +100,7 @@
       .page-title p {
         max-width: 540px;
         margin-top: 4px;
-        color: #53698e;
+        color: var(--color-text);
         font-size: 1.05rem;
       }
 
@@ -94,14 +111,14 @@
         width: fit-content;
         margin-top: 18px;
         padding: 8px 12px;
-        border: 1px solid rgba(41, 174, 184, 0.22);
+        border: 1px solid var(--color-border);
         border-radius: 10px;
-        background: rgba(237, 250, 250, 0.72);
-        color: #315360;
+        background: var(--color-tint);
+        color: var(--color-text);
       }
 
       .scope-label {
-        color: #00818a;
+        color: var(--color-primary);
         font-weight: 800;
       }
 
@@ -113,14 +130,14 @@
       }
 
       .scope-value i {
-        color: #008b95;
+        color: var(--color-primary);
         font-size: 15px;
       }
 
       .today-btn {
         border: none;
-        background: #6246e5;
-        color: white;
+        background: var(--color-primary);
+        color: #FFFFFF;
         padding: 11px 17px;
         border-radius: 10px;
         font-family: inherit;
@@ -131,7 +148,7 @@
       }
 
       .today-btn:hover {
-        background: #5136d0;
+        background: var(--color-primary);
       }
 
       /* =========================================
@@ -151,7 +168,7 @@
 
       .calendar-card {
         background: #ffffff;
-        border: 1px solid #e6eaf0;
+        border: 1px solid var(--color-border);
         border-radius: 18px;
         overflow: hidden;
       }
@@ -165,7 +182,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        border-bottom: 1px solid #edf0f4;
+        border-bottom: 1px solid var(--color-border);
       }
 
       .month-title {
@@ -188,18 +205,18 @@
       .nav-btn {
         width: 34px;
         height: 34px;
-        border: 1px solid #e3e7ed;
+        border: 1px solid var(--color-border);
         background: #ffffff;
         border-radius: 9px;
         cursor: pointer;
-        color: #697386;
+        color: var(--color-text);
         transition: 0.2s;
       }
 
       .nav-btn:hover {
-        background: #f4f1ff;
-        color: #6246e5;
-        border-color: #dcd5ff;
+        background: var(--color-tint);
+        color: var(--color-primary);
+        border-color: var(--color-border);
       }
 
       /* =========================================
@@ -211,7 +228,7 @@
         flex-wrap: wrap;
         gap: 14px;
         padding: 15px 22px;
-        border-bottom: 1px solid #edf0f4;
+        border-bottom: 1px solid var(--color-border);
       }
 
       .legend-item {
@@ -219,7 +236,7 @@
         align-items: center;
         gap: 6px;
         font-size: 10px;
-        color: #778193;
+        color: var(--color-text);
         font-weight: 600;
       }
 
@@ -230,35 +247,35 @@
       }
 
       .dot-class {
-        background: #6246e5;
+        background: var(--color-tint);
       }
 
       .dot-material {
-        background: #3086dc;
+        background: var(--color-tint);
       }
 
       .dot-assignment {
-        background: #e99a32;
+        background: var(--color-tint);
       }
 
       .dot-holiday {
-        background: #27a269;
+        background: var(--color-tint);
       }
 
       .dot-rescheduled {
-        background: #e34e68;
+        background: var(--color-warning-bg);
       }
 
       .dot-exam {
-        background: #7b4bb7;
+        background: var(--color-tint);
       }
 
       .dot-quiz {
-        background: #7b4bb7;
+        background: var(--color-tint);
       }
 
       .dot-announcement {
-        background: #00818a;
+        background: var(--color-tint);
       }
 
       /* =========================================
@@ -271,31 +288,31 @@
 
       .calendar-status {
         margin: 12px 0;
-        color: #64748b;
+        color: var(--color-text);
         font-size: 11px;
         line-height: 1.5;
       }
 
       .calendar-status[data-state="error"] {
-        color: #a83434;
+        color: var(--color-danger);
       }
 
       .selected-day-panel {
         margin-top: 16px;
         padding: 15px;
-        border: 1px solid #edf0f4;
+        border: 1px solid var(--color-primary);
         border-radius: 12px;
-        background: #fbfcfe;
+        background: var(--color-primary);
       }
 
       .selected-day-panel h3 {
         margin-bottom: 10px;
-        color: #27344a;
+        color: var(--color-text);
         font-size: 13px;
       }
 
       .selected-day-panel > p {
-        color: #778193;
+        color: var(--color-text);
         font-size: 11px;
       }
 
@@ -337,7 +354,7 @@
       .weekdays {
         display: grid;
         grid-template-columns: repeat(7, 1fr);
-        border-bottom: 1px solid #edf0f4;
+        border-bottom: 1px solid var(--color-border);
       }
 
       .weekday {
@@ -345,21 +362,21 @@
         text-align: center;
         font-size: 10px;
         font-weight: 800;
-        color: #8b94a4;
+        color: var(--color-text-muted);
         text-transform: uppercase;
       }
 
       .calendar-grid {
         display: grid;
         grid-template-columns: repeat(7, 1fr);
-        border-left: 1px solid #edf0f4;
-        border-top: 1px solid #edf0f4;
+        border-left: 1px solid var(--color-border);
+        border-top: 1px solid var(--color-border);
       }
 
       .day {
         min-height: 118px;
-        border-right: 1px solid #edf0f4;
-        border-bottom: 1px solid #edf0f4;
+        border-right: 1px solid var(--color-border);
+        border-bottom: 1px solid var(--color-border);
         padding: 9px;
         cursor: pointer;
         transition: 0.15s;
@@ -367,15 +384,15 @@
       }
 
       .day:hover {
-        background: #fafaff;
+        background: var(--color-tint);
       }
 
       .day.other-month {
-        background: #fafbfc;
+        background: var(--color-surface);
       }
 
       .day.other-month .date-number {
-        color: #c3c8d1;
+        color: var(--color-text-muted);
       }
 
       .date-number {
@@ -391,13 +408,13 @@
       }
 
       .today .date-number {
-        background: #6246e5;
-        color: white;
+        background: var(--color-primary);
+        color: #FFFFFF;
       }
 
       .day.selected-day:not(.today) .date-number {
-        outline: 1px solid #6246e5;
-        color: #6246e5;
+        outline: 1px solid var(--color-primary);
+        color: var(--color-primary);
       }
 
       /* =========================================
@@ -424,7 +441,7 @@
 
       [data-calendar-event-id]:focus-visible,
       .detail-row button:focus-visible {
-        outline: 2px solid #6246e5;
+        outline: 2px solid var(--color-primary);
         outline-offset: 2px;
       }
 
@@ -440,43 +457,43 @@
       }
 
       .event-class {
-        background: #eeeaff;
-        color: #6246e5;
+        background: var(--color-tint);
+        color: var(--color-primary);
       }
 
       .event-material {
-        background: #e9f4ff;
-        color: #287ac5;
+        background: var(--color-tint);
+        color: var(--color-primary);
       }
 
       .event-assignment {
-        background: #fff2df;
-        color: #d1841d;
+        background: var(--color-tint);
+        color: var(--color-primary);
       }
 
       .event-holiday {
-        background: #e7f8ef;
-        color: #26915e;
+        background: var(--color-tint);
+        color: var(--color-primary);
       }
 
       .event-rescheduled {
-        background: #ffe9ed;
-        color: #d83f5b;
+        background: var(--color-warning-bg);
+        color: var(--color-warning);
       }
 
       .event-exam {
-        background: #f0e8f8;
-        color: #7440a4;
+        background: var(--color-tint);
+        color: var(--color-primary);
       }
 
       .event-quiz {
-        background: #f0e8f8;
-        color: #7440a4;
+        background: var(--color-tint);
+        color: var(--color-primary);
       }
 
       .event-announcement {
-        background: #e7f5f8;
-        color: #00818a;
+        background: var(--color-tint);
+        color: var(--color-primary);
       }
 
       /* =========================================
@@ -504,7 +521,7 @@
       .mini-month-label {
         display: block;
         margin-top: 2px;
-        color: #8b94a4;
+        color: var(--color-text-muted);
         font-size: 10px;
       }
 
@@ -516,17 +533,17 @@
       .mini-calendar-nav button {
         width: 26px;
         height: 26px;
-        border: 1px solid #e3e7ed;
+        border: 1px solid var(--color-border);
         border-radius: 7px;
-        background: #fff;
-        color: #697386;
+        background: var(--color-surface);
+        color: var(--color-text);
         cursor: pointer;
       }
 
       .mini-calendar-nav button:hover {
-        background: #f4f1ff;
-        color: #6246e5;
-        border-color: #dcd5ff;
+        background: var(--color-tint);
+        color: var(--color-primary);
+        border-color: var(--color-border);
       }
 
       .mini-calendar-weekdays,
@@ -542,7 +559,7 @@
 
       .mini-calendar-weekday {
         padding: 5px 0;
-        color: #8b94a4;
+        color: var(--color-text-muted);
         font-size: 9px;
         font-weight: 800;
         text-transform: uppercase;
@@ -555,28 +572,28 @@
         border: 0;
         border-radius: 8px;
         background: transparent;
-        color: #293349;
+        color: var(--color-text);
         font: inherit;
         font-size: 10px;
         cursor: pointer;
       }
 
       .mini-calendar-day:hover {
-        background: #f4f1ff;
+        background: var(--color-tint);
       }
 
       .mini-calendar-day.other-month {
-        color: #c3c8d1;
+        color: var(--color-text-muted);
       }
 
       .mini-calendar-day.today {
-        color: #6246e5;
+        color: var(--color-primary);
         font-weight: 800;
       }
 
       .mini-calendar-day.selected {
-        background: #6246e5;
-        color: #fff;
+        background: var(--color-primary);
+        color: #FFFFFF;
       }
 
       .mini-calendar-day.has-events::after {
@@ -586,24 +603,24 @@
         width: 4px;
         height: 4px;
         border-radius: 50%;
-        background: #3086dc;
+        background: var(--color-tint);
         content: "";
         transform: translateX(-50%);
       }
 
       .mini-calendar-day.selected.has-events::after {
-        background: #fff;
+        background: var(--color-primary);
       }
 
       .mini-calendar-day:focus-visible,
       .mini-calendar-nav button:focus-visible {
-        outline: 2px solid #6246e5;
+        outline: 2px solid var(--color-primary);
         outline-offset: 2px;
       }
 
       .side-card {
         background: #ffffff;
-        border: 1px solid #e6eaf0;
+        border: 1px solid var(--color-border);
         border-radius: 17px;
         padding: 19px;
       }
@@ -622,7 +639,7 @@
 
       .side-card-header span {
         font-size: 10px;
-        color: #8b94a4;
+        color: var(--color-text-muted);
       }
 
       /* =========================================
@@ -633,7 +650,7 @@
         display: flex;
         gap: 11px;
         padding: 11px 0;
-        border-bottom: 1px solid #eef1f5;
+        border-bottom: 1px solid var(--color-border);
       }
 
       .upcoming-event:last-child {
@@ -645,8 +662,8 @@
         width: 43px;
         height: 46px;
         border-radius: 10px;
-        background: #f0edff;
-        color: #6246e5;
+        background: var(--color-tint);
+        color: var(--color-primary);
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -675,14 +692,14 @@
       .upcoming-info h4 {
         font-size: 11px;
         font-weight: 700;
-        color: #293349;
+        color: var(--color-text);
         margin-bottom: 5px;
         line-height: 1.4;
       }
 
       .upcoming-info p {
         font-size: 9px;
-        color: #8a93a3;
+        color: var(--color-text-muted);
       }
 
       .upcoming-info p i {
@@ -695,8 +712,8 @@
 
       .reschedule-box {
         border-radius: 13px;
-        background: #fff2f4;
-        border: 1px solid #ffd9df;
+        background: var(--color-warning-bg);
+        border: 1px solid var(--color-warning);
         padding: 14px;
       }
 
@@ -711,8 +728,8 @@
         width: 34px;
         height: 34px;
         border-radius: 9px;
-        background: #ffe0e5;
-        color: #d83f5b;
+        background: var(--color-tint);
+        color: var(--color-primary);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -722,12 +739,12 @@
       .reschedule-top h4 {
         font-size: 11px;
         font-weight: 800;
-        color: #bd304b;
+        color: var(--color-primary);
       }
 
       .reschedule-box p {
         font-size: 10px;
-        color: #737d8f;
+        color: var(--color-text);
         line-height: 1.5;
       }
 
@@ -741,12 +758,12 @@
       }
 
       .old-time {
-        color: #a2a8b3;
+        color: var(--color-text-muted);
         text-decoration: line-through;
       }
 
       .new-time {
-        color: #d83f5b;
+        color: var(--color-primary);
       }
 
       /* =========================================
@@ -758,7 +775,7 @@
         align-items: center;
         gap: 11px;
         padding: 10px 0;
-        border-bottom: 1px solid #eef1f5;
+        border-bottom: 1px solid var(--color-border);
       }
 
       .holiday-item:last-child {
@@ -768,8 +785,8 @@
       .holiday-icon {
         width: 35px;
         height: 35px;
-        background: #e8f8f0;
-        color: #27a269;
+        background: var(--color-tint);
+        color: var(--color-primary);
         border-radius: 9px;
         display: flex;
         align-items: center;
@@ -789,7 +806,7 @@
 
       .holiday-info p {
         font-size: 9px;
-        color: #9098a7;
+        color: var(--color-text-muted);
       }
 
       /* =========================================
@@ -803,7 +820,7 @@
       }
 
       .stat {
-        background: #f8f9fc;
+        background: var(--color-tint);
         border-radius: 10px;
         padding: 12px;
       }
@@ -817,7 +834,7 @@
 
       .stat span {
         font-size: 9px;
-        color: #8992a2;
+        color: var(--color-text-muted);
       }
 
       /* =========================================
@@ -827,7 +844,7 @@
       .modal-overlay {
         position: fixed;
         inset: 0;
-        background: rgba(18, 27, 45, 0.35);
+        background: rgba(28,25,23,0.4);
         display: none;
         align-items: center;
         justify-content: center;
@@ -842,10 +859,10 @@
       .event-modal {
         width: 100%;
         max-width: 450px;
-        background: white;
+        background: var(--color-surface);
         border-radius: 18px;
         padding: 24px;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        box-shadow: 0 20px 60px rgba(28,25,23,0.08);
       }
 
       .modal-header {
@@ -865,8 +882,8 @@
         height: 32px;
         border: none;
         border-radius: 8px;
-        background: #f3f5f8;
-        color: #6d7686;
+        background: var(--color-surface);
+        color: var(--color-text);
         cursor: pointer;
       }
 
@@ -882,7 +899,7 @@
         gap: 12px;
         padding: 11px;
         border-radius: 10px;
-        background: #f8f9fc;
+        background: var(--color-surface);
       }
 
       .detail-row[hidden] {
@@ -897,7 +914,7 @@
 
       .detail-row i {
         width: 18px;
-        color: #6246e5;
+        color: var(--color-primary);
         margin-top: 2px;
       }
 
@@ -908,21 +925,21 @@
       .detail-row strong {
         display: block;
         font-size: 10px;
-        color: #8992a2;
+        color: var(--color-text-muted);
         margin-bottom: 3px;
       }
 
       .detail-row span {
         font-size: 11px;
         font-weight: 700;
-        color: #2d374b;
+        color: var(--color-text);
       }
 
       .detail-row button {
         border: 0;
         border-radius: 6px;
-        background: #6246e5;
-        color: #fff;
+        background: var(--color-tint);
+        color: var(--color-text);
         padding: 6px 9px;
         font: inherit;
         font-size: 11px;

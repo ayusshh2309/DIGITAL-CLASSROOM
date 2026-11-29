@@ -46,7 +46,7 @@
           panel = document.createElement("main");
           panel.id = "studentAuthValidationError";
           panel.setAttribute("role", "alert");
-          panel.style.cssText = "position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;gap:14px;padding:24px;background:#f8fafc;color:#172638;font:16px/1.5 sans-serif;visibility:visible;text-align:center";
+          panel.style.cssText = "position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;gap:14px;padding:24px;background:var(--color-surface);color:var(--color-text);font:16px/1.5 sans-serif;visibility:visible;text-align:center";
           const heading = document.createElement("h1");
           heading.textContent = "Unable to verify your student account";
           const message = document.createElement("p");
@@ -54,7 +54,7 @@
           const retry = document.createElement("button");
           retry.type = "button";
           retry.textContent = "Retry";
-          retry.style.cssText = "justify-self:center;padding:10px 18px;border:0;border-radius:6px;background:#5362d5;color:#fff;font:inherit;font-weight:700;cursor:pointer";
+          retry.style.cssText = "justify-self:center;padding:10px 18px;border:1px solid var(--color-primary);border-radius:6px;background:var(--color-primary);color:var(--color-surface);font:inherit;font-weight:700;cursor:pointer";
           retry.addEventListener("click", () => {
             panel.remove();
             void validateAndContinue();

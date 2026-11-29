@@ -57,7 +57,10 @@
     const node = document.createElement("div");
     node.className = "toast";
     node.textContent = message;
-    if (isError) node.style.background = "#b83d4b";
+    if (isError) {
+      node.style.background = "var(--color-danger-bg)";
+      node.style.color = "var(--color-danger)";
+    }
     $("toastRoot").replaceChildren(node);
     window.setTimeout(() => node.remove(), 3500);
   }
@@ -105,7 +108,7 @@
     $("rateStat").textContent = `${rate}%`;
     $("registerStatus").textContent = `${present} of ${state.students.length} present`;
     $("analytics").innerHTML = state.students.length
-      ? `<div style="font-size:1.8rem;font-weight:800;color:#6548d8">${rate}%</div><p style="margin:6px 0;color:#718196;font-size:.75rem">${state.students.length} students · ${present} present · ${absent} absent · ${late} late</p>`
+      ? `<div style="font-size:1.8rem;font-weight:800;color:var(--color-text)">${rate}%</div><p style="margin:6px 0;color:var(--color-text-muted);font-size:.75rem">${state.students.length} students · ${present} present · ${absent} absent · ${late} late</p>`
       : "No attendance data yet.";
     return { present, absent, late, rate };
   }
@@ -177,7 +180,7 @@
         const record = recordFor(student);
         const checkIn = AttendanceService.formatAttendanceTime(record.check_in);
         const checkOut = AttendanceService.formatAttendanceTime(record.check_out);
-        return `<tr data-student="${escapeHtml(student.id)}"><td><button class="student-link" data-action="student">${escapeHtml(student.full_name)}</button></td><td>${escapeHtml(student.student_id)}<br><small style="color:#718196">Roll ${escapeHtml(student.roll_number || "—")}</small></td><td><div class="status-group">${["present", "absent", "late"].map((status) => `<button class="status-button ${status} ${record.status === status ? "active" : ""}" data-status="${status}">${displayStatus(status)}</button>`).join("")}<button class="status-button not-marked ${record.status === "not_marked" ? "active" : ""}" data-status="not_marked">Not marked</button></div></td><td><input class="row-input" data-field="check_in" type="time" value="${escapeHtml(checkIn)}" aria-label="Check in time for ${escapeHtml(student.full_name)}"></td><td><input class="row-input" data-field="check_out" type="time" value="${escapeHtml(checkOut)}" aria-label="Check out time for ${escapeHtml(student.full_name)}"></td><td>${displayedDuration(record)}</td><td><input class="row-input" data-field="remarks" value="${escapeHtml(record.remarks || "")}" placeholder="Optional" aria-label="Remarks for ${escapeHtml(student.full_name)}"></td></tr>`;
+        return `<tr data-student="${escapeHtml(student.id)}"><td><button class="student-link" data-action="student">${escapeHtml(student.full_name)}</button></td><td>${escapeHtml(student.student_id)}<br><small style="color:var(--color-primary)">Roll ${escapeHtml(student.roll_number || "—")}</small></td><td><div class="status-group">${["present", "absent", "late"].map((status) => `<button class="status-button ${status} ${record.status === status ? "active" : ""}" data-status="${status}">${displayStatus(status)}</button>`).join("")}<button class="status-button not-marked ${record.status === "not_marked" ? "active" : ""}" data-status="not_marked">Not marked</button></div></td><td><input class="row-input" data-field="check_in" type="time" value="${escapeHtml(checkIn)}" aria-label="Check in time for ${escapeHtml(student.full_name)}"></td><td><input class="row-input" data-field="check_out" type="time" value="${escapeHtml(checkOut)}" aria-label="Check out time for ${escapeHtml(student.full_name)}"></td><td>${displayedDuration(record)}</td><td><input class="row-input" data-field="remarks" value="${escapeHtml(record.remarks || "")}" placeholder="Optional" aria-label="Remarks for ${escapeHtml(student.full_name)}"></td></tr>`;
       }).join("")
       : `<tr><td colspan="7" class="empty-state">No students match your search or status filter.</td></tr>`;
     currentStats();
@@ -252,7 +255,7 @@
         const rate = total ? Math.round((present / total) * 100) : 0;
         const status = String(session.status || "draft").toLowerCase();
         const label = status === "completed" ? "Completed" : "Draft";
-        return `<tr><td>${escapeHtml(AttendanceService.formatDate(session.attendance_date))}</td><td>${present}</td><td>${absent}</td><td>${late}</td><td>${rate}%</td><td><span style="color:${status === "completed" ? "#139a70" : "#718196"};font-weight:800">${label}</span></td><td><button class="history-action" data-date="${escapeHtml(session.attendance_date)}">View</button></td></tr>`;
+        return `<tr><td>${escapeHtml(AttendanceService.formatDate(session.attendance_date))}</td><td>${present}</td><td>${absent}</td><td>${late}</td><td>${rate}%</td><td><span style="color:${status === "completed" ? "var(--color-success)" : "var(--color-warning)"};font-weight:800">${label}</span></td><td><button class="history-action" data-date="${escapeHtml(session.attendance_date)}">View</button></td></tr>`;
       }).join("")
       : `<tr><td colspan="7" class="empty-state">No attendance data yet.</td></tr>`;
   }
@@ -281,7 +284,7 @@
     const absent = rows.filter((record) => record.status === "absent").length;
     const late = rows.filter((record) => record.status === "late").length;
     const rate = rows.length ? Math.round((present / rows.length) * 100) : 0;
-    $("drawerRoot").innerHTML = `<div class="drawer-backdrop"><aside class="drawer"><button class="drawer-close" data-close><i class="fa-solid fa-xmark"></i></button><span class="eyebrow">Student attendance</span><h2 style="margin-top:8px">${escapeHtml(student.full_name)}</h2><p style="color:#718196">Class ${state.grade}${state.stream ? ` · ${escapeHtml(streamLabels[state.stream] || state.stream)}` : ""} · ${escapeHtml(student.student_id)}</p><div class="student-summary"><div><b>${rows.length}</b><small>Total classes</small></div><div><b>${present}</b><small>Present</small></div><div><b>${absent}</b><small>Absent</small></div><div><b>${late}</b><small>Late</small></div><div><b>${rate}%</b><small>Overall attendance</small></div></div><h3 style="font-size:1rem">History</h3>${rows.length ? rows.slice().sort((left, right) => right.attendance_date.localeCompare(left.attendance_date)).map((record) => `<p style="display:flex;justify-content:space-between;border-bottom:1px solid #e5eaf1;padding:11px 0;font-size:.8rem"><span>${escapeHtml(AttendanceService.formatDate(record.attendance_date))}</span><strong>${displayStatus(record.status)}</strong></p>`).join("") : `<p style="color:#718196;margin-top:12px">No attendance data yet.</p>`}</aside></div>`;
+    $("drawerRoot").innerHTML = `<div class="drawer-backdrop"><aside class="drawer"><button class="drawer-close" data-close><i class="fa-solid fa-xmark"></i></button><span class="eyebrow">Student attendance</span><h2 style="margin-top:8px">${escapeHtml(student.full_name)}</h2><p style="color:var(--color-text-muted)">Class ${state.grade}${state.stream ? ` · ${escapeHtml(streamLabels[state.stream] || state.stream)}` : ""} · ${escapeHtml(student.student_id)}</p><div class="student-summary"><div><b>${rows.length}</b><small>Total classes</small></div><div><b>${present}</b><small>Present</small></div><div><b>${absent}</b><small>Absent</small></div><div><b>${late}</b><small>Late</small></div><div><b>${rate}%</b><small>Overall attendance</small></div></div><h3 style="font-size:1rem">History</h3>${rows.length ? rows.slice().sort((left, right) => right.attendance_date.localeCompare(left.attendance_date)).map((record) => `<p style="display:flex;justify-content:space-between;border-bottom:1px solid var(--color-border);padding:11px 0;font-size:.8rem"><span>${escapeHtml(AttendanceService.formatDate(record.attendance_date))}</span><strong>${displayStatus(record.status)}</strong></p>`).join("") : `<p style="color:var(--color-text-muted);margin-top:12px">No attendance data yet.</p>`}</aside></div>`;
   }
 
   function validateSelection() {

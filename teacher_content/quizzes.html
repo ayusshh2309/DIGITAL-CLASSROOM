@@ -12,735 +12,743 @@
     />
     <style>
       :root {
+  --color-primary: #166534;
+  --color-primary-hover: #14532D;
+  --color-primary-light: #DCE8DC;
+  --color-tint: #F4F1E8;
+  --color-tint-hover: #E9E4D4;
+  --color-text: #1C1917;
+  --color-text-muted: rgba(28,25,23,0.7);
+  --color-border: #E2DCCB;
+  --color-surface: #FFFFFF;
+  --color-success: #15803D;
+  --color-success-bg: #DCFCE7;
+  --color-warning: #B45309;
+  --color-warning-bg: #FEF3C7;
+  --color-danger: #B91C1C;
+  --color-danger-bg: #FEE2E2;
+  --color-chart-secondary: #4D8B63;
+  --color-chart-tertiary: #A9CDB6;
         /* Sidebar Design System (Restored exact 280px dimension from Material page) */
-        --sidebar-bg: #031b2e;
-        --sidebar-text: #a0aec0;
-        --sidebar-text-active: #ffffff;
-        --sidebar-active-bg: #00818a;
-        --sidebar-hover-bg: #0a2540;
+        --sidebar-bg:var(--color-tint);
+        --sidebar-text:var(--color-text);
+        --sidebar-text-active:var(--color-surface);
+        --sidebar-active-bg:var(--color-primary);
+        --sidebar-hover-bg:var(--color-tint-hover);
 
         /* Main Background & Surfaces */
-        --main-bg: linear-gradient(
-          135deg,
-          #e3f2fd 0%,
-          #e0f2f1 50%,
-          #e8f5e9 100%
-        );
-        --surface: #ffffff;
-        --surface-border: #e2e8f0;
+        --main-bg: var(--color-surface);
+        --surface:var(--color-surface);
+        --surface-border:var(--color-border);
 
-        --text-main: #0f172a;
-        --text-muted: #64748b;
+        --text-main:var(--color-text);
+        --text-muted:var(--color-text-muted);
 
-        --primary: #00818a;
-        --primary-teal: #00818a;
-        --danger: #ef4444;
+        --primary:var(--color-primary);
+        --primary-teal:var(--color-primary);
+        --danger:var(--color-danger);
 
-        --radius: 18px;
-        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
-        --font: "DM Sans", sans-serif;
+        --radius:18px;
+        --shadow-sm:0 1px 3px rgba(28,25,23,0.08);
+        --font:"DM Sans", sans-serif;
       }
 
       * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
+        box-sizing:border-box;
+        margin:0;
+        padding:0;
       }
 
       body {
-        font-family: var(--font);
-        background: var(--main-bg);
-        background-attachment: fixed;
-        color: var(--text-main);
-        display: flex;
-        min-height: 100vh;
-        overflow-x: hidden;
-        font-size: 16px;
+        font-family:var(--font);
+        background:var(--main-bg);
+        background-attachment:fixed;
+        color:var(--text-main);
+        display:flex;
+        min-height:100vh;
+        overflow-x:hidden;
+        font-size:16px;
       }
 
       /* ── FIXED SIDEBAR (Exact 280px Dimensions from Material Page) ── */
       .sidebar {
-        width: 280px;
-        height: 100vh;
-        background-color: var(--sidebar-bg);
-        color: var(--sidebar-text);
-        position: fixed;
-        top: 0;
-        left: 0;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        padding: 24px 18px;
-        z-index: 100;
-        overflow-y: auto;
+        width:280px;
+        height:100vh;
+        background-color:var(--sidebar-bg);
+        color:var(--sidebar-text);
+        position:fixed;
+        top:0;
+        left:0;
+        display:flex;
+        flex-direction:column;
+        justify-content:space-between;
+        padding:24px 18px;
+        z-index:100;
+        overflow-y:auto;
       }
 
       .sidebar-brand {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        color: #ffffff;
-        font-weight: 800;
-        font-size: 1.35rem;
-        padding: 6px 8px 24px 8px;
+        display:flex;
+        align-items:center;
+        gap:14px;
+        color:var(--color-surface);
+        font-weight:800;
+        font-size:1.35rem;
+        padding:6px 8px 24px 8px;
       }
 
       .brand-icon {
-        width: 40px;
-        height: 40px;
-        background: linear-gradient(135deg, #00818a, #00818a);
-        border-radius: 12px;
-        display: grid;
-        place-items: center;
-        color: #fff;
-        font-weight: bold;
-        font-size: 1.2rem;
+        width:40px;
+        height:40px;
+        background: var(--color-tint);
+        border-radius:12px;
+        display:grid;
+        place-items:center;
+        color:var(--color-surface);
+        font-weight:bold;
+        font-size:1.2rem;
       }
 
       .nav-menu {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
+        list-style:none;
+        display:flex;
+        flex-direction:column;
+        gap:8px;
       }
 
       .nav-item a,
       .nav-item button {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        padding: 13px 18px;
-        color: var(--sidebar-text);
-        text-decoration: none;
-        font-size: 1.05rem;
-        font-weight: 600;
-        border-radius: 14px;
-        transition: all 0.2s ease;
-        width: 100%;
-        border: none;
-        background: transparent;
-        cursor: pointer;
-        text-align: left;
+        display:flex;
+        align-items:center;
+        gap:16px;
+        padding:13px 18px;
+        color:var(--sidebar-text);
+        text-decoration:none;
+        font-size:1.05rem;
+        font-weight:600;
+        border-radius:14px;
+        transition:all 0.2s ease;
+        width:100%;
+        border:none;
+        background:transparent;
+        cursor:pointer;
+        text-align:left;
       }
 
       .nav-item a:hover,
       .nav-item button:hover {
-        background: var(--sidebar-hover-bg);
-        color: var(--sidebar-text-active);
+        background:var(--sidebar-hover-bg);
+        color:var(--sidebar-text-active);
       }
 
       .nav-item.active a {
-        background: var(--sidebar-active-bg);
-        color: var(--sidebar-text-active);
-        font-weight: 700;
+        background:var(--sidebar-active-bg);
+        color:var(--sidebar-text-active);
+        font-weight:700;
       }
 
       .nav-icon {
-        font-size: 1.3rem;
-        width: 26px;
-        display: inline-grid;
-        place-items: center;
+        font-size:1.3rem;
+        width:26px;
+        display:inline-grid;
+        place-items:center;
       }
 
       .btn-logout-sidebar {
-        color: #f87171 !important;
+        color:var(--color-primary) !important;
       }
 
       .btn-logout-sidebar:hover {
-        background: rgba(239, 68, 68, 0.18) !important;
+        background:var(--color-tint) !important;
       }
 
       /* ── MAIN CONTENT WRAPPER ── */
       .main-wrapper {
-        margin-left: 280px;
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        min-height: 100vh;
-        width: calc(100% - 280px);
+        margin-left:280px;
+        flex:1;
+        display:flex;
+        flex-direction:column;
+        min-height:100vh;
+        width:calc(100% - 280px);
       }
 
       /* Header */
       .header {
-        height: 76px;
-        background: transparent;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0 40px;
+        height:76px;
+        background:transparent;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        padding:0 40px;
       }
 
       .global-search {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        background: var(--surface);
-        padding: 10px 18px;
-        border-radius: 30px;
-        width: 380px;
-        border: 1px solid var(--surface-border);
-        box-shadow: var(--shadow-sm);
+        display:flex;
+        align-items:center;
+        gap:10px;
+        background:var(--surface);
+        padding:10px 18px;
+        border-radius:30px;
+        width:380px;
+        border:1px solid var(--surface-border);
+        box-shadow:var(--shadow-sm);
       }
 
       .global-search input {
-        border: none;
-        outline: none;
-        width: 100%;
-        font-size: 0.95rem;
-        font-family: inherit;
+        border:none;
+        outline:none;
+        width:100%;
+        font-size:0.95rem;
+        font-family:inherit;
       }
 
       .user-profile-bar {
-        display: flex;
-        align-items: center;
-        gap: 18px;
+        display:flex;
+        align-items:center;
+        gap:18px;
       }
 
       .notif-bell {
-        position: relative;
-        background: #fff;
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        display: grid;
-        place-items: center;
-        box-shadow: var(--shadow-sm);
-        cursor: pointer;
-        font-size: 1.2rem;
+        position:relative;
+        background:var(--color-surface);
+        width:44px;
+        height:44px;
+        border-radius:50%;
+        display:grid;
+        place-items:center;
+        box-shadow:var(--shadow-sm);
+        cursor:pointer;
+        font-size:1.2rem;
       }
 
       .notif-badge {
-        position: absolute;
-        top: 2px;
-        right: 2px;
-        background: var(--danger);
-        color: white;
-        font-size: 0.72rem;
-        font-weight: 800;
-        width: 18px;
-        height: 18px;
-        border-radius: 50%;
-        display: grid;
-        place-items: center;
+        position:absolute;
+        top:2px;
+        right:2px;
+        background:var(--danger);
+        color:white;
+        font-size:0.72rem;
+        font-weight:800;
+        width:18px;
+        height:18px;
+        border-radius:50%;
+        display:grid;
+        place-items:center;
       }
 
       .user-profile {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        background: #fff;
-        padding: 6px 18px 6px 8px;
-        border-radius: 30px;
-        box-shadow: var(--shadow-sm);
+        display:flex;
+        align-items:center;
+        gap:12px;
+        background:var(--color-surface);
+        padding:6px 18px 6px 8px;
+        border-radius:30px;
+        box-shadow:var(--shadow-sm);
       }
 
       .user-avatar {
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        object-fit: cover;
+        width:40px;
+        height:40px;
+        border-radius:50%;
+        object-fit:cover;
       }
 
       .user-info {
-        display: flex;
-        flex-direction: column;
+        display:flex;
+        flex-direction:column;
       }
 
       .user-name {
-        font-size: 0.95rem;
-        font-weight: 700;
-        color: var(--text-main);
+        font-size:0.95rem;
+        font-weight:700;
+        color:var(--text-main);
       }
 
       .user-role {
-        font-size: 0.78rem;
-        color: var(--text-muted);
+        font-size:0.78rem;
+        color:var(--text-muted);
       }
 
       /* Main Container Card */
       .main-box-container {
-        margin: 0 40px 32px 40px;
-        padding: 32px;
-        background: rgba(255, 255, 255, 0.7);
-        backdrop-filter: blur(10px);
-        border-radius: 24px;
-        border: 1px solid var(--surface-border);
-        box-shadow: var(--shadow-sm);
-        display: flex;
-        flex-direction: column;
-        gap: 28px;
+        margin:0 40px 32px 40px;
+        padding:32px;
+        background:var(--color-surface);
+        backdrop-filter:blur(10px);
+        border-radius:24px;
+        border:1px solid var(--surface-border);
+        box-shadow:var(--shadow-sm);
+        display:flex;
+        flex-direction:column;
+        gap:28px;
       }
 
       .page-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
+        display:flex;
+        justify-content:space-between;
+        align-items:flex-start;
       }
 
       .page-title h1 {
-        font-size: 2rem;
-        font-weight: 800;
-        color: var(--text-main);
+        font-size:2rem;
+        font-weight:800;
+        color:var(--text-main);
       }
 
       .page-title p {
-        color: var(--text-muted);
-        font-size: 1.05rem;
-        margin-top: 4px;
+        color:var(--text-muted);
+        font-size:1.05rem;
+        margin-top:4px;
       }
 
       .action-buttons {
-        display: flex;
-        gap: 12px;
+        display:flex;
+        gap:12px;
       }
 
       .btn-primary {
-        background: var(--primary-teal);
-        color: white;
-        border: none;
-        padding: 12px 24px;
-        border-radius: 12px;
-        font-weight: 700;
-        font-size: 1rem;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        box-shadow: var(--shadow-sm);
+        background:var(--primary-teal);
+        color:white;
+        border:none;
+        padding:12px 24px;
+        border-radius:12px;
+        font-weight:700;
+        font-size:1rem;
+        cursor:pointer;
+        display:flex;
+        align-items:center;
+        gap:8px;
+        box-shadow:var(--shadow-sm);
       }
 
       .btn-secondary {
-        background: #ffffff;
-        color: var(--primary-teal);
-        border: 1px solid var(--surface-border);
-        padding: 12px 24px;
-        border-radius: 12px;
-        font-weight: 700;
-        font-size: 1rem;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        gap: 8px;
+        background:var(--color-surface);
+        color:var(--primary-teal);
+        border:1px solid var(--surface-border);
+        padding:12px 24px;
+        border-radius:12px;
+        font-weight:700;
+        font-size:1rem;
+        cursor:pointer;
+        display:flex;
+        align-items:center;
+        gap:8px;
       }
 
       /* Stat Cards */
       .stats-grid {
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        gap: 18px;
+        display:grid;
+        grid-template-columns:repeat(5, 1fr);
+        gap:18px;
       }
 
       .stat-card {
-        background: var(--surface);
-        border-radius: var(--radius);
-        padding: 20px;
-        border: 1px solid var(--surface-border);
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        box-shadow: var(--shadow-sm);
+        background:var(--surface);
+        border-radius:var(--radius);
+        padding:20px;
+        border:1px solid var(--surface-border);
+        display:flex;
+        align-items:center;
+        gap:16px;
+        box-shadow:var(--shadow-sm);
       }
 
       .stat-icon {
-        width: 48px;
-        height: 48px;
-        border-radius: 14px;
-        display: grid;
-        place-items: center;
-        color: white;
-        font-size: 1.35rem;
+        width:48px;
+        height:48px;
+        border-radius:14px;
+        display:grid;
+        place-items:center;
+        color:white;
+        font-size:1.35rem;
       }
 
       .stat-val {
-        font-size: 1.6rem;
-        font-weight: 800;
+        font-size:1.6rem;
+        font-weight:800;
       }
 
       .stat-lbl {
-        font-size: 0.85rem;
-        color: var(--text-muted);
-        font-weight: 600;
+        font-size:0.85rem;
+        color:var(--text-muted);
+        font-weight:600;
       }
 
       .stat-trend {
-        font-size: 0.8rem;
-        font-weight: 700;
-        margin-top: 2px;
+        font-size:0.8rem;
+        font-weight:700;
+        margin-top:2px;
       }
 
       /* Table Section */
       .table-section {
-        background: var(--surface);
-        border-radius: var(--radius);
-        border: 1px solid var(--surface-border);
-        padding: 24px;
-        box-shadow: var(--shadow-sm);
+        background:var(--surface);
+        border-radius:var(--radius);
+        border:1px solid var(--surface-border);
+        padding:24px;
+        box-shadow:var(--shadow-sm);
       }
 
       .table-toolbar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 20px;
-        border-bottom: 1px solid var(--surface-border);
-        padding-bottom: 16px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        margin-bottom:20px;
+        border-bottom:1px solid var(--surface-border);
+        padding-bottom:16px;
       }
 
       .tabs {
-        display: flex;
-        gap: 20px;
+        display:flex;
+        gap:20px;
       }
 
       .tab {
-        font-size: 0.95rem;
-        font-weight: 600;
-        color: var(--text-muted);
-        cursor: pointer;
-        padding-bottom: 8px;
+        font-size:0.95rem;
+        font-weight:600;
+        color:var(--text-muted);
+        cursor:pointer;
+        padding-bottom:8px;
       }
 
       .tab.active {
-        color: var(--primary-teal);
-        border-bottom: 3px solid var(--primary-teal);
-        font-weight: 700;
+        color:var(--primary-teal);
+        border-bottom:3px solid var(--primary-teal);
+        font-weight:700;
       }
 
       .filter-controls {
-        display: flex;
-        gap: 12px;
+        display:flex;
+        gap:12px;
       }
 
       .search-input-sm {
-        border: 1px solid var(--surface-border);
-        padding: 8px 14px;
-        border-radius: 10px;
-        font-size: 0.9rem;
-        width: 220px;
-        font-family: inherit;
+        border:1px solid var(--surface-border);
+        padding:8px 14px;
+        border-radius:10px;
+        font-size:0.9rem;
+        width:220px;
+        font-family:inherit;
       }
 
       .btn-filter,
       .select-sort {
-        border: 1px solid var(--surface-border);
-        padding: 8px 14px;
-        border-radius: 10px;
-        background: white;
-        font-size: 0.9rem;
-        font-weight: 600;
-        color: var(--text-muted);
-        font-family: inherit;
+        border:1px solid var(--surface-border);
+        padding:8px 14px;
+        border-radius:10px;
+        background:white;
+        font-size:0.9rem;
+        font-weight:600;
+        color:var(--text-muted);
+        font-family:inherit;
       }
 
       /* Table */
       .data-table {
-        width: 100%;
-        border-collapse: collapse;
-        text-align: left;
+        width:100%;
+        border-collapse:collapse;
+        text-align:left;
       }
 
       .data-table th {
-        padding: 12px 16px;
-        font-size: 0.85rem;
-        color: var(--text-muted);
-        border-bottom: 1px solid var(--surface-border);
-        font-weight: 700;
+        padding:12px 16px;
+        font-size:0.85rem;
+        color:var(--text-muted);
+        border-bottom:1px solid var(--surface-border);
+        font-weight:700;
       }
 
       .data-table td {
-        padding: 16px;
-        font-size: 0.95rem;
-        border-bottom: 1px solid var(--surface-border);
-        vertical-align: middle;
+        padding:16px;
+        font-size:0.95rem;
+        border-bottom:1px solid var(--surface-border);
+        vertical-align:middle;
       }
 
       .item-title {
-        display: flex;
-        align-items: center;
-        gap: 12px;
+        display:flex;
+        align-items:center;
+        gap:12px;
       }
 
       .item-icon {
-        width: 36px;
-        height: 36px;
-        border-radius: 10px;
-        display: grid;
-        place-items: center;
-        background: var(--primary-teal);
-        color: white;
-        font-size: 1.1rem;
-        flex-shrink: 0;
+        width:36px;
+        height:36px;
+        border-radius:10px;
+        display:grid;
+        place-items:center;
+        background:var(--primary-teal);
+        color:white;
+        font-size:1.1rem;
+        flex-shrink:0;
       }
 
       .quiz-title-text {
-        font-weight: 700;
-        color: var(--text-main);
+        font-weight:700;
+        color:var(--text-main);
       }
 
       .quiz-subtitle-text {
-        font-size: 0.8rem;
-        color: var(--text-muted);
+        font-size:0.8rem;
+        color:var(--text-muted);
       }
 
       .progress-bar-container {
-        width: 100px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
+        width:100px;
+        display:flex;
+        align-items:center;
+        gap:8px;
       }
 
       .progress-bar {
-        flex: 1;
-        height: 6px;
-        background: #e2e8f0;
-        border-radius: 4px;
-        overflow: hidden;
+        flex:1;
+        height:6px;
+        background:var(--color-tint);
+        border-radius:4px;
+        overflow:hidden;
       }
 
       .progress-fill {
-        height: 100%;
-        border-radius: 4px;
+        height:100%;
+        border-radius:4px;
       }
 
       .badge-status {
-        padding: 4px 12px;
-        border-radius: 8px;
-        font-size: 0.8rem;
-        font-weight: 700;
+        padding:4px 12px;
+        border-radius:8px;
+        font-size:0.8rem;
+        font-weight:700;
       }
 
       .status-published {
-        background: #d1fae5;
-        color: #065f46;
+        background:var(--color-success-bg);
+        color:var(--color-success);
       }
       .status-draft {
-        background: #f1f5f9;
-        color: #475569;
+        background:var(--color-warning-bg);
+        color:var(--color-warning);
       }
       .status-scheduled {
-        background: #fef3c7;
-        color: #92400e;
+        background:var(--color-warning-bg);
+        color:var(--color-warning);
       }
 
       .action-icons {
-        display: flex;
-        gap: 10px;
-        color: var(--text-muted);
-        cursor: pointer;
+        display:flex;
+        gap:10px;
+        color:var(--text-muted);
+        cursor:pointer;
       }
 
       .pagination-bar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-top: 20px;
-        font-size: 0.9rem;
-        color: var(--text-muted);
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        margin-top:20px;
+        font-size:0.9rem;
+        color:var(--text-muted);
       }
 
       .page-controls {
-        display: flex;
-        gap: 6px;
+        display:flex;
+        gap:6px;
       }
 
       .page-btn {
-        width: 36px;
-        height: 36px;
-        border-radius: 10px;
-        border: 1px solid var(--surface-border);
-        background: white;
-        display: grid;
-        place-items: center;
-        cursor: pointer;
-        font-weight: 700;
+        width:36px;
+        height:36px;
+        border-radius:10px;
+        border:1px solid var(--surface-border);
+        background:white;
+        display:grid;
+        place-items:center;
+        cursor:pointer;
+        font-weight:700;
       }
 
       .page-btn.active {
-        background: var(--primary-teal);
-        color: white;
-        border-color: var(--primary-teal);
+        background:var(--primary-teal);
+        color:white;
+        border-color:var(--primary-teal);
       }
 
       /* ── ANALYTICS BOTTOM ROW ── */
       .analytics-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 18px;
+        display:grid;
+        grid-template-columns:1fr 1fr 1fr;
+        gap:18px;
       }
 
       .analytics-card {
-        background: var(--surface);
-        border-radius: var(--radius);
-        padding: 24px;
-        border: 1px solid var(--surface-border);
-        box-shadow: var(--shadow-sm);
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
+        background:var(--surface);
+        border-radius:var(--radius);
+        padding:24px;
+        border:1px solid var(--surface-border);
+        box-shadow:var(--shadow-sm);
+        display:flex;
+        flex-direction:column;
+        justify-content:space-between;
       }
 
       .analytics-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 16px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        margin-bottom:16px;
       }
 
       .analytics-header h4 {
-        font-weight: 800;
-        font-size: 1rem;
+        font-weight:800;
+        font-size:1rem;
       }
 
       .chart-container {
-        position: relative;
-        height: 140px;
-        width: 100%;
+        position:relative;
+        height:140px;
+        width:100%;
       }
 
       /* SVG Performance Wave Chart */
       .wave-chart {
-        width: 100%;
-        height: 100%;
-        overflow: visible;
+        width:100%;
+        height:100%;
+        overflow:visible;
       }
 
       /* Class Performance Bars */
       .class-perf-list {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
+        display:flex;
+        flex-direction:column;
+        gap:12px;
       }
 
       .class-perf-item {
-        display: flex;
-        align-items: center;
-        gap: 12px;
+        display:flex;
+        align-items:center;
+        gap:12px;
       }
 
       .class-icon {
-        width: 32px;
-        height: 32px;
-        border-radius: 8px;
-        display: grid;
-        place-items: center;
-        color: white;
-        font-size: 0.9rem;
+        width:32px;
+        height:32px;
+        border-radius:8px;
+        display:grid;
+        place-items:center;
+        color:white;
+        font-size:0.9rem;
       }
 
       .class-info {
-        flex: 1;
+        flex:1;
       }
 
       .class-name-row {
-        display: flex;
-        justify-content: space-between;
-        font-size: 0.85rem;
-        font-weight: 700;
-        margin-bottom: 4px;
+        display:flex;
+        justify-content:space-between;
+        font-size:0.85rem;
+        font-weight:700;
+        margin-bottom:4px;
       }
 
       .class-score {
-        color: var(--text-muted);
-        font-weight: 600;
+        color:var(--text-muted);
+        font-weight:600;
       }
 
       /* Question Distribution Donut */
       .donut-wrapper {
-        display: flex;
-        align-items: center;
-        justify-content: space-around;
-        gap: 16px;
+        display:flex;
+        align-items:center;
+        justify-content:space-around;
+        gap:16px;
       }
 
       .donut-chart {
-        position: relative;
-        width: 110px;
-        height: 110px;
-        border-radius: 50%;
-        background: conic-gradient(
-          #3b82f6 0% 35%,
-          #38bdf8 35% 80%,
-          #ef4444 80% 100%
-        );
-        display: grid;
-        place-items: center;
-        flex-shrink: 0;
+        position:relative;
+        width:110px;
+        height:110px;
+        border-radius:50%;
+        background: var(--color-tint);
+        display:grid;
+        place-items:center;
+        flex-shrink:0;
       }
 
       .donut-center {
-        width: 75px;
-        height: 75px;
-        background: white;
-        border-radius: 50%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
+        width:75px;
+        height:75px;
+        background:white;
+        border-radius:50%;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        text-align:center;
       }
 
       .donut-total {
-        font-size: 1.1rem;
-        font-weight: 800;
-        line-height: 1;
+        font-size:1.1rem;
+        font-weight:800;
+        line-height:1;
       }
 
       .donut-label {
-        font-size: 0.65rem;
-        color: var(--text-muted);
-        text-transform: uppercase;
-        font-weight: 700;
+        font-size:0.65rem;
+        color:var(--text-muted);
+        text-transform:uppercase;
+        font-weight:700;
       }
 
       .legend-list {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        font-size: 0.82rem;
-        font-weight: 600;
+        display:flex;
+        flex-direction:column;
+        gap:8px;
+        font-size:0.82rem;
+        font-weight:600;
       }
 
       .legend-item {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:12px;
       }
 
       .legend-dot-label {
-        display: flex;
-        align-items: center;
-        gap: 6px;
+        display:flex;
+        align-items:center;
+        gap:6px;
       }
 
       .dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
+        width:8px;
+        height:8px;
+        border-radius:50%;
       }
 
-      @media (max-width: 1200px) {
+      @media (max-width:1200px) {
         .stats-grid {
-          grid-template-columns: repeat(3, 1fr);
+          grid-template-columns:repeat(3, 1fr);
         }
         .analytics-grid {
-          grid-template-columns: 1fr;
+          grid-template-columns:1fr;
         }
       }
 
-      @media (max-width: 768px) {
+      @media (max-width:768px) {
         .sidebar {
-          display: none;
+          display:none;
         }
         .main-wrapper {
-          margin-left: 0;
-          width: 100%;
+          margin-left:0;
+          width:100%;
         }
         .main-box-container {
-          margin: 0 16px 20px 16px;
-          padding: 20px;
+          margin:0 16px 20px 16px;
+          padding:20px;
         }
         .stats-grid {
-          grid-template-columns: 1fr;
+          grid-template-columns:1fr;
         }
       }
     </style>
@@ -798,43 +806,43 @@
         <!-- METRICS ARE KEPT FOR EXISTING DATA SUPPORT -->
         <div class="stats-grid">
           <div class="stat-card">
-            <div class="stat-icon" style="background: #8b5cf6">[[icon:file-text]]</div>
+            <div class="stat-icon" style="background:var(--color-tint)">[[icon:file-text]]</div>
             <div>
               <div class="stat-val" id="quizTotal">0</div>
               <div class="stat-lbl">Total Quizzes</div>
-              <div class="stat-trend" style="color: #8b5cf6">+2 this week</div>
+              <div class="stat-trend" style="color:var(--color-primary)">+2 this week</div>
             </div>
           </div>
           <div class="stat-card">
-            <div class="stat-icon" style="background: #3b82f6">[[icon:rocket]]</div>
+            <div class="stat-icon" style="background:var(--color-tint)">[[icon:rocket]]</div>
             <div>
               <div class="stat-val" id="quizPublished">0</div>
               <div class="stat-lbl">Published</div>
-              <div class="stat-trend" style="color: #3b82f6">+2 this week</div>
+              <div class="stat-trend" style="color:var(--color-primary)">+2 this week</div>
             </div>
           </div>
           <div class="stat-card">
-            <div class="stat-icon" style="background: #10b981">[[icon:pencil]]</div>
+            <div class="stat-icon" style="background:var(--color-tint)">[[icon:pencil]]</div>
             <div>
               <div class="stat-val" id="quizDrafts">0</div>
               <div class="stat-lbl">Drafts</div>
-              <div class="stat-trend" style="color: #10b981">+1 this week</div>
+              <div class="stat-trend" style="color:var(--color-primary)">+1 this week</div>
             </div>
           </div>
           <div class="stat-card">
-            <div class="stat-icon" style="background: #f59e0b">[[icon:chart-column]]</div>
+            <div class="stat-icon" style="background:var(--color-tint)">[[icon:chart-column]]</div>
             <div>
               <div class="stat-val" id="quizResponses">0</div>
               <div class="stat-lbl">Total Responses</div>
-              <div class="stat-trend" style="color: #f59e0b">+28 this week</div>
+              <div class="stat-trend" style="color:var(--color-primary)">+28 this week</div>
             </div>
           </div>
           <div class="stat-card">
-            <div class="stat-icon" style="background: #0ea5e9">[[icon:chart-column]]</div>
+            <div class="stat-icon" style="background:var(--color-tint)">[[icon:chart-column]]</div>
             <div>
               <div class="stat-val" id="quizAverage">0%</div>
               <div class="stat-lbl">Average Score</div>
-              <div class="stat-trend" style="color: #0ea5e9">+5% this week</div>
+              <div class="stat-trend" style="color:var(--color-primary)">+5% this week</div>
             </div>
           </div>
         </div>
@@ -878,7 +886,7 @@
               <tr>
                 <td>
                   <div class="item-title">
-                    <div class="item-icon" style="background: var(--primary-teal)">[[icon:atom]]</div>
+                    <div class="item-icon" style="background:var(--primary-teal)">[[icon:atom]]</div>
                     <div>
                       <div class="quiz-title-text">Electrostatics - Quiz 1</div>
                       <div class="quiz-subtitle-text">
@@ -893,13 +901,13 @@
                 <td>28</td>
                 <td>
                   <div class="progress-bar-container">
-                    <span style="font-weight: 700; font-size: 0.85rem"
+                    <span style="font-weight:700; font-size:0.85rem"
                       >78%</span
                     >
                     <div class="progress-bar">
                       <div
                         class="progress-fill"
-                        style="width: 78%; background: var(--primary-teal)"
+                        style="width:78%; background:var(--primary-teal)"
                       ></div>
                     </div>
                   </div>
@@ -908,7 +916,7 @@
                   <span class="badge-status status-published">Published</span>
                 </td>
                 <td>
-                  16 May 2025 <br /><small style="color: var(--text-muted)"
+                  16 May 2025 <br /><small style="color:var(--text-muted)"
                     >10:30 AM</small
                   >
                 </td>
@@ -917,7 +925,7 @@
               <tr>
                 <td>
                   <div class="item-title">
-                    <div class="item-icon" style="background: #10b981">[[icon:flask-conical]]</div>
+                    <div class="item-icon" style="background:var(--color-tint)">[[icon:flask-conical]]</div>
                     <div>
                       <div class="quiz-title-text">Chemical Bonding Basics</div>
                       <div class="quiz-subtitle-text">
@@ -932,13 +940,13 @@
                 <td>30</td>
                 <td>
                   <div class="progress-bar-container">
-                    <span style="font-weight: 700; font-size: 0.85rem"
+                    <span style="font-weight:700; font-size:0.85rem"
                       >72%</span
                     >
                     <div class="progress-bar">
                       <div
                         class="progress-fill"
-                        style="width: 72%; background: #10b981"
+                        style="width:72%; background:var(--color-tint)"
                       ></div>
                     </div>
                   </div>
@@ -947,7 +955,7 @@
                   <span class="badge-status status-published">Published</span>
                 </td>
                 <td>
-                  15 May 2025 <br /><small style="color: var(--text-muted)"
+                  15 May 2025 <br /><small style="color:var(--text-muted)"
                     >02:15 PM</small
                   >
                 </td>
@@ -956,7 +964,7 @@
               <tr>
                 <td>
                   <div class="item-title">
-                    <div class="item-icon" style="background: #f59e0b">[[icon:ruler]]</div>
+                    <div class="item-icon" style="background:var(--color-tint)">[[icon:ruler]]</div>
                     <div>
                       <div class="quiz-title-text">
                         Integration - Practice Quiz
@@ -973,20 +981,20 @@
                 <td>25</td>
                 <td>
                   <div class="progress-bar-container">
-                    <span style="font-weight: 700; font-size: 0.85rem"
+                    <span style="font-weight:700; font-size:0.85rem"
                       >65%</span
                     >
                     <div class="progress-bar">
                       <div
                         class="progress-fill"
-                        style="width: 65%; background: #f59e0b"
+                        style="width:65%; background:var(--color-tint)"
                       ></div>
                     </div>
                   </div>
                 </td>
                 <td><span class="badge-status status-draft">Draft</span></td>
                 <td>
-                  14 May 2025 <br /><small style="color: var(--text-muted)"
+                  14 May 2025 <br /><small style="color:var(--text-muted)"
                     >11:20 AM</small
                   >
                 </td>
@@ -995,7 +1003,7 @@
               <tr>
                 <td>
                   <div class="item-title">
-                    <div class="item-icon" style="background: #0ea5e9">[[icon:book-open]]</div>
+                    <div class="item-icon" style="background:var(--color-tint)">[[icon:book-open]]</div>
                     <div>
                       <div class="quiz-title-text">English Grammar - Quiz</div>
                       <div class="quiz-subtitle-text">
@@ -1010,13 +1018,13 @@
                 <td>32</td>
                 <td>
                   <div class="progress-bar-container">
-                    <span style="font-weight: 700; font-size: 0.85rem"
+                    <span style="font-weight:700; font-size:0.85rem"
                       >80%</span
                     >
                     <div class="progress-bar">
                       <div
                         class="progress-fill"
-                        style="width: 80%; background: #0ea5e9"
+                        style="width:80%; background:var(--color-tint)"
                       ></div>
                     </div>
                   </div>
@@ -1025,7 +1033,7 @@
                   <span class="badge-status status-published">Published</span>
                 </td>
                 <td>
-                  13 May 2025 <br /><small style="color: var(--text-muted)"
+                  13 May 2025 <br /><small style="color:var(--text-muted)"
                     >09:45 AM</small
                   >
                 </td>
@@ -1034,7 +1042,7 @@
               <tr>
                 <td>
                   <div class="item-title">
-                    <div class="item-icon" style="background: #ef4444">[[icon:circle-help]]</div>
+                    <div class="item-icon" style="background:var(--color-tint)">[[icon:circle-help]]</div>
                     <div>
                       <div class="quiz-title-text">Chapter 1 Quiz - Number</div>
                       <div class="quiz-subtitle-text">Number System</div>
@@ -1047,13 +1055,13 @@
                 <td>20</td>
                 <td>
                   <div class="progress-bar-container">
-                    <span style="font-weight: 700; font-size: 0.85rem"
+                    <span style="font-weight:700; font-size:0.85rem"
                       >68%</span
                     >
                     <div class="progress-bar">
                       <div
                         class="progress-fill"
-                        style="width: 68%; background: #ef4444"
+                        style="width:68%; background:var(--color-tint)"
                       ></div>
                     </div>
                   </div>
@@ -1062,7 +1070,7 @@
                   <span class="badge-status status-published">Published</span>
                 </td>
                 <td>
-                  12 May 2025 <br /><small style="color: var(--text-muted)"
+                  12 May 2025 <br /><small style="color:var(--text-muted)"
                     >04:30 PM</small
                   >
                 </td>
@@ -1071,7 +1079,7 @@
               <tr>
                 <td>
                   <div class="item-title">
-                    <div class="item-icon" style="background: #8b5cf6">[[icon:timer]]</div>
+                    <div class="item-icon" style="background:var(--color-tint)">[[icon:timer]]</div>
                     <div>
                       <div class="quiz-title-text">Physics - Motion Quiz</div>
                       <div class="quiz-subtitle-text">
@@ -1086,13 +1094,13 @@
                 <td>27</td>
                 <td>
                   <div class="progress-bar-container">
-                    <span style="font-weight: 700; font-size: 0.85rem"
+                    <span style="font-weight:700; font-size:0.85rem"
                       >74%</span
                     >
                     <div class="progress-bar">
                       <div
                         class="progress-fill"
-                        style="width: 74%; background: #8b5cf6"
+                        style="width:74%; background:var(--color-tint)"
                       ></div>
                     </div>
                   </div>
@@ -1101,7 +1109,7 @@
                   <span class="badge-status status-scheduled">Scheduled</span>
                 </td>
                 <td>
-                  18 May 2025 <br /><small style="color: var(--text-muted)"
+                  18 May 2025 <br /><small style="color:var(--text-muted)"
                     >10:00 AM</small
                   >
                 </td>
@@ -1125,22 +1133,22 @@
               <h4>Quiz Performance Overview</h4>
               <select
                 class="select-sort"
-                style="padding: 4px 8px; font-size: 0.8rem"
+                style="padding:4px 8px; font-size:0.8rem"
               >
                 <option>This Week</option>
               </select>
             </div>
             <div>
-              <div style="font-size: 0.8rem; color: var(--text-muted)">
+              <div style="font-size:0.8rem; color:var(--text-muted)">
                 Average Score
               </div>
-              <div style="font-size: 1.5rem; font-weight: 800">72%</div>
+              <div style="font-size:1.5rem; font-weight:800">72%</div>
               <div
                 style="
-                  font-size: 0.78rem;
-                  color: #10b981;
-                  font-weight: 700;
-                  margin-bottom: 8px;
+                  font-size:0.78rem;
+                  color:var(--color-primary);
+                  font-weight:700;
+                  margin-bottom:8px;
                 "
               >
                 +5% from last week
@@ -1154,8 +1162,8 @@
               >
                 <defs>
                   <linearGradient id="grad" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.4" />
-                    <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0" />
+                    <stop offset="0%" stop-color="#166534" stop-opacity="0.4" />
+                    <stop offset="100%" stop-color="#4D8B63" stop-opacity="0" />
                   </linearGradient>
                 </defs>
                 <path
@@ -1165,7 +1173,7 @@
                 <path
                   d="M 0 70 Q 50 80, 100 50 T 200 40 T 300 10"
                   fill="none"
-                  stroke="#8b5cf6"
+                  stroke="#166534"
                   stroke-width="3"
                 />
               </svg>
@@ -1179,17 +1187,17 @@
               <a
                 href="#"
                 style="
-                  font-size: 0.8rem;
-                  color: var(--primary-teal);
-                  text-decoration: none;
-                  font-weight: 700;
+                  font-size:0.8rem;
+                  color:var(--primary-teal);
+                  text-decoration:none;
+                  font-weight:700;
                 "
                 >View all</a
               >
             </div>
             <div class="class-perf-list">
               <div class="class-perf-item">
-                <div class="class-icon" style="background: #8b5cf6">[[icon:atom]]</div>
+                <div class="class-icon" style="background:var(--color-tint)">[[icon:atom]]</div>
                 <div class="class-info">
                   <div class="class-name-row">
                     <span>Class 12 Science</span>
@@ -1198,13 +1206,13 @@
                   <div class="progress-bar">
                     <div
                       class="progress-fill"
-                      style="width: 82%; background: #8b5cf6"
+                      style="width:82%; background:var(--color-tint)"
                     ></div>
                   </div>
                 </div>
               </div>
               <div class="class-perf-item">
-                <div class="class-icon" style="background: #3b82f6">[[icon:book-open]]</div>
+                <div class="class-icon" style="background:var(--color-tint)">[[icon:book-open]]</div>
                 <div class="class-info">
                   <div class="class-name-row">
                     <span>Class 10</span>
@@ -1213,13 +1221,13 @@
                   <div class="progress-bar">
                     <div
                       class="progress-fill"
-                      style="width: 75%; background: #3b82f6"
+                      style="width:75%; background:var(--color-tint)"
                     ></div>
                   </div>
                 </div>
               </div>
               <div class="class-perf-item">
-                <div class="class-icon" style="background: #10b981">[[icon:flask-conical]]</div>
+                <div class="class-icon" style="background:var(--color-tint)">[[icon:flask-conical]]</div>
                 <div class="class-info">
                   <div class="class-name-row">
                     <span>Class 11</span>
@@ -1228,13 +1236,13 @@
                   <div class="progress-bar">
                     <div
                       class="progress-fill"
-                      style="width: 70%; background: #10b981"
+                      style="width:70%; background:var(--color-tint)"
                     ></div>
                   </div>
                 </div>
               </div>
               <div class="class-perf-item">
-                <div class="class-icon" style="background: #f59e0b">[[icon:ruler]]</div>
+                <div class="class-icon" style="background:var(--color-tint)">[[icon:ruler]]</div>
                 <div class="class-info">
                   <div class="class-name-row">
                     <span>Class 9</span>
@@ -1243,7 +1251,7 @@
                   <div class="progress-bar">
                     <div
                       class="progress-fill"
-                      style="width: 62%; background: #f59e0b"
+                      style="width:62%; background:var(--color-tint)"
                     ></div>
                   </div>
                 </div>
@@ -1266,32 +1274,32 @@
               <div class="legend-list">
                 <div class="legend-item">
                   <div class="legend-dot-label">
-                    <span class="dot" style="background: #3b82f6"></span> Easy
+                    <span class="dot" style="background:var(--color-tint)"></span> Easy
                   </div>
                   <span>35% (85)</span>
                 </div>
                 <div class="legend-item">
                   <div class="legend-dot-label">
-                    <span class="dot" style="background: #38bdf8"></span> Medium
+                    <span class="dot" style="background:var(--color-tint)"></span> Medium
                   </div>
                   <span>45% (109)</span>
                 </div>
                 <div class="legend-item">
                   <div class="legend-dot-label">
-                    <span class="dot" style="background: #ef4444"></span> Hard
+                    <span class="dot" style="background:var(--color-tint)"></span> Hard
                   </div>
                   <span>20% (49)</span>
                 </div>
               </div>
             </div>
-            <div style="text-align: right; margin-top: 12px">
+            <div style="text-align:right; margin-top:12px">
               <a
                 href="#"
                 style="
-                  font-size: 0.8rem;
-                  color: var(--primary-teal);
-                  text-decoration: none;
-                  font-weight: 700;
+                  font-size:0.8rem;
+                  color:var(--primary-teal);
+                  text-decoration:none;
+                  font-weight:700;
                 "
                 >View Details →</a
               >

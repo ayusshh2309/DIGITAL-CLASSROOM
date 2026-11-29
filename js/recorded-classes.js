@@ -24,7 +24,7 @@
       "<": "&lt;",
       ">": "&gt;",
       '"': "&quot;",
-      "'": "&#039;",
+      "'": "&var(--color-primary);",
     })[character]);
   }
 
@@ -368,7 +368,7 @@
       ? ` · ${escapeHTML(recording.stream.replace(/[_-]+/g, " "))}`
       : "";
     const canWatch = recording.status === "available";
-    const tone = ["purple", "blue", "green", "orange", "pink", "teal"][index % 6];
+    const tone = "forest";
     const date = recording.classDate ? formatDate(recording.classDate) : "Date not provided";
     return `<article class="recording-card" data-recording-card="${escapeHTML(recording.id)}">
       <div class="recording-art art-${tone}">

@@ -299,14 +299,14 @@
     const label = document.getElementById("averageProgressLabel");
     if (average === null) {
       chart.dataset.label = "—";
-      chart.style.background = "conic-gradient(#cbd5e1 0% 100%)";
+      chart.style.background = "conic-gradient(#E9E4D4 0% 100%)";
       chart.setAttribute("aria-label", "Average progress unavailable: no released assessment data.");
       label.textContent = "No released assessment data";
       return;
     }
     const percentage = Math.round(average);
     chart.dataset.label = `${percentage}%`;
-    chart.style.background = `conic-gradient(#00818a 0% ${percentage}%, #cbd5e1 ${percentage}% 100%)`;
+    chart.style.background = `conic-gradient(#166534 0% ${percentage}%, #E9E4D4 ${percentage}% 100%)`;
     chart.setAttribute("aria-label", `Average student assessment score: ${percentage} percent.`);
     label.textContent = "Based on released assessments";
   }

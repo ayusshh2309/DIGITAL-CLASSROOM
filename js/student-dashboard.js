@@ -296,31 +296,31 @@
     const extension = fileName.match(/\.([a-z0-9]+)$/)?.[1] || "";
     if (type === "video" || mimeType.startsWith("video/") ||
       ["mp4", "webm", "mov", "m4v", "avi", "mkv"].includes(extension)) {
-      return { label: "Video", icon: "fa-file-video", color: "material-purple" };
+      return { label: "Video", icon: "fa-file-video", color: "material-forest" };
     }
     if (type === "pdf" || mimeType === "application/pdf" || extension === "pdf") {
-      return { label: "PDF", icon: "fa-file-pdf", color: "material-red" };
+      return { label: "PDF", icon: "fa-file-pdf", color: "material-forest" };
     }
     if (["photo", "image"].includes(type) || mimeType.startsWith("image/") ||
       ["jpg", "jpeg", "png", "gif", "webp", "svg", "bmp", "tif", "tiff"].includes(extension)) {
-      return { label: "Image", icon: "fa-file-image", color: "material-green" };
+      return { label: "Image", icon: "fa-file-image", color: "material-forest" };
     }
     if (["presentation", "ppt", "pptx"].includes(type) ||
       ["application/vnd.ms-powerpoint", "application/vnd.openxmlformats-officedocument.presentationml.presentation"].includes(mimeType) ||
       ["ppt", "pptx"].includes(extension)) {
-      return { label: "Presentation", icon: "fa-file-powerpoint", color: "material-orange" };
+      return { label: "Presentation", icon: "fa-file-powerpoint", color: "material-forest" };
     }
     if (["spreadsheet", "excel", "xls", "xlsx"].includes(type) ||
       ["application/vnd.ms-excel", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"].includes(mimeType) ||
       ["xls", "xlsx", "csv"].includes(extension)) {
-      return { label: "Spreadsheet", icon: "fa-file-excel", color: "material-green" };
+      return { label: "Spreadsheet", icon: "fa-file-excel", color: "material-forest" };
     }
     if (["document", "doc", "docx"].includes(type) ||
       ["application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"].includes(mimeType) ||
       ["doc", "docx"].includes(extension)) {
-      return { label: "Document", icon: "fa-file-word", color: "material-blue" };
+      return { label: "Document", icon: "fa-file-word", color: "material-forest" };
     }
-    return { label: "Document", icon: "fa-file-lines", color: "material-blue" };
+    return { label: "Document", icon: "fa-file-lines", color: "material-forest" };
   }
 
   function renderMaterials() {

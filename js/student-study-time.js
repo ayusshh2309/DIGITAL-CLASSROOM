@@ -32,7 +32,7 @@
   };
 
   const $ = (id) => document.getElementById(id);
-  const subjectColors = ["purple", "green", "orange", "blue", "pink"];
+  const subjectColors = ["forest", "forest-light", "forest-soft"];
 
   function showStatus(message, isError = false) {
     const status = $("studyTimeStatus");
@@ -149,7 +149,7 @@
       "<": "&lt;",
       ">": "&gt;",
       '"': "&quot;",
-      "'": "&#039;",
+      "'": "&var(--color-primary);",
     })[character]);
   }
 
@@ -254,7 +254,7 @@
     $("goalRemaining").textContent = remaining ? formatDuration(remaining) : "Goal reached";
     const degrees = percent * 3.6;
     $("circleProgress").style.background =
-      `conic-gradient(#603ce7 0deg ${degrees}deg, #e9e5fa ${degrees}deg 360deg)`;
+      `conic-gradient(var(--color-tint) 0deg ${degrees}deg, var(--color-tint) ${degrees}deg 360deg)`;
 
     const dailyTotals = allDailyTotals();
     let streak = 0;

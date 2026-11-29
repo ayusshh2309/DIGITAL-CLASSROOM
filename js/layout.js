@@ -82,7 +82,7 @@
             panel = document.createElement("main");
             panel.id = "teacherValidationError";
             panel.setAttribute("role", "alert");
-            panel.style.cssText = "position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;gap:14px;padding:24px;background:#f8fafc;color:#172638;font:16px/1.5 sans-serif;visibility:visible;text-align:center";
+            panel.style.cssText = "position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;gap:14px;padding:24px;background:var(--color-surface);color:var(--color-primary);font:16px/1.5 sans-serif;visibility:visible;text-align:center";
             const heading = document.createElement("h1");
             heading.textContent = "Unable to verify your teacher account";
             const message = document.createElement("p");
@@ -90,7 +90,7 @@
             const retryButton = document.createElement("button");
             retryButton.type = "button";
             retryButton.textContent = "Retry";
-            retryButton.style.cssText = "justify-self:center;padding:10px 18px;border:0;border-radius:6px;background:#00818a;color:#fff;font:inherit;font-weight:700;cursor:pointer";
+            retryButton.style.cssText = "justify-self:center;padding:10px 18px;border:0;border-radius:6px;background:var(--color-primary);color:var(--color-surface);font:inherit;font-weight:700;cursor:pointer";
             retryButton.addEventListener("click", () => {
               panel.remove();
               void validateAndContinue();

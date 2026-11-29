@@ -51,7 +51,7 @@
       "<": "&lt;",
       ">": "&gt;",
       '"': "&quot;",
-      "'": "&#039;",
+      "'": "&var(--color-primary);",
     })[character]);
   }
 
@@ -112,11 +112,11 @@
 
   function colorFor(subject) {
     const value = normalize(subject);
-    if (value.includes("physics")) return "purple";
-    if (value.includes("chemistry")) return "green";
-    if (value.includes("math") || value.includes("account")) return "orange";
-    if (value.includes("english")) return "blue";
-    return "blue";
+    if (value.includes("physics")) return "forest";
+    if (value.includes("chemistry")) return "forest";
+    if (value.includes("math") || value.includes("account")) return "forest";
+    if (value.includes("english")) return "forest";
+    return "forest";
   }
 
   function filteredNotes() {
@@ -194,7 +194,7 @@
           <span class="recent-info"><span class="recent-title">${escape(note.title || "Untitled Note")}</span><span class="recent-meta">${escape(note.subject_name)} • ${escape(formatDate(noteDate(note)))}</span></span>
         </button>`;
       }).join("")
-      : '<p style="font-size:11px;color:#74819a">No recent notes.</p>';
+      : '<p style="font-size:11px;color:var(--color-text)">No recent notes.</p>';
   }
 
   function renderSubjects() {
@@ -216,9 +216,9 @@
     $("subjectProgress").innerHTML = subjects.length
       ? subjects.map((subject) => `<button class="subject-progress subject-filter-button" type="button" data-subject="${escape(subject.id)}" aria-label="Filter by ${escape(subject.name)}">
           <span class="subject-row"><span>${escape(subject.name)}</span><span>${subject.count}</span></span>
-          <span class="progress-track"><span class="progress-bar" style="display:block;width:${Math.round((subject.count / maximum) * 100)}%;background:#5b35df"></span></span>
+          <span class="progress-track"><span class="progress-bar" style="display:block;width:${Math.round((subject.count / maximum) * 100)}%;background:var(--color-tint)"></span></span>
         </button>`).join("")
-      : '<p style="font-size:11px;color:#74819a">No subject data available.</p>';
+      : '<p style="font-size:11px;color:var(--color-text)">No subject data available.</p>';
   }
 
   function renderRegistrationContext() {
@@ -292,8 +292,8 @@
       ? "No student profile is linked to this account. Contact your school administrator."
       : error?.message || "We could not load your authorized study materials. Please try again.";
     $("notesGrid").innerHTML = `<div class="empty-state"><div class="empty-icon"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i></div><h3>Notes could not be loaded</h3><p>${escape(message)}</p><button class="note-btn view-btn" type="button" id="retryNotesInline">Try again</button></div>`;
-    $("recentNotesList").innerHTML = '<p style="font-size:11px;color:#74819a">Notes are unavailable.</p>';
-    $("subjectProgress").innerHTML = '<p style="font-size:11px;color:#74819a">Notes are unavailable.</p>';
+    $("recentNotesList").innerHTML = '<p style="font-size:11px;color:var(--color-text)">Notes are unavailable.</p>';
+    $("subjectProgress").innerHTML = '<p style="font-size:11px;color:var(--color-text)">Notes are unavailable.</p>';
     $("totalNotes").textContent = "—";
     $("subjectsCovered").textContent = "—";
     $("recentNotes").textContent = "—";

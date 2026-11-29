@@ -48,7 +48,7 @@
       "<": "&lt;",
       ">": "&gt;",
       '"': "&quot;",
-      "'": "&#039;",
+      "'": "&var(--color-primary);",
     })[character]);
   }
 
@@ -243,14 +243,14 @@
 
   function colorFor(subject) {
     const value = normalize(subject);
-    if (value.includes("chem")) return "green";
-    if (value.includes("math") || value.includes("account")) return "orange";
-    if (value.includes("english")) return "blue";
-    if (value.includes("physical")) return "pink";
-    if (value.includes("social") || value.includes("geography")) return "teal";
-    if (value.includes("computer")) return "purple";
-    if (value.includes("sanskrit") || value.includes("art")) return "yellow";
-    return "purple";
+    if (value.includes("chem")) return "forest";
+    if (value.includes("math") || value.includes("account")) return "forest";
+    if (value.includes("english")) return "forest";
+    if (value.includes("physical")) return "forest";
+    if (value.includes("social") || value.includes("geography")) return "forest";
+    if (value.includes("computer")) return "forest";
+    if (value.includes("sanskrit") || value.includes("art")) return "forest";
+    return "forest";
   }
 
   function subjectIcon(subject) {
@@ -360,7 +360,7 @@
       card.tabIndex = 0;
       card.setAttribute("aria-label", `Play ${video.title || "video"}`);
       card.innerHTML = `<div class="thumbnail">
-          <i class="fa-solid fa-video" style="color:white;font-size:30px" aria-hidden="true"></i>
+          <i class="fa-solid fa-video" style="color:#FFFFFF;font-size:30px" aria-hidden="true"></i>
           <button class="play-button" type="button" data-watch="${id}" aria-label="Play video">
             <i class="fa-solid fa-play"></i>
           </button>
