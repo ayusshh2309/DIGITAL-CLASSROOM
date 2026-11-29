@@ -10,33 +10,35 @@
     const style = document.createElement("style");
     style.id = "profilePhotoPickerStyles";
     style.textContent = `
-      .profile-photo-picker { display: block; width: 100%; min-width: 0; min-height: 150px; box-sizing: border-box; padding: 18px; border: 1px solid #e2e8f0; border-radius: 14px; container-type: inline-size; }
+      .profile-photo-picker { display: block; width: 100%; min-width: 0; min-height: 150px; box-sizing: border-box; padding: 18px; border: 1px solid var(--color-border); border-radius: 14px; container-type: inline-size; }
       .profile-photo-content { display: grid; grid-template-columns: 100px minmax(160px, 1fr) minmax(0, 340px); align-items: center; gap: 16px 20px; width: 100%; min-width: 0; box-sizing: border-box; }
       .profile-photo-info { width: 100%; min-width: 0; writing-mode: horizontal-tb; word-break: normal; overflow-wrap: break-word; white-space: normal; }
       .profile-photo-info h4, .profile-photo-info p { writing-mode: horizontal-tb; word-break: normal; overflow-wrap: break-word; white-space: normal; }
-      .profile-photo-info h4 { margin: 0 0 6px; color: #172554; font-size: 1rem; font-weight: 750; }
-      .profile-photo-preview { position: relative; width: 100px; height: 100px; min-width: 100px; min-height: 100px; box-sizing: border-box; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #f1f5f9; border: 1px solid #dbe3ee; color: #64748b; font-size: 2rem; }
+      .profile-photo-info h4 { margin: 0 0 6px; color: var(--color-text); font-size: 1rem; font-weight: 750; }
+      .profile-photo-preview { position: relative; width: 100px; height: 100px; min-width: 100px; min-height: 100px; box-sizing: border-box; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-text-muted); font-size: 2rem; }
       .profile-photo-preview img:not([hidden]) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
       .profile-photo-preview [hidden] { display: none !important; }
       .profile-photo-preview.has-photo > :not(img) { display: none !important; }
-      .profile-photo-preview.has-photo { border-radius: 14px; background: #fff; }
+      .profile-photo-preview.has-photo { border-radius: 50%; background: #fff; border: 2px solid var(--color-primary); }
       .profile-photo-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px; min-width: 0; max-width: 100%; }
-      .profile-photo-actions button { min-width: 140px; min-height: 56px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #6b55ff; border-radius: 12px; background: #fff; color: #5538ee; padding: 12px 14px; font: inherit; font-size: .95rem; font-weight: 700; white-space: nowrap; cursor: pointer; }
-      .profile-photo-actions button:first-of-type { border-color: #5538ee; background: #5538ee; color: #fff; }
-      .profile-photo-actions button:hover { border-color: #5538ee; color: #5538ee; }
-      .profile-photo-actions button:first-of-type:hover { background: #4930dd; color: #fff; }
+      .profile-photo-actions button { min-width: 140px; min-height: 56px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--color-primary); border-radius: 12px; background: #fff; color: var(--color-primary); padding: 12px 14px; font: inherit; font-size: .95rem; font-weight: 700; white-space: nowrap; cursor: pointer; }
+      .profile-photo-actions button:first-of-type { border-color: var(--color-primary); background: var(--color-primary); color: #fff; }
+      .profile-photo-actions button:hover { border-color: var(--color-primary); color: var(--color-primary); }
+      .profile-photo-actions button:first-of-type:hover { background: var(--color-primary-hover); color: #fff; }
+      .profile-photo-actions button:not(:first-of-type):hover { background: var(--color-tint); }
+      .profile-photo-actions button:disabled { border-color: #CFC8B2; background: var(--color-tint-hover); color: rgba(28, 25, 23, 0.6); cursor: not-allowed; }
       .profile-photo-actions svg { width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; }
       .profile-photo-actions button[hidden], .profile-photo-preview img[hidden] { display: none; }
-      .profile-photo-actions-divider { width: 1px; height: 54px; flex: 0 0 1px; background: #d7d9ed; }
-      .profile-photo-instruction, .profile-photo-status { color: #64748b; font-size: .82rem; line-height: 1.45; }
-      .profile-photo-error { color: #b42318; font-size: .84rem; }
+      .profile-photo-actions-divider { width: 1px; height: 54px; flex: 0 0 1px; background: var(--color-border); }
+      .profile-photo-instruction, .profile-photo-status { color: var(--color-text-muted); font-size: .82rem; line-height: 1.45; }
+      .profile-photo-error { color: var(--color-danger); font-size: .84rem; }
       .profile-photo-content:has(#removeProfilePhotoButton:not([hidden])) { grid-template-columns: 100px minmax(160px, 1fr) minmax(0, 340px); column-gap: 18px; row-gap: 14px; }
       .profile-photo-content:has(#removeProfilePhotoButton:not([hidden])) .profile-photo-actions { grid-column: 3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; gap: 8px; width: 100%; }
       .profile-photo-content:has(#removeProfilePhotoButton:not([hidden])) .profile-photo-actions-divider { display: none; }
       .profile-photo-content:has(#removeProfilePhotoButton:not([hidden])) .profile-photo-actions button { width: 100%; min-width: 0; min-height: 48px; padding: 9px 8px; font-size: .82rem; }
       .profile-photo-content:has(#removeProfilePhotoButton:not([hidden])) .profile-photo-actions button svg { width: 17px; height: 17px; margin-right: 5px; }
-      .profile-photo-content:has(#removeProfilePhotoButton:not([hidden])) #removeProfilePhotoButton { grid-column: 1 / -1; border-color: #e2e8f0; color: #64748b; background: #fff; box-shadow: none; }
-      .profile-photo-content:has(#removeProfilePhotoButton:not([hidden])) #removeProfilePhotoButton:hover { border-color: #f0b4b4; color: #b42318; background: #fff8f8; }
+      .profile-photo-content:has(#removeProfilePhotoButton:not([hidden])) #removeProfilePhotoButton { grid-column: 1 / -1; border-color: var(--color-border); color: var(--color-text-muted); background: #fff; box-shadow: none; }
+      .profile-photo-content:has(#removeProfilePhotoButton:not([hidden])) #removeProfilePhotoButton:hover { border-color: var(--color-danger); color: var(--color-danger); background: var(--color-danger-bg); }
       @container (max-width: 680px) {
         .profile-photo-content { grid-template-columns: 100px minmax(0, 1fr); }
         .profile-photo-actions { grid-column: 1 / -1; justify-content: flex-start; }
@@ -55,14 +57,15 @@
         .profile-photo-content:has(#removeProfilePhotoButton:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
         .profile-photo-content:has(#removeProfilePhotoButton:not([hidden])) .profile-photo-actions { grid-column: 1; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); }
       }
-      .profile-camera-backdrop { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 18px; background: rgba(15, 23, 42, .65); }
-      .profile-camera-dialog { width: min(100%, 520px); padding: 20px; border-radius: 16px; background: white; box-shadow: 0 24px 70px rgba(0,0,0,.25); }
-      .profile-camera-dialog h2 { margin: 0 0 14px; color: #0f172a; font-family: inherit; font-size: 1.1rem; line-height: 1.3; font-weight: 700; }
-      .profile-camera-frame { min-height: 200px; overflow: hidden; display: grid; place-items: center; border-radius: 12px; background: #0f172a; }
+      .profile-camera-backdrop { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 18px; background: rgba(28, 25, 23, 0.65); }
+      .profile-camera-dialog { width: min(100%, 520px); padding: 20px; border-radius: 16px; background: white; box-shadow: 0 24px 70px rgba(28, 25, 23, 0.25); }
+      .profile-camera-dialog h2 { margin: 0 0 14px; color: var(--color-text); font-family: inherit; font-size: 1.1rem; line-height: 1.3; font-weight: 700; }
+      .profile-camera-frame { min-height: 200px; overflow: hidden; display: grid; place-items: center; border-radius: 12px; background: var(--color-text); }
       .profile-camera-frame video, .profile-camera-frame img { display: block; width: 100%; max-height: 60vh; object-fit: contain; }
       .profile-camera-controls { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 14px; }
-      .profile-camera-controls button { border: 1px solid #d0d5dd; border-radius: 8px; background: white; color: #344054; padding: 9px 14px; font: inherit; font-weight: 600; cursor: pointer; }
-      .profile-camera-controls .profile-camera-primary { border-color: #5538ee; background: #5538ee; color: white; }
+      .profile-camera-controls button { border: 1px solid var(--color-border-strong); border-radius: 8px; background: white; color: var(--color-text); padding: 9px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+      .profile-camera-controls .profile-camera-primary { border-color: var(--color-primary); background: var(--color-primary); color: white; }
+      .profile-camera-backdrop :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
       @media (max-width: 480px) { .profile-photo-actions button { flex: 1 1 auto; } }
     `;
     document.head.appendChild(style);

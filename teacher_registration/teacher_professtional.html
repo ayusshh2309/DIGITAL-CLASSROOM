@@ -17,14 +17,30 @@
 
     <style>
       :root {
-        --bg-dashboard: #e8f3f1;
-        --card-bg: #ffffff;
-        --primary-purple: #5538ee;
-        --primary-hover: #4328d8;
-        --dark-text: #0f172a;
-        --muted-text: #64748b;
-        --border-color: #cbd5e1;
-        --success: #10b981;
+        --color-primary: #166534;
+        --color-primary-hover: #14532D;
+        --color-primary-light: #DCE8DC;
+        --color-tint: #F4F1E8;
+        --color-tint-hover: #E9E4D4;
+        --color-text: #1C1917;
+        --color-text-muted: rgba(28, 25, 23, 0.7);
+        --color-border: #E2DCCB;
+        --color-border-strong: #8C8676;
+        --color-surface: #FFFFFF;
+        --color-success: #15803D;
+        --color-success-bg: #DCFCE7;
+        --color-warning: #B45309;
+        --color-warning-bg: #FEF3C7;
+        --color-danger: #B91C1C;
+        --color-danger-bg: #FEE2E2;
+        --bg-dashboard: var(--color-tint);
+        --card-bg: var(--color-surface);
+        --brand-primary: var(--color-primary);
+        --primary-hover: var(--color-primary-hover);
+        --dark-text: var(--color-text);
+        --muted-text: var(--color-text-muted);
+        --border-color: var(--color-border);
+        --success: var(--color-success);
         --font: "Plus Jakarta Sans", sans-serif;
         --sidebar-width: 460px;
       }
@@ -45,7 +61,7 @@
       body {
         font-family: var(--font);
         height: 100vh;
-        background: #f8fafc;
+        background: var(--color-surface);
         color: var(--dark-text);
         overflow: hidden;
       }
@@ -65,7 +81,7 @@
         width: var(--sidebar-width);
         height: 100vh;
         background: var(--bg-dashboard);
-        border-right: 1px solid rgba(0, 0, 0, 0.08);
+        border-right: 1px solid rgba(28, 25, 23, 0.08);
         padding: 44px 40px;
         display: flex;
         flex-direction: column;
@@ -86,7 +102,7 @@
       }
 
       .left-sidebar::-webkit-scrollbar-thumb {
-        background: rgba(100, 116, 139, 0.3);
+        background: rgba(28, 25, 23, 0.3);
         border-radius: 10px;
       }
 
@@ -160,22 +176,6 @@
         flex-shrink: 0;
       }
 
-      .bg-purple {
-        background: #00818a;
-      }
-
-      .bg-blue {
-        background: #3b82f6;
-      }
-
-      .bg-green {
-        background: #10b981;
-      }
-
-      .bg-orange {
-        background: #f97316;
-      }
-
       .feature-text h4 {
         font-size: 1.05rem;
         font-weight: 700;
@@ -199,11 +199,11 @@
       }
 
       .sidebar-quote {
-        background: rgba(255, 255, 255, 0.72);
-        border-left: 4px solid var(--primary-purple);
+        background: rgba(255, 255, 255, 0.82);
+        border-left: 4px solid var(--brand-primary);
         padding: 16px 18px;
         border-radius: 0 12px 12px 0;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        box-shadow: 0 4px 12px rgba(28, 25, 23, 0.08);
         margin-top: 20px;
       }
 
@@ -228,7 +228,7 @@
       .right-content {
         margin-left: var(--sidebar-width);
         height: 100vh;
-        background: #f8fafc;
+        background: var(--color-surface);
         padding: 44px 60px 50px;
         overflow-y: auto;
       }
@@ -242,7 +242,7 @@
       }
 
       .top-bar a {
-        color: var(--primary-purple);
+        color: var(--brand-primary);
         font-weight: 700;
         text-decoration: none;
         margin-left: 6px;
@@ -289,10 +289,10 @@
         height: 2px;
         background: linear-gradient(
           to right,
-          var(--success) 0%,
-          var(--success) 50%,
-          #e2e8f0 50%,
-          #e2e8f0 100%
+          var(--color-primary) 0%,
+          var(--color-primary) 50%,
+          var(--color-border) 50%,
+          var(--color-border) 100%
         );
         z-index: 0;
       }
@@ -304,7 +304,7 @@
         flex-direction: column;
         align-items: center;
         gap: 8px;
-        background: #f8fafc;
+        background: var(--color-surface);
         padding: 0 10px;
       }
 
@@ -312,13 +312,13 @@
         width: 36px;
         height: 36px;
         border-radius: 50%;
-        background: #e2e8f0;
+        background: var(--color-border);
         color: var(--muted-text);
         display: flex;
         align-items: center;
         justify-content: center;
         font-weight: 700;
-        border: 2px solid #f8fafc;
+        border: 2px solid var(--color-surface);
       }
 
       .step.completed .step-number {
@@ -333,13 +333,13 @@
       }
 
       .step.active .step-number {
-        background: var(--primary-purple);
+        background: var(--brand-primary);
         color: white;
-        box-shadow: 0 4px 12px rgba(85, 56, 238, 0.3);
+        box-shadow: 0 4px 12px rgba(22, 101, 52, 0.3);
       }
 
       .step.active .step-label {
-        color: var(--primary-purple);
+        color: var(--brand-primary);
         font-weight: 700;
       }
 
@@ -364,8 +364,8 @@
         background: white;
         border-radius: 20px;
         padding: 32px 36px;
-        border: 1px solid #e2e8f0;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+        border: 1px solid var(--color-border);
+        box-shadow: 0 10px 30px rgba(28, 25, 23, 0.08);
         min-width: 0;
       }
 
@@ -374,7 +374,7 @@
         font-weight: 800;
         margin-bottom: 20px;
         padding-bottom: 10px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid var(--color-surface);
         display: flex;
         align-items: center;
         gap: 10px;
@@ -414,12 +414,12 @@
       }
 
       .input-control:focus-within {
-        border-color: var(--primary-purple);
-        box-shadow: 0 0 0 3px rgba(85, 56, 238, 0.12);
+        border-color: var(--brand-primary);
+        box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.12);
       }
 
       .input-icon {
-        color: #94a3b8;
+        color: var(--color-text-muted);
       }
 
       .input-control input,
@@ -459,13 +459,13 @@
       }
 
       .toggle-btn:hover {
-        border-color: var(--primary-purple);
+        border-color: var(--brand-primary);
       }
 
       .toggle-btn.active {
-        border-color: var(--primary-purple);
-        background: rgba(85, 56, 238, 0.06);
-        color: var(--primary-purple);
+        border-color: var(--brand-primary);
+        background: rgba(22, 101, 52, 0.06);
+        color: var(--brand-primary);
       }
 
       /* ================= DYNAMIC PANELS ================= */
@@ -531,14 +531,14 @@
       }
 
       .checkbox-card label:hover {
-        border-color: var(--primary-purple);
+        border-color: var(--brand-primary);
       }
 
       .checkbox-card input:checked + label {
-        background: var(--primary-purple);
+        background: var(--brand-primary);
         color: white;
-        border-color: var(--primary-purple);
-        box-shadow: 0 4px 10px rgba(85, 56, 238, 0.25);
+        border-color: var(--brand-primary);
+        box-shadow: 0 4px 10px rgba(22, 101, 52, 0.25);
       }
 
       /* =========================================================
@@ -553,17 +553,17 @@
       }
 
       .subject-card {
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--color-border);
         border-radius: 14px;
         padding: 18px 20px;
         background: #ffffff;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 2px 8px rgba(28, 25, 23, 0.08);
         transition: border-color 0.2s ease, box-shadow 0.2s ease;
       }
 
       .subject-card:hover {
-        border-color: #c7d2fe;
-        box-shadow: 0 5px 16px rgba(15, 23, 42, 0.08);
+        border-color: var(--color-border);
+        box-shadow: 0 5px 16px rgba(28, 25, 23, 0.08);
       }
 
       .subject-header {
@@ -604,15 +604,15 @@
       }
 
       .subject-card .checkbox-card label:hover {
-        border-color: var(--primary-purple);
-        color: var(--primary-purple);
+        border-color: var(--brand-primary);
+        color: var(--brand-primary);
       }
 
       .subject-card .checkbox-card input:checked + label {
-        background: var(--primary-purple);
+        background: var(--brand-primary);
         color: white;
-        border-color: var(--primary-purple);
-        box-shadow: 0 3px 8px rgba(85, 56, 238, 0.22);
+        border-color: var(--brand-primary);
+        box-shadow: 0 3px 8px rgba(22, 101, 52, 0.22);
       }
 
       /* ================= LANGUAGE TAGS ================= */
@@ -625,8 +625,8 @@
       }
 
       .tag {
-        background: rgba(85, 56, 238, 0.1);
-        color: var(--primary-purple);
+        background: rgba(22, 101, 52, 0.1);
+        color: var(--brand-primary);
         padding: 6px 12px;
         border-radius: 20px;
         font-size: 0.85rem;
@@ -638,7 +638,7 @@
 
       .tag span {
         cursor: pointer;
-        color: #ef4444;
+        color: var(--color-danger);
         font-weight: 800;
       }
 
@@ -647,8 +647,8 @@
       .info-note {
         margin-top: 14px;
         padding: 12px 14px;
-        background: #f0fdf4;
-        border: 1px solid #bbf7d0;
+        background: var(--color-success-bg);
+        border: 1px solid var(--color-success-bg);
         border-radius: 10px;
         font-size: 0.82rem;
         line-height: 1.5;
@@ -688,12 +688,12 @@
       }
 
       .btn-prev:hover {
-        background: #f1f5f9;
+        background: var(--color-surface);
       }
 
       .btn-next {
         flex: 2;
-        background: var(--primary-purple);
+        background: var(--brand-primary);
         color: white;
         border: none;
       }
@@ -966,8 +966,13 @@
             <img
               class="brand-full-logo"
               src="../assets/smart_learning_dc_infinity_loop_logo.png"
-              alt="Smart Learning DC - Learn. Grow. Succeed."
+              alt=""
+              aria-hidden="true"
             />
+            <div class="brand-text">
+              <h3>Smart Learning DC</h3>
+              <p>LEARN. GROW. SUCCEED.</p>
+            </div>
           </div>
 
           <div class="sidebar-hero">
@@ -984,7 +989,7 @@
 
           <div class="feature-list">
             <div class="feature-item">
-              <div class="feature-icon bg-purple">[[icon:users]]</div>
+              <div class="feature-icon">[[icon:users]]</div>
 
               <div class="feature-text">
                 <h4>Create & Manage Classes</h4>
@@ -996,7 +1001,7 @@
             </div>
 
             <div class="feature-item">
-              <div class="feature-icon bg-blue">[[icon:cloud-upload]]</div>
+              <div class="feature-icon">[[icon:cloud-upload]]</div>
 
               <div class="feature-text">
                 <h4>Upload & Share Materials</h4>
@@ -1005,7 +1010,7 @@
             </div>
 
             <div class="feature-item">
-              <div class="feature-icon bg-green">[[icon:chart-column]]</div>
+              <div class="feature-icon">[[icon:chart-column]]</div>
 
               <div class="feature-text">
                 <h4>Track Student Progress</h4>
@@ -1014,7 +1019,7 @@
             </div>
 
             <div class="feature-item">
-              <div class="feature-icon bg-orange">[[icon:video]]</div>
+              <div class="feature-icon">[[icon:video]]</div>
 
               <div class="feature-text">
                 <h4>Go Live & Engage</h4>

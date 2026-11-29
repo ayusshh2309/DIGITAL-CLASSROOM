@@ -18,13 +18,29 @@
 
   <style>
     :root {
-      --bg-dashboard: #e8f3f1;
-      --card-bg: #ffffff;
-      --primary-purple: #5538ee;
-      --primary-hover: #4328d8;
-      --dark-text: #0f172a;
-      --muted-text: #64748b;
-      --border-color: #cbd5e1;
+      --color-primary: #166534;
+      --color-primary-hover: #14532D;
+      --color-primary-light: #DCE8DC;
+      --color-tint: #F4F1E8;
+      --color-tint-hover: #E9E4D4;
+      --color-text: #1C1917;
+      --color-text-muted: rgba(28, 25, 23, 0.7);
+      --color-border: #E2DCCB;
+      --color-border-strong: #8C8676;
+      --color-surface: #FFFFFF;
+      --color-success: #15803D;
+      --color-success-bg: #DCFCE7;
+      --color-warning: #B45309;
+      --color-warning-bg: #FEF3C7;
+      --color-danger: #B91C1C;
+      --color-danger-bg: #FEE2E2;
+      --bg-dashboard: var(--color-tint);
+      --card-bg: var(--color-surface);
+      --brand-primary: var(--color-primary);
+      --primary-hover: var(--color-primary-hover);
+      --dark-text: var(--color-text);
+      --muted-text: var(--color-text-muted);
+      --border-color: var(--color-border);
       --font: "Plus Jakarta Sans", sans-serif;
 
       /* Fixed sidebar width */
@@ -46,7 +62,7 @@
 
     body {
       font-family: var(--font);
-      background: #f8fafc;
+      background: var(--color-surface);
       color: var(--dark-text);
       height: 100vh;
       overflow: hidden;
@@ -66,7 +82,7 @@
       height: 100vh;
 
       background: var(--bg-dashboard);
-      border-right: 1px solid rgba(0, 0, 0, 0.08);
+      border-right: 1px solid rgba(28, 25, 23, 0.08);
 
       padding: 44px 40px;
 
@@ -90,7 +106,7 @@
     }
 
     .left-sidebar::-webkit-scrollbar-thumb {
-      background: rgba(100, 116, 139, 0.3);
+      background: rgba(28, 25, 23, 0.3);
       border-radius: 10px;
     }
 
@@ -178,22 +194,6 @@
       flex-shrink: 0;
     }
 
-    .bg-purple {
-      background: #00818a;
-    }
-
-    .bg-blue {
-      background: #3b82f6;
-    }
-
-    .bg-green {
-      background: #10b981;
-    }
-
-    .bg-orange {
-      background: #f97316;
-    }
-
     .feature-text h4 {
       font-size: 1.05rem;
       font-weight: 700;
@@ -225,14 +225,14 @@
     ========================================================= */
 
     .sidebar-quote {
-      background: rgba(255, 255, 255, 0.72);
-      border-left: 4px solid var(--primary-purple);
+      background: rgba(255, 255, 255, 0.82);
+      border-left: 4px solid var(--brand-primary);
 
       padding: 16px 18px;
 
       border-radius: 0 12px 12px 0;
 
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+      box-shadow: 0 4px 12px rgba(28, 25, 23, 0.08);
 
       margin-top: 20px;
     }
@@ -263,7 +263,7 @@
 
       height: 100vh;
 
-      background: #f8fafc;
+      background: var(--color-surface);
 
       padding: 44px 60px 50px;
 
@@ -285,7 +285,7 @@
     }
 
     .top-bar a {
-      color: var(--primary-purple);
+      color: var(--brand-primary);
       font-weight: 700;
       text-decoration: none;
       margin-left: 6px;
@@ -344,7 +344,7 @@
 
       height: 2px;
 
-      background: #e2e8f0;
+      background: var(--color-border);
 
       z-index: 0;
     }
@@ -359,7 +359,7 @@
       position: relative;
       z-index: 1;
 
-      background: #f8fafc;
+      background: var(--color-surface);
 
       padding: 0 10px;
     }
@@ -370,7 +370,7 @@
 
       border-radius: 50%;
 
-      background: #e2e8f0;
+      background: var(--color-border);
       color: var(--muted-text);
 
       display: flex;
@@ -380,15 +380,15 @@
       font-weight: 700;
       font-size: 0.95rem;
 
-      border: 2px solid #f8fafc;
+      border: 2px solid var(--color-surface);
     }
 
     .step.active .step-number {
-      background: var(--primary-purple);
+      background: var(--brand-primary);
       color: white;
 
       box-shadow:
-        0 4px 12px rgba(85, 56, 238, 0.3);
+        0 4px 12px rgba(22, 101, 52, 0.3);
     }
 
     .step-label {
@@ -399,7 +399,7 @@
     }
 
     .step.active .step-label {
-      color: var(--primary-purple);
+      color: var(--brand-primary);
       font-weight: 700;
     }
 
@@ -415,9 +415,9 @@
       padding: 36px 40px;
 
       box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.03);
+        0 10px 30px rgba(28, 25, 23, 0.08);
 
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--color-border);
 
       max-width: 850px;
       width: 100%;
@@ -434,7 +434,7 @@
 
       padding-bottom: 10px;
 
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid var(--color-surface);
     }
 
     /* =========================================================
@@ -483,9 +483,9 @@
       display: grid;
       place-items: center;
       border-radius: 15px;
-      background: linear-gradient(145deg, #7563ff, #5538ee);
+      background: var(--color-tint);
       color: #fff;
-      box-shadow: 0 8px 18px rgba(85, 56, 238, 0.2);
+      box-shadow: 0 8px 18px rgba(22, 101, 52, 0.2);
     }
 
     .profile-photo-heading-icon svg {
@@ -508,7 +508,7 @@
 
     .profile-photo-heading p {
       margin: 3px 0 0;
-      color: #64748b;
+      color: var(--color-text-muted);
       font-size: 0.9rem;
       line-height: 1.45;
     }
@@ -517,13 +517,13 @@
       height: 1px;
       flex: 1;
       margin-left: 12px;
-      background: #e2e8f0;
+      background: var(--color-border);
     }
 
     .profile-photo-picker {
-      border: 1px dashed #aaa0ff;
+      border: 1px dashed var(--color-border-strong);
       border-radius: 16px;
-      background: linear-gradient(120deg, #f6f5ff 0%, #fbfcff 100%);
+      background: var(--color-tint);
     }
 
     .input-field .profile-photo-preview {
@@ -531,11 +531,11 @@
       height: 100px;
       min-width: 100px;
       min-height: 100px;
-      border: 2px solid #beb6ff;
-      background: radial-gradient(circle at 35% 25%, #f8faff, #e8ebf4);
-      color: #64708f;
+      border: 2px solid var(--color-border-strong);
+      background: var(--color-tint);
+      color: var(--color-text-muted);
       font-size: 0;
-      box-shadow: 0 4px 14px rgba(55, 65, 110, 0.08);
+      box-shadow: 0 4px 14px rgba(28, 25, 23, 0.08);
     }
 
     .profile-photo-placeholder-icon {
@@ -548,7 +548,7 @@
     .profile-photo-info h4 {
       display: block;
       margin-bottom: 6px;
-      color: #172554;
+      color: var(--color-text);
       font-size: 1.12rem;
       font-weight: 800;
       letter-spacing: -0.02em;
@@ -556,7 +556,7 @@
 
     .input-field .profile-photo-instruction {
       margin: 0;
-      color: #64748b;
+      color: var(--color-text-muted);
       font-size: 0.92rem;
       line-height: 1.55;
       writing-mode: horizontal-tb;
@@ -567,7 +567,7 @@
 
     .input-field .profile-photo-status {
       margin: 8px 0 0;
-      color: #15803d;
+      color: var(--color-success);
       font-size: 0.82rem;
       overflow-wrap: break-word;
       writing-mode: horizontal-tb;
@@ -591,10 +591,10 @@
 
     .input-field .profile-photo-actions button {
       min-height: 56px;
-      border: 1px solid #6b55ff;
+      border: 1px solid var(--color-primary);
       border-radius: 13px;
       padding: 12px 14px;
-      color: #5b43ef;
+      color: var(--color-primary);
       background: #fff;
       font-size: 0.92rem;
       font-weight: 750;
@@ -605,17 +605,17 @@
     .input-field .profile-photo-actions button:first-of-type {
       border-color: transparent;
       color: #fff;
-      background: linear-gradient(115deg, #6849f5, #4f35e9);
-      box-shadow: 0 8px 16px rgba(85, 56, 238, 0.2);
+      background: var(--color-primary);
+      box-shadow: 0 8px 16px rgba(22, 101, 52, 0.2);
     }
 
     .input-field .profile-photo-actions button:hover {
       transform: translateY(-1px);
-      box-shadow: 0 8px 18px rgba(85, 56, 238, 0.17);
+      box-shadow: 0 8px 18px rgba(22, 101, 52, 0.17);
     }
 
     .input-field .profile-photo-actions button:first-of-type:hover {
-      background: linear-gradient(115deg, #5f40ed, #452bdc);
+      background: var(--color-primary);
     }
 
     .input-field .profile-photo-actions button[hidden] {
@@ -634,7 +634,7 @@
       height: 54px;
       flex: 0 0 1px;
       margin: 0 2px;
-      background: #d7d9ed;
+      background: var(--color-border);
     }
 
     .profile-photo-details {
@@ -645,8 +645,8 @@
       gap: 14px;
       margin-top: 16px;
       padding-top: 14px;
-      border-top: 1px solid #e4e6f4;
-      color: #74809e;
+      border-top: 1px solid var(--color-border);
+      color: var(--color-text-muted);
       font-size: 0.83rem;
     }
 
@@ -659,13 +659,13 @@
     .profile-photo-detail svg {
       width: 19px;
       height: 19px;
-      color: #747ee0;
+      color: var(--color-primary);
     }
 
     .profile-photo-detail-divider {
       width: 1px;
       align-self: stretch;
-      background: #d7d9ed;
+      background: var(--color-border);
     }
 
     .input-field .profile-photo-error {
@@ -755,14 +755,14 @@
     }
 
     .input-control:focus-within {
-      border-color: var(--primary-purple);
+      border-color: var(--brand-primary);
 
       box-shadow:
-        0 0 0 3px rgba(85, 56, 238, 0.12);
+        0 0 0 3px rgba(22, 101, 52, 0.12);
     }
 
     .input-icon {
-      color: #94a3b8;
+      color: var(--color-text-muted);
 
       font-size: 1rem;
 
@@ -789,7 +789,7 @@
     }
 
     .input-control input::placeholder {
-      color: #94a3b8;
+      color: var(--color-text-muted);
     }
 
     /* =========================================================
@@ -805,7 +805,7 @@
       padding-right: 10px;
       margin-right: 2px;
 
-      border-right: 1.5px solid #e2e8f0;
+      border-right: 1.5px solid var(--color-border);
     }
 
     .phone-prefix-select {
@@ -834,7 +834,7 @@
 
       font-size: 0.5rem;
 
-      color: #64748b;
+      color: var(--color-text-muted);
 
       position: absolute;
 
@@ -856,7 +856,7 @@
 
       text-align: center;
 
-      background: #f8fafc;
+      background: var(--color-surface);
 
       cursor: pointer;
 
@@ -866,8 +866,8 @@
     }
 
     .file-dropzone:hover {
-      border-color: var(--primary-purple);
-      background: #f1f5f9;
+      border-color: var(--brand-primary);
+      background: var(--color-surface);
     }
 
     .file-dropzone input[type="file"] {
@@ -897,7 +897,7 @@
     }
 
     .file-dropzone strong {
-      color: var(--primary-purple);
+      color: var(--brand-primary);
     }
 
     /* =========================================================
@@ -911,7 +911,7 @@
 
       padding: 14px;
 
-      background: var(--primary-purple);
+      background: var(--brand-primary);
 
       color: white;
 
@@ -1211,8 +1211,13 @@
         <img
           class="brand-full-logo"
           src="../assets/smart_learning_dc_infinity_loop_logo.png"
-          alt="Smart Learning DC - Learn. Grow. Succeed."
+          alt=""
+          aria-hidden="true"
         />
+        <div class="brand-text">
+          <h3>Smart Learning DC</h3>
+          <p>LEARN. GROW. SUCCEED.</p>
+        </div>
       </div>
 
 
@@ -1237,7 +1242,7 @@
 
         <div class="feature-item">
 
-          <div class="feature-icon bg-purple">
+          <div class="feature-icon">
             [[icon:users]]
           </div>
 
@@ -1255,7 +1260,7 @@
 
         <div class="feature-item">
 
-          <div class="feature-icon bg-blue">
+          <div class="feature-icon">
             [[icon:cloud-upload]]
           </div>
 
@@ -1273,7 +1278,7 @@
 
         <div class="feature-item">
 
-          <div class="feature-icon bg-green">
+          <div class="feature-icon">
             [[icon:chart-column]]
           </div>
 
@@ -1291,7 +1296,7 @@
 
         <div class="feature-item">
 
-          <div class="feature-icon bg-orange">
+          <div class="feature-icon">
             [[icon:video]]
           </div>
 
@@ -2115,7 +2120,7 @@
 
           if (!field.value.trim()) {
             isValid = false;
-            field.style.borderColor = "#ef4444";
+            field.style.borderColor = "var(--color-danger)";
           }
         });
 
@@ -2126,9 +2131,9 @@
         if (password !== confirmPassword) {
           isValid = false;
 
-          document.getElementById("password").style.borderColor = "#ef4444";
+          document.getElementById("password").style.borderColor = "var(--color-danger)";
           document.getElementById("confirmPassword").style.borderColor =
-            "#ef4444";
+            "var(--color-danger)";
 
           alert("Passwords do not match.");
           return;
@@ -2179,7 +2184,7 @@
         const uploadText = document.getElementById("uploadText");
 
         if (file) {
-          uploadText.innerHTML = `<strong style="color: #10b981;">Selected File:</strong> ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+          uploadText.innerHTML = `<strong style="color: var(--color-success);">Selected File:</strong> ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
         }
       }
     </script>
