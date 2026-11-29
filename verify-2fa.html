@@ -3,41 +3,68 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#111a3a" />
+    <meta name="theme-color" content="#F4F1E8" />
     <title>Two-Factor Authentication | Smart Learning DC</title>
     <link rel="stylesheet" href="css/theme.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
-      :root { color-scheme: light; font-family: "DM Sans", sans-serif; color: #17213a; background: #f3f5fc; }
+      :root {
+        color-scheme: light;
+        --color-primary: #166534;
+        --color-primary-hover: #14532D;
+        --color-primary-light: #DCE8DC;
+        --color-tint: #F4F1E8;
+        --color-tint-hover: #E9E4D4;
+        --color-text: #1C1917;
+        --color-text-muted: rgba(28,25,23,0.7);
+        --color-border: #E2DCCB;
+        --color-border-strong: #8C8676;
+        --color-surface: #FFFFFF;
+        --color-success: #15803D;
+        --color-success-bg: #DCFCE7;
+        --color-warning: #B45309;
+        --color-warning-bg: #FEF3C7;
+        --color-danger: #B91C1C;
+        --color-danger-bg: #FEE2E2;
+        font-family: "DM Sans", sans-serif;
+        color: var(--color-text);
+        background: var(--color-tint);
+      }
       * { box-sizing: border-box; }
-      body { display: grid; min-height: 100vh; margin: 0; place-items: center; padding: 24px; background: radial-gradient(circle at top left, #e8f7f8, transparent 42%), #f7f8fc; }
-      .card { width: min(100%, 465px); padding: clamp(26px, 6vw, 42px); border: 1px solid #e6e9f2; border-radius: 24px; background: #fff; box-shadow: 0 24px 70px rgba(27, 38, 84, .12); }
-      .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 30px; color: #222c54; font-weight: 800; letter-spacing: -.03em; }
-      .brand-mark { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 13px; background: #00818a; color: white; font-size: 19px; }
-      .icon { display: grid; width: 58px; height: 58px; margin-bottom: 20px; place-items: center; border-radius: 18px; background: #e8f7f8; color: #00818a; }
+      body { display: grid; min-height: 100vh; margin: 0; place-items: center; padding: 24px; background: var(--color-tint) !important; color: var(--color-text) !important; }
+      .card { width: min(100%, 465px); padding: clamp(26px, 6vw, 42px); border: 1px solid var(--color-border); border-radius: 24px; background: var(--color-surface); box-shadow: 0 1px 3px rgba(28,25,23,0.08); }
+      .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 30px; color: var(--color-text); font-weight: 800; letter-spacing: -.03em; }
+      .brand-mark { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--color-border); border-radius: 13px; background: var(--color-tint); color: var(--color-primary); font-size: 19px; }
+      .icon { display: grid; width: 58px; height: 58px; margin-bottom: 20px; place-items: center; border: 1px solid var(--color-border); border-radius: 18px; background: var(--color-tint); color: var(--color-primary); }
       .icon svg { width: 28px; height: 28px; fill: currentColor; }
       h1 { margin: 0 0 9px; font-size: clamp(25px, 6vw, 31px); letter-spacing: -.04em; }
-      .description { margin: 0 0 25px; color: #69758b; font-size: 14px; line-height: 1.65; }
-      label { display: block; margin-bottom: 8px; color: #34415b; font-size: 13px; font-weight: 700; }
-      input { width: 100%; height: 55px; padding: 0 16px; border: 1px solid #dfe4ee; border-radius: 13px; outline: none; background: #fbfcff; color: #1d2841; font: inherit; font-size: clamp(20px, 4vw, 22px); font-weight: 700; letter-spacing: .2em; text-align: center; }
-      input::placeholder { color: #a5afc5; letter-spacing: 0; }
-      input:focus { border-color: #00818a; box-shadow: 0 0 0 4px rgba(0, 129, 138, .12); }
-      select { width: 100%; height: 44px; margin: 0 0 16px; padding: 0 12px; border: 1px solid #dfe4ee; border-radius: 11px; background: #fbfcff; color: #34415b; font: inherit; }
-      button { width: 100%; min-height: 49px; margin-top: 16px; border: 0; border-radius: 12px; background: #00818a; color: #fff; font: inherit; font-weight: 750; cursor: pointer; }
-      button:disabled { opacity: .62; cursor: wait; }
-      .status { min-height: 22px; margin: 14px 0 0; color: #68748a; font-size: 13px; line-height: 1.5; }
-      .status[data-kind="error"] { color: #b42335; }
-      .status[data-kind="success"] { color: #167347; }
-      .back { display: block; margin-top: 20px; color: #006b73; font-size: 13px; text-align: center; text-decoration: none; }
+      .description { margin: 0 0 25px; color: var(--color-text-muted); font-size: 14px; line-height: 1.65; }
+      label { display: block; margin-bottom: 8px; color: var(--color-text); font-size: 13px; font-weight: 700; }
+      input { width: 100%; height: 55px; padding: 0 16px; border: 1px solid var(--color-border-strong); border-radius: 13px; outline: none; background: var(--color-surface); color: var(--color-text); font: inherit; font-size: clamp(20px, 4vw, 22px); font-weight: 700; letter-spacing: .2em; text-align: center; }
+      input::placeholder { color: rgba(28,25,23,0.6) !important; opacity: 1; letter-spacing: 0; }
+      input:focus { border-color: var(--color-primary); box-shadow: 0 0 0 2px rgba(22,101,52,0.25); }
+      select { width: 100%; height: 44px; margin: 0 0 16px; padding: 0 12px; border: 1px solid var(--color-border-strong); border-radius: 11px; background: var(--color-surface); color: var(--color-text); font: inherit; }
+      select:focus { border-color: var(--color-primary); box-shadow: 0 0 0 2px rgba(22,101,52,0.25); }
+      button { width: 100%; min-height: 49px; margin-top: 16px; border: 1px solid var(--color-primary); border-radius: 12px; background: var(--color-primary); color: var(--color-surface); font: inherit; font-weight: 750; cursor: pointer; }
+      button:not(.help-toggle):hover:not(:disabled) { background: var(--color-primary-hover); border-color: var(--color-primary-hover); }
+      button:not(.help-toggle):active:not(:disabled) { background: var(--color-primary-hover); border-color: var(--color-primary-hover); }
+      .help-toggle:hover:not(:disabled), .back:active { color: var(--color-primary-hover); }
+      button:disabled:not([aria-busy="true"]) { border-color: #CFC8B2; background: var(--color-tint-hover); color: rgba(28,25,23,0.6); cursor: not-allowed; }
+      button[aria-busy="true"] { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-surface); cursor: wait; }
+      .status { min-height: 22px; margin: 14px 0 0; color: var(--color-text-muted); font-size: 13px; line-height: 1.5; }
+      .status[data-kind="error"] { color: var(--color-danger); }
+      .status[data-kind="success"] { color: var(--color-success); }
+      .back { display: block; margin-top: 20px; color: var(--color-primary); font-size: 13px; text-align: center; text-decoration: none; }
       .back:hover { text-decoration: underline; }
-      .help-toggle { width: auto; min-height: 0; margin: 18px auto 0; padding: 0; background: none; color: #006b73; font-size: 13px; font-weight: 600; }
-      .lost-access-help { margin-top: 17px; padding: 15px; border: 1px solid #e4e7f2; border-radius: 13px; background: #f8f9fd; }
-      .lost-access-help p { margin: 0; color: #59677e; font-size: 13px; line-height: 1.6; }
+      .help-toggle { width: auto; min-height: 0; margin: 18px auto 0; padding: 0; border: 0; background: none; color: var(--color-primary); font-size: 13px; font-weight: 600; }
+      .lost-access-help { margin-top: 17px; padding: 15px; border: 1px solid var(--color-border); border-radius: 13px; background: var(--color-surface); }
+      .lost-access-help p { margin: 0; color: var(--color-text-muted); font-size: 13px; line-height: 1.6; }
       .lost-access-help p + p { margin-top: 10px; }
-      .loading { display: none; width: 15px; height: 15px; margin-right: 8px; vertical-align: -2px; border: 2px solid rgba(255,255,255,.5); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; }
+      .loading { display: none; width: 15px; height: 15px; margin-right: 8px; vertical-align: -2px; border: 2px solid rgba(255,255,255,.55); border-top-color: var(--color-surface); border-radius: 50%; animation: spin .7s linear infinite; }
       button[aria-busy="true"] .loading { display: inline-block; }
+      :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
       @keyframes spin { to { transform: rotate(360deg); } }
       [hidden] { display: none !important; }
     </style>
