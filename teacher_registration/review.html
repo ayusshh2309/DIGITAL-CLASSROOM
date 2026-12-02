@@ -1779,7 +1779,7 @@
       hidden
     ></div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
     <script src="../js/supabase.js"></script>
     <script src="../js/teacher-registration-storage.js"></script>
     <script src="../js/registration-lifecycle.js"></script>
@@ -2020,6 +2020,7 @@
             await window.TeacherData.resolveTeacherLanguageNames(
               window.SmartLearningSupabase.getClient(),
               step2.languages,
+              { allowFallback: true },
             ),
           );
         } catch (error) {
@@ -2352,6 +2353,7 @@
           languages: await window.TeacherData.resolveTeacherLanguageIds(
             client,
             profilePayload.languages,
+            { allowFallback: true },
           ),
         };
 

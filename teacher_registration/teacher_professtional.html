@@ -1450,7 +1450,7 @@
       </main>
     </div>
     here is the html or css
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
     <script src="../js/supabase.js"></script>
     <script src="../js/teacher-data.js"></script>
     <script src="../js/subject-service.js?v=20261031-2"></script>
@@ -1587,16 +1587,27 @@
           const select = document.getElementById("languageSelect");
           const status = document.getElementById("languageCatalogStatus");
           const client = window.SmartLearningSupabase?.getClient?.();
-          if (!select || !client) {
-            throw new Error("The language list is unavailable because Supabase is not configured.");
-          }
-          languageCatalog = await window.TeacherData.loadTeacherLanguageCatalog(client);
+          let fallbackUsed = false;
+          if (!select) throw new Error("The language selector is missing.");
+          languageCatalog = await window.TeacherData.loadTeacherLanguageCatalog(
+            client,
+            {
+              allowFallback: true,
+              onFallback: () => {
+                fallbackUsed = true;
+              },
+            },
+          );
           select.replaceChildren(new Option("Select a language to add...", ""));
           languageCatalog.forEach((language) => {
             select.add(new Option(language.name, language.id));
           });
           languageCatalogReady = true;
-          if (status) status.textContent = "";
+          if (status) {
+            status.textContent = fallbackUsed
+              ? "The language catalog is unavailable. Showing the built-in language list."
+              : "";
+          }
         }
 
         function renderSelectedLanguageIds(values) {

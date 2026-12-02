@@ -104,13 +104,23 @@
     ];
   }
 
-  async function loadTeacherLanguageCatalog(client = getSupabaseClient()) {
-    if (!client) throw new Error("Supabase is not configured.");
+  async function loadTeacherLanguageCatalog(
+    client = getSupabaseClient(),
+    { allowFallback = false, onFallback } = {},
+  ) {
+    function useFallback(error) {
+      if (!allowFallback) throw error;
+      console.warn("Unable to load the teacher language catalog; using the built-in list.", error);
+      onFallback?.(error);
+      return [...FALLBACK_TEACHER_LANGUAGES];
+    }
+
+    if (!client) return useFallback(new Error("Supabase is not configured."));
     const { data, error } = await client
       .from("languages")
       .select("id, name")
       .order("name", { ascending: true });
-    if (error) throw error;
+    if (error) return useFallback(error);
     const catalog = (data || [])
       .filter((language) => language.id !== null && language.id !== undefined && String(language.name || "").trim())
       .map((language) => ({
@@ -120,10 +130,10 @@
     return catalog.length ? catalog : [...FALLBACK_TEACHER_LANGUAGES];
   }
 
-  async function resolveTeacherLanguageIds(client, values) {
+  async function resolveTeacherLanguageIds(client, values, options) {
     const requested = normalizeLanguageNames(values);
     if (!requested.length) return [];
-    const catalog = await loadTeacherLanguageCatalog(client);
+    const catalog = await loadTeacherLanguageCatalog(client, options);
     const byId = new Map(catalog.map((language) => [language.id, language.id]));
     const byName = new Map(
       catalog.map((language) => [language.name.toLocaleLowerCase(), language.id]),
@@ -141,10 +151,10 @@
     return [...new Set(ids)];
   }
 
-  async function resolveTeacherLanguageNames(client, values) {
+  async function resolveTeacherLanguageNames(client, values, options) {
     const requested = normalizeLanguageNames(values);
     if (!requested.length) return [];
-    const catalog = await loadTeacherLanguageCatalog(client);
+    const catalog = await loadTeacherLanguageCatalog(client, options);
     const byId = new Map(catalog.map((language) => [language.id, language]));
     const byName = new Map(
       catalog.map((language) => [language.name.toLocaleLowerCase(), language]),
